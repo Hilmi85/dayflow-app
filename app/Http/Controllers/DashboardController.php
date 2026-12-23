@@ -48,20 +48,6 @@ class DashboardController extends Controller
             $financeMonths[$month] = Carbon::createFromDate(2000, $month, 1, 'Asia/Jakarta')->format('F');
         }
 
-        $monthlyTransactions = $user->transactions()
-            ->whereDate('occurred_on', '>=', $financeMonthStart->toDateString())
-            ->whereDate('occurred_on', '<=', $financeMonthEnd->toDateString())
-            ->select([])
-            ->selectRaw(
-                'COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as income,
-                COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as expense',
-                [TransactionType::Income->value, TransactionType::Expense->value]
-            )
-            ->first();
-
-        $incomeThisMonth = Decimal::formatMinor(Decimal::toMinor((string) $monthlyTransactions->income));
-        $expenseThisMonth = Decimal::formatMinor(Decimal::toMinor((string) $monthlyTransactions->expense));
-
         $taskSummary = $user->tasks()
             ->select([])
             ->selectRaw(
@@ -180,6 +166,10 @@ class DashboardController extends Controller
             ->whereDate('occurred_on', '<=', $financeMonthEnd->toDateString())
             ->get(['type', 'amount', 'occurred_on']);
 
+        $financeMonthKey = $financeMonthStart->format('Y-m');
+        $financeMonthIncome = 0;
+        $financeMonthExpense = 0;
+
         foreach ($cashflowTransactions as $transaction) {
             $key = $transaction->occurred_on->format('Y-m');
 
@@ -190,7 +180,18 @@ class DashboardController extends Controller
             $minor = Decimal::toMinor((string) $transaction->amount);
             $type = $transaction->type === TransactionType::Income ? 'income' : 'expense';
             $cashflowBuckets[$key][$type] += $minor;
+
+            if ($key === $financeMonthKey) {
+                if ($type === 'income') {
+                    $financeMonthIncome += $minor;
+                } else {
+                    $financeMonthExpense += $minor;
+                }
+            }
         }
+
+        $incomeThisMonth = Decimal::formatMinor($financeMonthIncome);
+        $expenseThisMonth = Decimal::formatMinor($financeMonthExpense);
 
         $cashflowSeries = array_values(array_map(fn (array $bucket) => [
             'label' => $bucket['label'],
