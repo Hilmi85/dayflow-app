@@ -7,6 +7,7 @@ use App\Http\Controllers\Finance\TransactionController;
 use App\Http\Controllers\Knowledge\NoteCategoryController;
 use App\Http\Controllers\Knowledge\NoteController;
 use App\Http\Controllers\Knowledge\TagController;
+use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\TaskController;
@@ -18,6 +19,7 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::post('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     // Finance

@@ -520,4 +520,6 @@
             </article>
         </section>
     </div>
+
+    <x-onboarding-tour />
 </x-app-layout>
