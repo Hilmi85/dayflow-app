@@ -23,6 +23,8 @@
         class="min-h-screen bg-canvas font-sans text-ink antialiased"
         x-data="{ sidebarOpen: false }"
         @keydown.escape.window="sidebarOpen = false"
+        @dayflow:sidebar-open.window="sidebarOpen = true"
+        @dayflow:sidebar-close.window="sidebarOpen = false"
     >
         <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent focus:shadow-lg">
             Skip to content

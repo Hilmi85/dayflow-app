@@ -27,7 +27,14 @@ class OnboardingTest extends TestCase
         $this->get('/dashboard')
             ->assertOk()
             ->assertSee('Quick tour')
-            ->assertSee('Welcome to Dayflow')
+            ->assertSee('Your home base')
+            ->assertSee('Add anything from here')
+            ->assertSee('data-tour="nav-dashboard"', false)
+            ->assertSee('data-tour="nav-finance"', false)
+            ->assertSee('data-tour="nav-projects"', false)
+            ->assertSee('data-tour="nav-notes"', false)
+            ->assertSee('data-tour="nav-subscriptions"', false)
+            ->assertSee('data-tour="quick-create"', false)
             ->assertSee(route('onboarding.complete'), false);
     }
 

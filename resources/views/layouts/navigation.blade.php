@@ -89,9 +89,21 @@
                 <p class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{{ $group['label'] }}</p>
                 <div class="space-y-0.5">
                     @foreach ($group['items'] as $item)
+                        @php
+                            $tourTarget = match ($item['route']) {
+                                'dashboard' => 'nav-dashboard',
+                                'finance.transactions.index' => 'nav-finance',
+                                'projects.index' => 'nav-projects',
+                                'knowledge.notes.index' => 'nav-notes',
+                                'subscriptions.index' => 'nav-subscriptions',
+                                'profile.edit' => 'nav-profile',
+                                default => null,
+                            };
+                        @endphp
                         <a
                             href="{{ route($item['route']) }}"
                             @click="sidebarOpen = false"
+                            @if ($tourTarget) data-tour="{{ $tourTarget }}" @endif
                             @class([
                                 'flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
                                 'bg-accent-soft text-accent-soft-ink' => $item['active'],

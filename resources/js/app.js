@@ -104,6 +104,222 @@ Alpine.data('submitForm', (confirmMessage = null) => ({
     },
 }));
 
+Alpine.data('onboardingTour', () => ({
+    index: 0,
+    steps: [],
+    ready: false,
+    submitting: false,
+    placement: 'bottom',
+    hasTarget: false,
+    spotlightStyle: '',
+    tooltipStyle: '',
+    arrowStyle: '',
+    sidebarRequested: false,
+    timerId: null,
+
+    init() {
+        this.steps = Array.from(this.$el.querySelectorAll('[data-tour-step]')).map((el) => ({
+            selector: `[data-tour="${el.dataset.tourStep}"]`,
+            placement: el.dataset.placement || 'bottom',
+        }));
+
+        document.body.classList.add('overflow-hidden');
+
+        this.boundResize = () => this.prepareTarget();
+        this.boundScroll = () => this.updatePosition();
+
+        window.addEventListener('resize', this.boundResize);
+        window.addEventListener('scroll', this.boundScroll, true);
+
+        this.prepareTarget();
+    },
+
+    destroy() {
+        clearTimeout(this.timerId);
+        document.body.classList.remove('overflow-hidden');
+        window.removeEventListener('resize', this.boundResize);
+        window.removeEventListener('scroll', this.boundScroll, true);
+
+        if (this.sidebarRequested) {
+            window.dispatchEvent(new CustomEvent('dayflow:sidebar-close'));
+        }
+    },
+
+    targetElement() {
+        const selector = this.steps[this.index]?.selector;
+
+        return selector ? document.querySelector(selector) : null;
+    },
+
+    prepareTarget() {
+        const target = this.targetElement();
+        const mobile = window.innerWidth < 1024;
+        const inSidebar = Boolean(target?.closest('#sidebar'));
+
+        clearTimeout(this.timerId);
+
+        if (mobile) {
+            if (inSidebar) {
+                if (!this.sidebarRequested) {
+                    this.sidebarRequested = true;
+                    window.dispatchEvent(new CustomEvent('dayflow:sidebar-open'));
+                    this.timerId = setTimeout(() => {
+                        this.updatePosition();
+                        this.ready = true;
+                    }, 260);
+
+                    return;
+                }
+            } else if (this.sidebarRequested) {
+                this.sidebarRequested = false;
+                window.dispatchEvent(new CustomEvent('dayflow:sidebar-close'));
+            }
+        }
+
+        this.$nextTick(() => {
+            this.updatePosition();
+            this.ready = true;
+        });
+    },
+
+    updatePosition() {
+        const target = this.targetElement();
+        const tooltip = this.$refs.tooltip;
+
+        if (!target || !tooltip) {
+            this.hasTarget = false;
+            this.spotlightStyle = 'display:none';
+            this.tooltipStyle = 'left:50%;top:50%;transform:translate(-50%,-50%);';
+
+            return;
+        }
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const margin = 16;
+        const gap = 14;
+        const pad = 6;
+        const rect = target.getBoundingClientRect();
+        const tooltipWidth = tooltip.offsetWidth || 320;
+        const tooltipHeight = tooltip.offsetHeight || 180;
+        const inMobileSidebar = vw < 1024 && Boolean(target.closest('#sidebar'));
+
+        this.hasTarget = true;
+        this.spotlightStyle = `left:${Math.round(rect.left - pad)}px;top:${Math.round(rect.top - pad)}px;width:${Math.round(rect.width + pad * 2)}px;height:${Math.round(rect.height + pad * 2)}px;`;
+        this.arrowStyle = '';
+
+        let placement = this.steps[this.index]?.placement || 'bottom';
+
+        if (placement === 'right' && (inMobileSidebar || rect.right + gap + tooltipWidth > vw - margin)) {
+            placement = 'bottom';
+        }
+
+        if (placement === 'left' && rect.left - gap - tooltipWidth < margin) {
+            placement = 'bottom';
+        }
+
+        if (placement === 'bottom' && rect.bottom + gap + tooltipHeight > vh - margin && rect.top - gap - tooltipHeight >= margin) {
+            placement = 'top';
+        }
+
+        if (placement === 'top' && rect.top - gap - tooltipHeight < margin && rect.bottom + gap + tooltipHeight <= vh - margin) {
+            placement = 'bottom';
+        }
+
+        let left;
+        let top;
+
+        if (placement === 'right') {
+            left = rect.right + gap;
+            top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        } else if (placement === 'left') {
+            left = rect.left - gap - tooltipWidth;
+            top = rect.top + rect.height / 2 - tooltipHeight / 2;
+        } else if (placement === 'top') {
+            left = rect.left + rect.width / 2 - tooltipWidth / 2;
+            top = rect.top - gap - tooltipHeight;
+        } else {
+            left = rect.left + rect.width / 2 - tooltipWidth / 2;
+            top = rect.bottom + gap;
+        }
+
+        left = Math.min(Math.max(left, margin), Math.max(margin, vw - tooltipWidth - margin));
+        top = Math.min(Math.max(top, margin), Math.max(margin, vh - tooltipHeight - margin));
+
+        this.placement = placement;
+        this.tooltipStyle = `left:${Math.round(left)}px;top:${Math.round(top)}px;`;
+
+        if (placement === 'top' || placement === 'bottom') {
+            const arrowX = Math.min(Math.max(rect.left + rect.width / 2 - left, 22), Math.max(22, tooltipWidth - 22));
+            this.arrowStyle = `left:${Math.round(arrowX)}px;`;
+        } else {
+            const arrowY = Math.min(Math.max(rect.top + rect.height / 2 - top, 22), Math.max(22, tooltipHeight - 22));
+            this.arrowStyle = `top:${Math.round(arrowY)}px;`;
+        }
+    },
+
+    goTo(nextIndex) {
+        this.index = Math.max(0, Math.min(this.steps.length - 1, nextIndex));
+        this.arrowStyle = '';
+        this.prepareTarget();
+
+        this.$nextTick(() => {
+            this.$refs.tooltip?.focus({ preventScroll: true });
+        });
+    },
+
+    previous() {
+        if (this.index > 0) {
+            this.goTo(this.index - 1);
+        }
+    },
+
+    next() {
+        if (this.index < this.steps.length - 1) {
+            this.goTo(this.index + 1);
+        }
+    },
+
+    focusables() {
+        if (!this.$refs.tooltip) {
+            return [];
+        }
+
+        return [...this.$refs.tooltip.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+            .filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
+    },
+
+    focusFirst() {
+        this.focusables()[0]?.focus();
+    },
+
+    focusLast() {
+        this.focusables().slice(-1)[0]?.focus();
+    },
+
+    focusNext() {
+        const focusables = this.focusables();
+
+        if (focusables.length === 0) {
+            return;
+        }
+
+        const current = focusables.indexOf(document.activeElement);
+        (focusables[current + 1] || focusables[0]).focus();
+    },
+
+    focusPrevious() {
+        const focusables = this.focusables();
+
+        if (focusables.length === 0) {
+            return;
+        }
+
+        const current = focusables.indexOf(document.activeElement);
+        (focusables[current - 1] || focusables[focusables.length - 1]).focus();
+    },
+}));
+
 window.Alpine = Alpine;
 Alpine.start();
 

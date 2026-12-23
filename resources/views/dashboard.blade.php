@@ -72,6 +72,7 @@
                             <button
                                 x-ref="trigger"
                                 type="button"
+                                data-tour="quick-create"
                                 @click="open = !open"
                                 :aria-expanded="open.toString()"
                                 aria-controls="dashboard-quick-actions-menu"
