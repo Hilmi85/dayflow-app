@@ -1,0 +1,283 @@
+@import 'tailwindcss';
+
+@media (max-width: 639px) {
+    .mobile-deferred-section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 64rem;
+    }
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Class-based dark mode: the resolved theme is applied as `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    /* Dayflow brand palette: calm indigo, used for primary actions and focus. */
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #3730a3;
+    --color-brand-900: #312e81;
+    --color-brand-950: #1e1b4b;
+
+    --radius-card: 0.875rem;
+}
+
+/*
+ * Semantic tokens. Raw values live on :root / .dark so every utility
+ * (bg-surface, text-ink, border-line, ...) switches with the theme.
+ */
+@theme inline {
+    --color-canvas: var(--df-canvas);
+    --color-surface: var(--df-surface);
+    --color-surface-muted: var(--df-surface-muted);
+    --color-surface-subtle: var(--df-surface-subtle);
+    --color-line: var(--df-line);
+    --color-line-strong: var(--df-line-strong);
+    --color-line-subtle: var(--df-line-subtle);
+    --color-ink: var(--df-ink);
+    --color-ink-muted: var(--df-ink-muted);
+
+    --color-accent: var(--df-accent);
+    --color-accent-hover: var(--df-accent-hover);
+    --color-accent-soft: var(--df-accent-soft);
+    --color-accent-soft-ink: var(--df-accent-soft-ink);
+
+    --color-primary: var(--df-primary);
+    --color-primary-hover: var(--df-primary-hover);
+    --color-primary-active: var(--df-primary-active);
+
+    --color-danger: var(--df-danger);
+    --color-danger-hover: var(--df-danger-hover);
+    --color-danger-solid: var(--df-danger-solid);
+    --color-danger-solid-hover: var(--df-danger-solid-hover);
+    --color-danger-soft: var(--df-danger-soft);
+    --color-danger-line: var(--df-danger-line);
+    --color-danger-soft-ink: var(--df-danger-soft-ink);
+
+    --color-success: var(--df-success);
+    --color-success-soft: var(--df-success-soft);
+    --color-success-line: var(--df-success-line);
+    --color-success-soft-ink: var(--df-success-soft-ink);
+
+    --color-warning: var(--df-warning);
+    --color-warning-soft: var(--df-warning-soft);
+    --color-warning-line: var(--df-warning-line);
+    --color-warning-soft-ink: var(--df-warning-soft-ink);
+}
+
+:root {
+    color-scheme: light;
+
+    --df-canvas: #f4f6fb;
+    --df-surface: #ffffff;
+    --df-surface-muted: #f8fafc;
+    --df-surface-subtle: #f1f5f9;
+    --df-line: #e2e8f0;
+    --df-line-strong: #cbd5e1;
+    --df-line-subtle: #f1f5f9;
+    --df-ink: #0f172a;
+    --df-ink-muted: #64748b;
+
+    --df-accent: #4f46e5;
+    --df-accent-hover: #4338ca;
+    --df-accent-soft: #eef2ff;
+    --df-accent-soft-ink: #4338ca;
+
+    --df-primary: #4f46e5;
+    --df-primary-hover: #4338ca;
+    --df-primary-active: #3730a3;
+
+    --df-danger: #dc2626;
+    --df-danger-hover: #b91c1c;
+    --df-danger-solid: #dc2626;
+    --df-danger-solid-hover: #b91c1c;
+    --df-danger-soft: #fef2f2;
+    --df-danger-line: #fecaca;
+    --df-danger-soft-ink: #b91c1c;
+
+    --df-success: #047857;
+    --df-success-soft: #ecfdf5;
+    --df-success-line: #a7f3d0;
+    --df-success-soft-ink: #047857;
+
+    --df-warning: #b45309;
+    --df-warning-soft: #fffbeb;
+    --df-warning-line: #fde68a;
+    --df-warning-soft-ink: #92400e;
+
+    --df-chart-income: #059669;
+    --df-chart-expense: #dc2626;
+    --df-chart-grid: #e2e8f0;
+    --df-chart-text: #64748b;
+    --df-chart-tooltip-bg: #0f172a;
+    --df-chart-tooltip-text: #f8fafc;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --df-canvas: #0a0f1a;
+    --df-surface: #111827;
+    --df-surface-muted: #162033;
+    --df-surface-subtle: #1e293b;
+    --df-line: #1f2a3c;
+    --df-line-strong: #334155;
+    --df-line-subtle: #182233;
+    --df-ink: #e8eef8;
+    --df-ink-muted: #94a3b8;
+
+    --df-accent: #a5b4fc;
+    --df-accent-hover: #c7d2fe;
+    --df-accent-soft: rgb(99 102 241 / 0.16);
+    --df-accent-soft-ink: #c7d2fe;
+
+    --df-primary: #4f46e5;
+    --df-primary-hover: #6366f1;
+    --df-primary-active: #818cf8;
+
+    --df-danger: #f87171;
+    --df-danger-hover: #fca5a5;
+    --df-danger-solid: #dc2626;
+    --df-danger-solid-hover: #b91c1c;
+    --df-danger-soft: rgb(248 113 113 / 0.12);
+    --df-danger-line: rgb(248 113 113 / 0.3);
+    --df-danger-soft-ink: #fca5a5;
+
+    --df-success: #34d399;
+    --df-success-soft: rgb(52 211 153 / 0.12);
+    --df-success-line: rgb(52 211 153 / 0.3);
+    --df-success-soft-ink: #6ee7b7;
+
+    --df-warning: #fbbf24;
+    --df-warning-soft: rgb(251 191 36 / 0.12);
+    --df-warning-line: rgb(251 191 36 / 0.3);
+    --df-warning-soft-ink: #fcd34d;
+
+    --df-chart-income: #34d399;
+    --df-chart-expense: #f87171;
+    --df-chart-grid: #1f2a3c;
+    --df-chart-text: #94a3b8;
+    --df-chart-tooltip-bg: #e8eef8;
+    --df-chart-tooltip-text: #0f172a;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+    }
+
+    ::selection {
+        background-color: var(--df-accent-soft);
+        color: var(--df-accent-soft-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-500);
+        outline-offset: 2px;
+    }
+
+    dialog::backdrop {
+        background-color: rgb(2 6 23 / 0.55);
+        backdrop-filter: blur(2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .card {
+        border-radius: var(--radius-card);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-line);
+        box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    }
+
+    .dark .card {
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    }
+
+    .card-hover {
+        transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .card-hover:hover {
+        border-color: var(--color-line-strong);
+        box-shadow: 0 6px 18px rgb(15 23 42 / 0.06);
+    }
+
+    .dark .card-hover:hover {
+        box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+    }
+
+    .field {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-line-strong);
+        background-color: var(--color-surface);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--color-ink);
+        box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .field::placeholder {
+        color: var(--color-ink-muted);
+        opacity: 0.75;
+    }
+
+    .field:focus {
+        outline: none;
+        border-color: var(--color-brand-500);
+        box-shadow: 0 0 0 3px rgb(99 102 241 / 0.22);
+    }
+
+    .field:disabled {
+        cursor: not-allowed;
+        background-color: var(--color-surface-muted);
+        color: var(--color-ink-muted);
+    }
+
+    .field[aria-invalid='true'] {
+        border-color: var(--color-danger);
+    }
+
+    .checkbox {
+        height: 1.05rem;
+        width: 1.05rem;
+        border-radius: 0.3rem;
+        border: 1px solid var(--color-line-strong);
+        accent-color: var(--color-brand-600);
+    }
+}

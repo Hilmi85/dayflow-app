@@ -1,0 +1,54 @@
+<?php
+
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Finance\BudgetController;
+use App\Http\Controllers\Finance\FinanceCategoryController;
+use App\Http\Controllers\Finance\TransactionController;
+use App\Http\Controllers\Knowledge\NoteCategoryController;
+use App\Http\Controllers\Knowledge\NoteController;
+use App\Http\Controllers\Knowledge\TagController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Projects\ProjectController;
+use App\Http\Controllers\Projects\TaskController;
+use App\Http\Controllers\Subscriptions\SubscriptionController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    // Finance
+    Route::prefix('finance')->name('finance.')->group(function () {
+        Route::resource('transactions', TransactionController::class)->except(['show']);
+        Route::resource('categories', FinanceCategoryController::class)->except(['show']);
+        Route::resource('budgets', BudgetController::class)->except(['show']);
+    });
+
+    // Knowledge
+    Route::prefix('knowledge')->name('knowledge.')->group(function () {
+        Route::patch('notes/{note}/pin', [NoteController::class, 'togglePin'])->name('notes.pin');
+        Route::resource('notes', NoteController::class);
+        Route::resource('categories', NoteCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::delete('tags/{tag}', [TagController::class, 'destroy'])->name('tags.destroy');
+    });
+
+    // Projects and tasks
+    Route::post('projects/{project}/tasks', [TaskController::class, 'store'])->name('projects.tasks.store');
+    Route::patch('projects/tasks/{task}', [TaskController::class, 'update'])->name('projects.tasks.update');
+    Route::delete('projects/tasks/{task}', [TaskController::class, 'destroy'])->name('projects.tasks.destroy');
+    Route::resource('projects', ProjectController::class);
+
+    // Subscriptions
+    Route::resource('subscriptions', SubscriptionController::class)->except(['show']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
