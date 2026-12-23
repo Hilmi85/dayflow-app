@@ -31,10 +31,10 @@
                     @auth
                         <x-link-button variant="primary" href="{{ route('dashboard') }}" icon="layout-dashboard">Open dashboard</x-link-button>
                     @else
-                        <x-link-button variant="ghost" href="{{ route('login') }}" icon="log-in">Log in</x-link-button>
+                        {{-- <x-link-button variant="ghost" href="{{ route('login') }}" icon="log-in">Log in</x-link-button>
                         @if (Route::has('register'))
                             <x-link-button variant="primary" href="{{ route('register') }}" icon="arrow-right">Get started</x-link-button>
-                        @endif
+                        @endif --}}
                     @endauth
                 </nav>
             </header>
@@ -88,7 +88,7 @@
             </main>
 
             <footer class="mx-auto w-full max-w-6xl px-4 py-5 text-center text-xs text-ink-muted sm:px-6 lg:px-8">
-                Dikembangkan oleh <span class="font-medium">Ilham Hilmi Hilmawan</span>
+                <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
             </footer>
         </div>
     </body>
