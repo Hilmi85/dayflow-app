@@ -39,7 +39,6 @@
                 </div>
 
                 <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
-                {{-- <p class="text-xs text-brand-200">@2026 Credit | Ilham Hilmi Hilmawan</p> --}}
             </aside>
 
             <!-- Form panel -->
@@ -59,7 +58,9 @@
                     </div>
 
                     <p class="mt-6 text-center text-xs text-ink-muted">Your Life, In Better Flow.</p>
-                    <p class="mt-2 text-center text-xs text-ink-muted lg:hidden">Dikembangkan oleh Ilham Hilmi Hilmawan</p>
+                    <div class="mt-2 flex justify-center lg:hidden">
+                        <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
+                    </div>
                 </div>
             </main>
         </div>
