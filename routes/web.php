@@ -7,16 +7,24 @@ use App\Http\Controllers\Finance\TransactionController;
 use App\Http\Controllers\Knowledge\NoteCategoryController;
 use App\Http\Controllers\Knowledge\NoteController;
 use App\Http\Controllers\Knowledge\TagController;
+use App\Http\Controllers\Notifications\DispatchRemindersController;
+use App\Http\Controllers\Notifications\NotificationPreferenceController;
+use App\Http\Controllers\Notifications\PushSubscriptionController;
+use App\Http\Controllers\Notifications\ReminderController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\TaskController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\Subscriptions\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Called by Vercel Schedules with "Authorization: Bearer <CRON_SECRET>"; CSRF is excluded in bootstrap/app.php.
+Route::post('cron/reminders', DispatchRemindersController::class)->name('cron.reminders');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
@@ -45,12 +53,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Subscriptions
     Route::resource('subscriptions', SubscriptionController::class)->except(['show']);
+
+    // Reminders, notification preferences, and Web Push device subscriptions
+    Route::get('notifications/reminders', [ReminderController::class, 'index'])->name('notifications.reminders');
+    Route::post('notifications/reminders/read', [ReminderController::class, 'markRead'])->name('notifications.reminders.read');
+    Route::post('notifications/reminders/read-all', [ReminderController::class, 'markAllRead'])->name('notifications.reminders.read-all');
+    Route::post('notifications/reminders/dismiss', [ReminderController::class, 'dismiss'])->name('notifications.reminders.dismiss');
+    Route::post('notifications/test', [ReminderController::class, 'test'])->name('notifications.test');
+    Route::patch('notifications/preferences', [NotificationPreferenceController::class, 'update'])->name('notifications.preferences.update');
+    Route::post('push/subscriptions', [PushSubscriptionController::class, 'store'])->name('push.subscriptions.store');
+    Route::delete('push/subscriptions/{pushSubscription}', [PushSubscriptionController::class, 'destroy'])->name('push.subscriptions.destroy');
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
 });
 
 require __DIR__.'/auth.php';

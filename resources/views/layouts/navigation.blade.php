@@ -45,9 +45,15 @@
             'label' => 'Account',
             'items' => [
                 [
-                    'label' => 'Profile & settings',
+                    'label' => 'Profile',
                     'route' => 'profile.edit',
                     'active' => request()->routeIs('profile.*'),
+                    'icon' => 'user-round',
+                ],
+                [
+                    'label' => 'Settings',
+                    'route' => 'settings.edit',
+                    'active' => request()->routeIs('settings.*'),
                     'icon' => 'settings',
                 ],
             ],

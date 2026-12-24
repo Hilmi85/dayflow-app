@@ -11,8 +11,19 @@ Dayflow membantu Anda mengatur bagian penting dari kehidupan sehari-hari dalam s
 - **Menyimpan catatan** berdasarkan kategori atau tanda, termasuk tautan yang ingin disimpan.
 - **Mengatur proyek dan tugas** serta melihat perkembangannya dari belum dikerjakan sampai selesai.
 - **Mencatat langganan** beserta biaya dan tanggal pembayaran berikutnya.
+- **Menerima pengingat di ponsel** untuk tugas, perpanjangan langganan, tenggat proyek, dan anggaran yang perlu perhatian, lewat lonceng notifikasi di aplikasi maupun notifikasi push saat aplikasi ditutup.
 
-Dayflow dibuat untuk penggunaan pribadi dengan tampilan yang sederhana dan nyaman di berbagai ukuran layar. Nilai uang ditampilkan dalam rupiah dan waktu mengikuti zona Asia/Jakarta.
+Dayflow dibuat untuk penggunaan pribadi dengan tampilan yang sederhana dan nyaman di berbagai ukuran layar. Aplikasi juga bisa dipasang ke layar utama ponsel sebagai PWA. Nilai uang ditampilkan dalam rupiah dan waktu mengikuti zona Asia/Jakarta.
+
+## Pengingat & notifikasi ponsel
+
+- Daftar pengingat muncul di ikon **lonceng** pada bilah atas; pengaturan perangkat dan kategori pengingat ada di **Settings → Reminders & notifications** (`/settings#notifications`).
+- Sumber pengingat dihitung otomatis dari data yang sudah ada: tugas (terlambat, hari ini, atau dalam 3 hari ke depan), langganan aktif yang jatuh tempo, tenggat proyek aktif, serta anggaran bulan berjalan yang mencapai 80% atau melebihi batas.
+- Satu kali pengiriman mengirim maksimal 5 notifikasi push per pengguna (bisa diatur lewat `REMINDER_MAX_PUSHES_PER_RUN`); sisanya dikirim pada putaran berikutnya agar ponsel tidak dibanjiri notifikasi sekaligus.
+- Pengiriman push memakai Web Push (VAPID) dengan paket `minishlink/web-push`. Kunci dibuat dengan `php artisan webpush:keys` lalu disimpan sebagai `WEBPUSH_VAPID_PUBLIC_KEY`, `WEBPUSH_VAPID_PRIVATE_KEY`, dan `WEBPUSH_VAPID_SUBJECT` di `.env` (jangan di-commit).
+- Secara lokal, `composer run dev` menjalankan scheduler yang memicu `php artisan reminders:dispatch` setiap 15 menit. Perintah manual: `php artisan reminders:dispatch --dry-run` atau `--user=ID`.
+- Push di ponsel membutuhkan HTTPS (kecuali `localhost`). Untuk menguji dari ponsel di jaringan lokal, gunakan tunnel HTTPS atau URL production.
+- **Production sudah aktif** di <https://dayflow-app-alpha.vercel.app>: ketiga migration sudah dijalankan, environment variable `WEBPUSH_VAPID_*`, `REMINDER_UPCOMING_DAYS`, dan `CRON_SECRET` sudah diset di Vercel, serta `vercel.json` menjadwalkan Vercel Schedule `dispatch-reminders` setiap 15 menit ke `POST /cron/reminders` (dilindungi header `Authorization: Bearer <CRON_SECRET>`).
 
 ## Deploy production
 

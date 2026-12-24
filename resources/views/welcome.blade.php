@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Dayflow brings tasks, projects, personal finances, notes, and subscriptions into one personal dashboard.">
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        @include('layouts.pwa-head')
 
         <title>{{ config('app.name', 'Dayflow') }} — Your Life, In Better Flow.</title>
 

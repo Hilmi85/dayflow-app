@@ -21,6 +21,32 @@ class ProfileTest extends TestCase
         $response->assertOk();
     }
 
+    public function test_profile_page_shows_only_profile_information(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee('Profile Information')
+            ->assertDontSee('Update Password')
+            ->assertDontSee('Reminders &amp; notifications', false)
+            ->assertDontSee('Delete Account');
+    }
+
+    public function test_settings_page_shows_password_notifications_and_account_deletion(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/settings')
+            ->assertOk()
+            ->assertSee('Update Password')
+            ->assertSee('Reminders &amp; notifications', false)
+            ->assertSee('Delete Account')
+            ->assertDontSee('Profile Information');
+    }
+
     public function test_profile_information_can_be_updated(): void
     {
         $user = User::factory()->create();
@@ -85,14 +111,14 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->from('/profile')
+            ->from('/settings')
             ->delete('/profile', [
                 'password' => 'wrong-password',
             ]);
 
         $response
             ->assertSessionHasErrorsIn('userDeletion', 'password')
-            ->assertRedirect('/profile');
+            ->assertRedirect('/settings');
 
         $this->assertNotNull($user->fresh());
     }

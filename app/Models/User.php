@@ -19,6 +19,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Reminder categories that can be enabled or disabled by the user.
+     *
+     * @var list<string>
+     */
+    public const REMINDER_TYPES = ['tasks', 'subscriptions', 'projects', 'budgets'];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -28,8 +35,74 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'onboarding_completed_at' => 'datetime',
+            'notification_preferences' => 'array',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Reminder preferences merged over the defaults (everything enabled).
+     *
+     * @return array{enabled: bool, tasks: bool, subscriptions: bool, projects: bool, budgets: bool}
+     */
+    public function notificationPreferences(): array
+    {
+        $defaults = [
+            'enabled' => true,
+            'tasks' => true,
+            'subscriptions' => true,
+            'projects' => true,
+            'budgets' => true,
+        ];
+
+        $raw = $this->attributes['notification_preferences'] ?? null;
+
+        if (is_string($raw)) {
+            $raw = json_decode($raw, true);
+        }
+
+        $stored = is_array($raw) ? $raw : [];
+        $preferences = $defaults;
+
+        foreach (array_keys($defaults) as $key) {
+            if (array_key_exists($key, $stored)) {
+                $preferences[$key] = (bool) $stored[$key];
+            }
+        }
+
+        return $preferences;
+    }
+
+    /**
+     * Whether reminders of the given category should be shown or pushed for this user.
+     */
+    public function wantsReminder(string $type): bool
+    {
+        if (! in_array($type, self::REMINDER_TYPES, true)) {
+            return false;
+        }
+
+        $preferences = $this->notificationPreferences();
+
+        return $preferences['enabled'] && $preferences[$type];
+    }
+
+    /**
+     * Persist only the provided preference keys, keeping the rest unchanged.
+     *
+     * @param  array<string, mixed>  $values
+     */
+    public function updateNotificationPreferences(array $values): void
+    {
+        $preferences = $this->notificationPreferences();
+
+        foreach (['enabled', ...self::REMINDER_TYPES] as $key) {
+            if (array_key_exists($key, $values)) {
+                $preferences[$key] = (bool) $values[$key];
+            }
+        }
+
+        $this->forceFill(['notification_preferences' => $preferences])->save();
     }
 
     /**
@@ -119,5 +192,21 @@ class User extends Authenticatable
     public function subscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class);
+    }
+
+    /**
+     * @return HasMany<PushSubscription, $this>
+     */
+    public function pushSubscriptions(): HasMany
+    {
+        return $this->hasMany(PushSubscription::class);
+    }
+
+    /**
+     * @return HasMany<ReminderState, $this>
+     */
+    public function reminderStates(): HasMany
+    {
+        return $this->hasMany(ReminderState::class);
     }
 }

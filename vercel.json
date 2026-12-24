@@ -17,5 +17,11 @@
         "service": "app"
       }
     }
-  ]
+  ],
+  "schedules": {
+    "dispatch-reminders": {
+      "schedule": "*/15 * * * *",
+      "path": "/cron/reminders"
+    }
+  }
 }

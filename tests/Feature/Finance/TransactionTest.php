@@ -193,6 +193,61 @@ class TransactionTest extends TestCase
             ->assertDontSee('Bus ticket');
     }
 
+    public function test_index_renders_mobile_summary_order_compact_filters_and_active_chips(): void
+    {
+        $user = User::factory()->create();
+        $food = FinanceCategory::create(['user_id' => $user->id, 'name' => 'Food', 'type' => TransactionType::Expense]);
+
+        Transaction::create(['user_id' => $user->id, 'type' => TransactionType::Income, 'amount' => '5000000.00', 'occurred_on' => '2026-12-02', 'description' => 'Salary']);
+        Transaction::create(['user_id' => $user->id, 'finance_category_id' => $food->id, 'type' => TransactionType::Expense, 'amount' => '45000.00', 'occurred_on' => '2026-12-20', 'description' => 'Lunch']);
+
+        $this->actingAs($user)
+            ->get(route('finance.transactions.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Transaction totals"', false)
+            ->assertSee('aria-label="Net total"', false)
+            ->assertSee('aria-label="Income total"', false)
+            ->assertSee('aria-label="Expense total"', false)
+            ->assertSee('class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4"', false)
+            ->assertSee('Net cash flow')
+            ->assertSee('Surplus')
+            ->assertSee('aria-label="Transaction filters"', false)
+            ->assertSee('aria-label="Mobile transaction filters"', false)
+            ->assertSee('aria-controls="mobile-filters"', false)
+            ->assertSee('id="mobile-filters"', false)
+            ->assertSee('x-data="{ filtersOpen: false }"', false)
+            ->assertSeeInOrder([
+                'aria-label="Transaction totals"',
+                'aria-label="Net total"',
+                'aria-label="Income total"',
+                'aria-label="Expense total"',
+                'aria-label="Mobile transaction filters"',
+                '<table',
+            ], false);
+
+        $this->actingAs($user)
+            ->get(route('finance.transactions.index', ['type' => 'expense']))
+            ->assertOk()
+            ->assertSee('Deficit');
+
+        $this->actingAs($user)
+            ->get(route('finance.transactions.index', [
+                'q' => 'Lunch',
+                'type' => 'expense',
+                'category_id' => $food->id,
+                'from' => '2026-12-01',
+                'to' => '2026-12-31',
+            ]))
+            ->assertOk()
+            ->assertSee('aria-label="Active filters"', false)
+            ->assertSee('Search: Lunch')
+            ->assertSee('Type: Expense')
+            ->assertSee('Category: Food')
+            ->assertSee('From: 1 Dec 2026')
+            ->assertSee('To: 31 Dec 2026')
+            ->assertSee('aria-label="Remove filter Type: Expense"', false);
+    }
+
     public function test_transactions_are_paginated(): void
     {
         $user = User::factory()->create();

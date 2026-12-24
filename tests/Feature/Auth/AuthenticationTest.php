@@ -42,6 +42,26 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_authenticated_users_cannot_visit_login_or_register(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/login')->assertRedirect(route('dashboard', absolute: false));
+        $this->actingAs($user)->get('/register')->assertRedirect(route('dashboard', absolute: false));
+        $this->actingAs($user)->get('/forgot-password')->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_auth_pages_are_not_stored_in_browser_cache(): void
+    {
+        $login = $this->get('/login');
+        $login->assertOk();
+        $this->assertStringContainsString('no-store', (string) $login->headers->get('Cache-Control'));
+
+        $dashboard = $this->actingAs(User::factory()->create())->get('/dashboard');
+        $dashboard->assertOk();
+        $this->assertStringContainsString('no-store', (string) $dashboard->headers->get('Cache-Control'));
+    }
+
     public function test_users_can_logout(): void
     {
         $user = User::factory()->create();

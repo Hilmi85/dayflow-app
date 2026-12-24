@@ -42,6 +42,22 @@ class FrontendLayoutTest extends TestCase
             ->assertSee('aria-label="Account menu"', false);
     }
 
+    public function test_mobile_theme_toggle_is_grouped_inside_the_profile_dropdown(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('hidden sm:inline-flex', false)
+            ->assertSee('sm:hidden', false)
+            ->assertSee('w-64', false)
+            ->assertSee('href="'.route('profile.edit').'"', false)
+            ->assertSee('href="'.route('settings.edit').'"', false)
+            ->assertSee("x-text=\"dark ? 'Switch to light mode' : 'Switch to dark mode'\"", false)
+            ->assertSee('aria-label="Account menu"', false);
+    }
+
     public function test_authenticated_pages_show_the_same_jakarta_date_and_clock_in_the_navbar(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-12-22 19:20:57', 'Asia/Jakarta'));

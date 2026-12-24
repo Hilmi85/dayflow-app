@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="description" content="Sign in to Dayflow to manage tasks, projects, personal finances, notes, and subscriptions.">
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        @include('layouts.pwa-head')
 
         <title>{{ $title ?? config('app.name', 'Dayflow') }}</title>
 

@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Notifications\PushSender;
+use App\Notifications\WebPushSender;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -12,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(PushSender::class, WebPushSender::class);
     }
 
     /**
@@ -22,5 +25,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Surface lazy-loading and silently discarded attribute issues outside production.
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // `composer run dev` should also run the scheduler so reminders:dispatch fires locally.
+        DevCommands::artisan('schedule:work', 'scheduler');
     }
 }

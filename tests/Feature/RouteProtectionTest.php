@@ -94,6 +94,7 @@ class RouteProtectionTest extends TestCase
             route('subscriptions.create'),
             route('subscriptions.edit', $subscription),
             route('profile.edit'),
+            route('settings.edit'),
         ];
 
         foreach ($getRoutes as $url) {

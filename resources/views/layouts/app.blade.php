@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="description" content="Manage tasks, projects, personal finances, notes, and subscriptions in your Dayflow dashboard.">
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        @include('layouts.pwa-head')
 
         <title>{{ $title ?? config('app.name', 'Dayflow') }}</title>
 
@@ -90,9 +91,13 @@
                     </p>
                 </div>
 
-                <x-theme-toggle />
+                <x-notification-center />
 
-                <x-dropdown align="right" width="56" contentClasses="py-1">
+                <span class="hidden sm:inline-flex">
+                    <x-theme-toggle />
+                </span>
+
+                <x-dropdown align="right" width="64" contentClasses="py-1">
                     <x-slot name="trigger">
                         <button
                             type="button"
@@ -115,8 +120,27 @@
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')" class="gap-2.5">
                             <x-icon name="user-round" class="h-4 w-4" />
-                            {{ __('Profile & settings') }}
+                            {{ __('Profile') }}
                         </x-dropdown-link>
+
+                        <x-dropdown-link :href="route('settings.edit')" class="gap-2.5">
+                            <x-icon name="settings" class="h-4 w-4" />
+                            {{ __('Settings') }}
+                        </x-dropdown-link>
+
+                        <!-- Mobile theme toggle, grouped here to keep the topbar uncluttered. -->
+                        <button
+                            type="button"
+                            x-data="themeToggle"
+                            @click="toggle()"
+                            class="flex min-h-10 w-full items-center gap-2.5 px-4 py-2 text-start text-sm leading-5 text-ink transition hover:bg-surface-muted focus:bg-surface-muted focus:outline-none sm:hidden"
+                            aria-label="Toggle color theme"
+                            :title="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+                        >
+                            <x-icon name="sun" class="h-4 w-4 dark:hidden" />
+                            <x-icon name="moon" class="hidden h-4 w-4 dark:block" />
+                            <span x-text="dark ? 'Switch to light mode' : 'Switch to dark mode'">Switch theme</span>
+                        </button>
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
