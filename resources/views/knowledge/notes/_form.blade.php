@@ -41,8 +41,9 @@
     </div>
 
     <div>
-        <x-input-label for="bookmarked_url" value="Bookmarked URL (optional)" />
+        <x-input-label for="bookmarked_url" value="Bookmark URL (optional)" />
         <x-text-input id="bookmarked_url" name="bookmarked_url" type="url" class="mt-1 block w-full" :value="old('bookmarked_url', $note->bookmarked_url)" placeholder="https://example.com/article" />
+        <p class="mt-1 text-xs text-ink-muted">{{ __('Optional. Leave blank if you do not want to save a link.') }}</p>
         <x-input-error :messages="$errors->get('bookmarked_url')" class="mt-2" />
     </div>
 

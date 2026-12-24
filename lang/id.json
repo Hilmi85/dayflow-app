@@ -10,7 +10,6 @@
     "Dashboard": "Dasbor",
     "Finance": "Keuangan",
     "Projects": "Proyek",
-    "Knowledge": "Pengetahuan",
     "Subscriptions": "Langganan",
     "Profile": "Profil",
     "Overview": "Ringkasan",
@@ -245,7 +244,6 @@
     "Log in": "Masuk",
     "Your Life, In Better Flow.": "Hidup lebih teratur, setiap hari.",
     "One calm place for your day, money, notes, and plans.": "Satu tempat tenang untuk mengatur hari, uang, catatan, dan rencana.",
-    "Dayflow brings your daily activity, finances, knowledge, projects, and subscriptions into one simple, elegant personal dashboard.": "Dayflow menyatukan aktivitas harian, keuangan, catatan, proyek, dan langganan dalam satu dasbor pribadi yang sederhana.",
     "Create your account": "Buat akun",
     "A concise overview of today and what is coming next.": "Ringkasan singkat hari ini dan hal yang akan datang.",
     "Income, expenses, budgets, and clear IDR summaries.": "Pemasukan, pengeluaran, anggaran, dan ringkasan IDR.",
@@ -572,5 +570,8 @@
     "Category deleted. Related transactions and budgets are now uncategorized.": "Kategori berhasil dihapus. Transaksi dan anggaran terkait kini tanpa kategori.",
     "Spent :spent of :limit": "Terpakai :spent dari :limit",
     ":amount left": ":amount tersisa",
-    ":amount over budget": ":amount melebihi anggaran"
+    ":amount over budget": ":amount melebihi anggaran",
+    "Bookmark URL (optional)": "URL bookmark (opsional)",
+    "Optional. Leave blank if you do not want to save a link.": "Opsional. Kosongkan jika tidak ingin menyimpan tautan.",
+    "Dayflow brings your daily activity, finances, notes, projects, and subscriptions into one simple, elegant personal dashboard.": "Dayflow menyatukan aktivitas harian, keuangan, catatan, proyek, dan langganan dalam satu dasbor pribadi yang sederhana."
 }

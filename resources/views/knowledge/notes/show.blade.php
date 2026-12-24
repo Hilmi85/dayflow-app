@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="title">{{ $note->title }} · Knowledge · {{ config('app.name') }}</x-slot>
+    <x-slot name="title">{{ $note->title }} · {{ __('Notes') }} · {{ config('app.name') }}</x-slot>
 
     <div class="max-w-3xl space-y-6">
         <div>

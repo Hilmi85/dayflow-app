@@ -28,7 +28,7 @@
                     'icon' => 'folder-kanban',
                 ],
                 [
-                    'label' => __('Knowledge'),
+                    'label' => __('Notes'),
                     'route' => 'knowledge.notes.index',
                     'active' => request()->routeIs('knowledge.*'),
                     'icon' => 'book-open',

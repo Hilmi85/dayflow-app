@@ -1,7 +1,7 @@
 @use('Illuminate\Support\Str')
 
 <x-app-layout>
-    <x-slot name="title">Notes · Knowledge · {{ config('app.name') }}</x-slot>
+    <x-slot name="title">{{ __('Notes') }} · {{ config('app.name') }}</x-slot>
 
     <x-page-header title="Notes" description="Capture ideas, references, and bookmarks.">
         <x-slot:actions>

@@ -35,7 +35,7 @@ class StoreNoteRequest extends FormRequest
                 'integer',
                 Rule::exists('note_categories', 'id')->where('user_id', $userId),
             ],
-            'bookmarked_url' => ['nullable', 'string', 'max:2048', 'url:http,https'],
+            'bookmarked_url' => ['sometimes', 'nullable', 'string', 'max:2048', 'url:http,https'],
             'is_pinned' => ['sometimes', 'boolean'],
             'tags' => ['nullable', 'string', 'max:500'],
         ];

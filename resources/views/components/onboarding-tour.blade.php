@@ -33,7 +33,7 @@
                 'placement' => 'right',
                 'tone' => 'warning',
                 'icon' => 'book-open',
-                'kicker' => 'Knowledge',
+                'kicker' => __('Notes'),
                 'title' => 'Keep useful notes close',
                 'body' => 'Save ideas, links, and reminders in notes, organized with categories and tags.',
             ],

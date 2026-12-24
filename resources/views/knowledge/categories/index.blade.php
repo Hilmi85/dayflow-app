@@ -1,7 +1,7 @@
 @use('Illuminate\Support\Str')
 
 <x-app-layout>
-    <x-slot name="title">Categories &amp; tags · Knowledge · {{ config('app.name') }}</x-slot>
+    <x-slot name="title">{{ __('Categories & tags') }} · {{ __('Notes') }} · {{ config('app.name') }}</x-slot>
 
     <x-page-header title="Categories &amp; tags" description="Group notes so they stay easy to find.">
         <x-slot:actions>

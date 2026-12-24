@@ -50,7 +50,7 @@
                         {{ __('One calm place for your day, money, notes, and plans.') }}
                     </h1>
                     <p class="mt-5 text-lg leading-relaxed text-ink-muted">
-                        {{ __('Dayflow brings your daily activity, finances, knowledge, projects, and subscriptions into one simple, elegant personal dashboard.') }}
+                        {{ __('Dayflow brings your daily activity, finances, notes, projects, and subscriptions into one simple, elegant personal dashboard.') }}
                     </p>
 
                     <div class="mt-8 flex flex-wrap gap-3">
@@ -73,7 +73,7 @@
                     @foreach ([
                         ['title' => 'Dashboard', 'icon' => 'layout-dashboard', 'copy' => 'A concise overview of today and what is coming next.'],
                         ['title' => 'Finance', 'icon' => 'wallet', 'copy' => 'Income, expenses, budgets, and clear IDR summaries.'],
-                        ['title' => 'Knowledge', 'icon' => 'book-open', 'copy' => 'Notes with categories, tags, search, and pinned ideas.'],
+                        ['title' => 'Notes', 'icon' => 'book-open', 'copy' => 'Notes with categories, tags, search, and pinned ideas.'],
                         ['title' => 'Projects', 'icon' => 'folder-kanban', 'copy' => 'Projects and a simple To Do, In Progress, and Done board.'],
                         ['title' => 'Subscriptions', 'icon' => 'repeat', 'copy' => 'Recurring services, monthly cost, and due-soon reminders.'],
                     ] as $module)
