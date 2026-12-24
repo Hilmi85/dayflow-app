@@ -3,14 +3,15 @@
 <x-app-layout>
     <x-slot name="title">Projects · {{ config('app.name') }}</x-slot>
 
-    <x-page-header title="Projects" description="Track projects and move tasks from To Do to Done.">
-        <x-slot:actions>
-            <x-link-button variant="primary" href="{{ route('projects.create') }}"><x-icon name="plus" class="h-4 w-4" />New project</x-link-button>
-        </x-slot:actions>
-    </x-page-header>
+    <x-page-header title="Projects" description="Track projects and move tasks from To Do to Done." />
 
-    <div class="mt-6 space-y-6">
-        <form method="GET" action="{{ route('projects.index') }}" x-data="submitForm()" x-on:submit="submit($event)" class="card grid gap-4 p-4 sm:grid-cols-3 lg:items-end">
+    @php
+        $activeFilterCount = count(array_filter($filters, fn ($value) => filled($value)));
+    @endphp
+
+    <div class="mt-6 space-y-4 lg:space-y-6">
+        <!-- Desktop filters -->
+        <form method="GET" action="{{ route('projects.index') }}" x-data="submitForm()" x-on:submit="submit($event)" class="card hidden gap-4 p-4 lg:grid lg:grid-cols-3 lg:items-end" aria-label="Project filters">
             <div class="sm:col-span-2">
                 <x-input-label for="q" value="Search" />
                 <x-text-input id="q" name="q" type="search" class="mt-1 block w-full" :value="$filters['q'] ?? ''" placeholder="Search title or description" />
@@ -24,11 +25,87 @@
                     @endforeach
                 </x-select-input>
             </div>
-            <div class="flex flex-wrap justify-end gap-2 border-t border-line-subtle pt-3 sm:col-span-3">
+            <div class="flex flex-wrap justify-end gap-2 border-t border-line-subtle pt-3 lg:col-span-3">
                 <x-primary-button type="submit" icon="filter">Apply filters</x-primary-button>
                 <x-link-button variant="ghost" href="{{ route('projects.index') }}" icon="rotate-ccw">Reset</x-link-button>
             </div>
         </form>
+
+        <!-- Compact mobile search and status filter -->
+        <div class="relative z-20 border-b border-line-subtle lg:hidden" x-data="{ filtersOpen: false }" x-on:click.outside="filtersOpen = false" x-on:keydown.escape.window="filtersOpen = false">
+            <form method="GET" action="{{ route('projects.index') }}" x-data="submitForm()" x-on:submit="submit($event)" aria-label="Mobile project filters">
+                <div class="flex items-center gap-2 py-2">
+                    <div class="relative min-w-0 flex-1">
+                        <label for="q-mobile" class="sr-only">Search projects</label>
+                        <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+                        <input id="q-mobile" name="q" type="search" value="{{ $filters['q'] ?? '' }}" placeholder="Search projects" enterkeyhint="search" autocomplete="off" class="field h-9 min-h-0 w-full rounded-xl py-1.5 pl-9 pr-10 text-base">
+                        <button type="submit" x-bind:disabled="submitting" class="absolute right-1 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-ink-muted transition hover:bg-surface-subtle hover:text-primary disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Search projects">
+                            <x-icon name="arrow-right" class="h-4 w-4" />
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        @click="filtersOpen = !filtersOpen"
+                        aria-controls="mobile-project-filters"
+                        x-bind:aria-expanded="filtersOpen.toString()"
+                        x-bind:aria-label="filtersOpen ? 'Close project filters' : 'Open project filters'"
+                        @class([
+                            'relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                            'border-brand-500/30 bg-accent-soft text-accent-soft-ink' => $activeFilterCount > 0,
+                            'border-line bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink' => $activeFilterCount === 0,
+                        ])
+                    >
+                        <x-icon name="filter" class="h-4 w-4" />
+                        @if ($activeFilterCount > 0)
+                            <span class="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-surface bg-primary px-1 text-[9px] font-bold leading-none text-white">{{ $activeFilterCount }}</span>
+                        @endif
+                        <span class="sr-only">Filters</span>
+                    </button>
+                </div>
+
+                <div
+                    id="mobile-project-filters"
+                    x-cloak
+                    x-show="filtersOpen"
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="translate-y-1 opacity-0"
+                    x-transition:enter-end="translate-y-0 opacity-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="translate-y-0 opacity-100"
+                    x-transition:leave-end="translate-y-1 opacity-0"
+                    class="absolute inset-x-2 top-full z-30 mt-1.5 rounded-2xl border border-line bg-surface p-3 shadow-xl shadow-slate-950/15 ring-1 ring-black/5"
+                >
+                    <div class="mb-2.5 flex items-center justify-between gap-3">
+                        <div class="flex min-w-0 items-center gap-2">
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-ink">
+                                <x-icon name="filter" class="h-4 w-4" />
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-semibold text-ink">Filter projects</p>
+                                <p class="text-[10px] text-ink-muted">Choose a project status</p>
+                            </div>
+                        </div>
+                        <a href="{{ route('projects.index') }}" class="shrink-0 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-ink-muted transition hover:bg-surface-muted hover:text-primary">Reset</a>
+                    </div>
+                    <label for="status-mobile" class="block text-[10px] font-semibold text-ink-muted">Status</label>
+                    <select id="status-mobile" name="status" class="field mt-1 h-9 min-h-0 w-full rounded-lg px-2 py-1.5 text-base">
+                        <option value="">All statuses</option>
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status->value }}" @selected(($filters['status'] ?? '') === $status->value)>{{ $status->label() }}</option>
+                        @endforeach
+                    </select>
+                    <div class="mt-2.5 flex items-center gap-2">
+                        <button type="submit" x-bind:disabled="submitting" class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover active:bg-primary-active disabled:opacity-60">
+                            <x-icon name="check" class="h-3.5 w-3.5" />
+                            Apply filters
+                        </button>
+                        <button type="button" @click="filtersOpen = false" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink-muted transition hover:bg-surface-muted hover:text-ink" aria-label="Close filters">
+                            <x-icon name="x" class="h-4 w-4" />
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
 
         @if ($projects->isEmpty())
             <div class="card p-5">
@@ -39,6 +116,10 @@
                 </x-empty-state>
             </div>
         @else
+            <div class="flex justify-end">
+                <x-link-button variant="primary" href="{{ route('projects.create') }}"><x-icon name="plus" class="h-4 w-4" />New project</x-link-button>
+            </div>
+
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @foreach ($projects as $project)
                     @php
