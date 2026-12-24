@@ -4,13 +4,7 @@
 <x-app-layout>
     <x-slot name="title">Subscriptions · {{ config('app.name') }}</x-slot>
 
-    <x-page-header title="Subscriptions" description="Track recurring services, monthly cost, and upcoming payments.">
-        <x-slot:actions>
-            <div class="flex w-full justify-end sm:w-auto">
-                <x-link-button variant="primary" href="{{ route('subscriptions.create') }}"><x-icon name="plus" class="h-4 w-4" />Add subscription</x-link-button>
-            </div>
-        </x-slot:actions>
-    </x-page-header>
+    <x-page-header title="Subscriptions" description="Track recurring services, monthly cost, and upcoming payments." />
 
     @php
         $activeAdvancedFilters = array_filter([
@@ -37,7 +31,7 @@
     <div class="mt-6 space-y-4 lg:space-y-6">
         <!-- Summary -->
         <section class="grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="Subscription summary">
-            <article class="relative col-span-1 min-w-0 overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-3.5 text-white shadow-md shadow-brand-900/10 sm:p-5" aria-label="Monthly equivalent">
+            <article class="relative col-span-1 flex h-full min-h-[148px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-3.5 text-white shadow-md shadow-brand-900/10 sm:min-h-[176px] sm:p-5" aria-label="Monthly equivalent">
                 <div class="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 sm:h-10 sm:w-10">
@@ -48,11 +42,11 @@
                         <p class="text-[9px] text-white/70 sm:text-[11px]">Equivalent cost</p>
                     </div>
                 </div>
-                <p class="relative mt-4 whitespace-nowrap text-[clamp(0.75rem,3.8vw,1.35rem)] font-bold leading-none tracking-tight tabular-nums sm:mt-5">{{ Idr::format($monthlyTotal) }}</p>
+                <p class="relative mt-auto whitespace-nowrap pt-4 text-[clamp(0.75rem,3.8vw,1.35rem)] font-bold leading-none tracking-tight tabular-nums sm:pt-5">{{ Idr::format($monthlyTotal) }}</p>
                 <p class="relative mt-2 text-[9px] text-white/75 sm:text-xs">Yearly plans divided by 12</p>
-            </div>
+            </article>
 
-            <article class="relative col-span-1 min-w-0 overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-3.5 shadow-sm sm:p-5" aria-label="Active subscriptions">
+            <article class="relative col-span-1 flex h-full min-h-[148px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-3.5 shadow-sm sm:min-h-[176px] sm:p-5" aria-label="Active subscriptions">
                 <div class="pointer-events-none absolute -right-5 -top-6 h-20 w-20 rounded-full bg-success/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-success-line bg-surface text-success shadow-sm sm:h-10 sm:w-10">
@@ -63,15 +57,15 @@
                         <p class="text-[9px] text-success-soft-ink/70 sm:text-[11px]">Subscriptions</p>
                     </div>
                 </div>
-                <p class="relative mt-4 text-3xl font-bold leading-none tracking-tight text-success-soft-ink tabular-nums sm:mt-5 sm:text-4xl">{{ $activeCount }}</p>
+                <p class="relative mt-auto pt-4 text-3xl font-bold leading-none tracking-tight text-success-soft-ink tabular-nums sm:pt-5 sm:text-4xl">{{ $activeCount }}</p>
                 <p class="relative mt-2 text-[9px] text-success-soft-ink/75 sm:text-xs">Services currently billed</p>
             </article>
 
-            <article class="col-span-2 overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5" aria-label="Due in the next 7 days">
+            <article class="col-span-2 overflow-hidden rounded-2xl border border-line bg-surface p-3 shadow-sm sm:p-4" aria-label="Due in the next 7 days">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex min-w-0 items-center gap-3">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-warning-line bg-warning-soft text-warning">
-                            <x-icon name="calendar-clock" class="h-5 w-5" />
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-warning-line bg-warning-soft text-warning">
+                            <x-icon name="calendar-clock" class="h-4 w-4" />
                         </span>
                         <div class="min-w-0">
                             <h2 class="text-sm font-semibold text-ink sm:text-base">Due in the next 7 days</h2>
@@ -85,14 +79,14 @@
                     @endif
                 </div>
                 @if ($dueSoon->isEmpty())
-                    <p class="mt-4 rounded-xl border border-dashed border-line px-3 py-3 text-center text-xs text-ink-muted">You are all set. No payments are due soon.</p>
+                    <p class="mt-3 rounded-xl border border-dashed border-line px-3 py-2 text-center text-xs text-ink-muted">You are all set. No payments are due soon.</p>
                 @else
-                    <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                    <ul class="mt-3 grid gap-2 sm:grid-cols-2">
                         @foreach ($dueSoon as $item)
-                            <li class="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line-subtle bg-surface-muted/60 px-3 py-2.5">
+                            <li class="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line-subtle bg-surface-muted/60 px-3 py-2">
                                 <span class="flex min-w-0 items-center gap-2">
-                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface text-ink-muted">
-                                        <x-icon name="repeat" class="h-3.5 w-3.5" />
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-surface text-ink-muted">
+                                        <x-icon name="repeat" class="h-3 w-3" />
                                     </span>
                                     <span class="truncate text-sm font-semibold text-ink">{{ $item->name }}</span>
                                 </span>
@@ -103,6 +97,10 @@
                 @endif
             </article>
         </section>
+
+        <div class="flex justify-end">
+            <x-link-button variant="primary" href="{{ route('subscriptions.create') }}"><x-icon name="plus" class="h-4 w-4" />Add subscription</x-link-button>
+        </div>
 
         <!-- Desktop filters -->
         <form method="GET" action="{{ route('subscriptions.index') }}" x-data="submitForm()" x-on:submit="submit($event)" class="card hidden gap-4 p-4 lg:grid lg:grid-cols-3 lg:items-end" aria-label="Subscription filters">
