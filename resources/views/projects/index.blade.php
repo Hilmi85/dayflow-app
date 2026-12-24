@@ -6,13 +6,36 @@
     <x-page-header title="Projects" description="Track projects and move tasks from To Do to Done." />
 
     @php
-        $activeFilterCount = count(array_filter($filters, fn ($value) => filled($value)));
+        $activeFilters = array_filter([
+            'q' => $filters['q'] ?? null,
+            'status' => $filters['status'] ?? null,
+        ], fn ($value) => filled($value));
+        $activeFilterCount = count($activeFilters);
+
+        $activeFilterChips = [];
+        if (filled($filters['q'] ?? null)) {
+            $activeFilterChips[] = [
+                'label' => 'Search: '.Str::limit($filters['q'], 20),
+                'url' => route('projects.index', array_filter(array_merge($filters, ['q' => null]), fn ($value) => filled($value))),
+            ];
+        }
+        if (filled($filters['status'] ?? null)) {
+            $statusLabel = collect($statuses)->firstWhere('value', $filters['status'])?->label() ?? Str::headline($filters['status']);
+            $activeFilterChips[] = [
+                'label' => 'Status: '.$statusLabel,
+                'url' => route('projects.index', array_filter(array_merge($filters, ['status' => null]), fn ($value) => filled($value))),
+            ];
+        }
     @endphp
 
     <div class="mt-6 space-y-4 lg:space-y-6">
+        <div class="flex justify-end">
+            <x-link-button variant="primary" href="{{ route('projects.create') }}"><x-icon name="plus" class="h-4 w-4" />New project</x-link-button>
+        </div>
+
         <!-- Desktop filters -->
         <form method="GET" action="{{ route('projects.index') }}" x-data="submitForm()" x-on:submit="submit($event)" class="card hidden gap-4 p-4 lg:grid lg:grid-cols-3 lg:items-end" aria-label="Project filters">
-            <div class="sm:col-span-2">
+            <div class="lg:col-span-2">
                 <x-input-label for="q" value="Search" />
                 <x-text-input id="q" name="q" type="search" class="mt-1 block w-full" :value="$filters['q'] ?? ''" placeholder="Search title or description" />
             </div>
@@ -31,10 +54,10 @@
             </div>
         </form>
 
-        <!-- Compact mobile search and status filter -->
-        <div class="relative z-20 border-b border-line-subtle lg:hidden" x-data="{ filtersOpen: false }" x-on:click.outside="filtersOpen = false" x-on:keydown.escape.window="filtersOpen = false">
+        <!-- Compact mobile search and filters, matching the Transactions toolbar -->
+        <div class="card relative z-20 overflow-visible lg:hidden" x-data="{ filtersOpen: false }" x-on:click.outside="filtersOpen = false" x-on:keydown.escape.window="filtersOpen = false">
             <form method="GET" action="{{ route('projects.index') }}" x-data="submitForm()" x-on:submit="submit($event)" aria-label="Mobile project filters">
-                <div class="flex items-center gap-2 py-2">
+                <div class="flex items-center gap-2 px-2.5 py-2">
                     <div class="relative min-w-0 flex-1">
                         <label for="q-mobile" class="sr-only">Search projects</label>
                         <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
@@ -63,6 +86,17 @@
                     </button>
                 </div>
 
+                @if ($activeFilterChips !== [])
+                    <div class="flex items-center gap-1.5 overflow-x-auto border-t border-line-subtle px-2.5 pb-2 pt-0.5" aria-label="Active filters">
+                        @foreach ($activeFilterChips as $chip)
+                            <a href="{{ $chip['url'] }}" class="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-accent-soft px-2 text-[10px] font-semibold text-accent-soft-ink transition hover:bg-brand-100" aria-label="Remove filter {{ $chip['label'] }}">
+                                <span class="whitespace-nowrap">{{ $chip['label'] }}</span>
+                                <x-icon name="x" class="h-2.5 w-2.5" />
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+
                 <div
                     id="mobile-project-filters"
                     x-cloak
@@ -81,7 +115,7 @@
                                 <x-icon name="filter" class="h-4 w-4" />
                             </span>
                             <div class="min-w-0">
-                                <p class="text-xs font-semibold text-ink">Filter projects</p>
+                                <p class="text-xs font-semibold text-ink">Refine projects</p>
                                 <p class="text-[10px] text-ink-muted">Choose a project status</p>
                             </div>
                         </div>
@@ -110,16 +144,9 @@
         @if ($projects->isEmpty())
             <div class="card p-5">
                 <x-empty-state title="No projects yet" description="Create a project to start organizing tasks and tracking progress.">
-                    <x-slot:action>
-                        <x-link-button variant="primary" href="{{ route('projects.create') }}"><x-icon name="plus" class="h-4 w-4" />New project</x-link-button>
-                    </x-slot:action>
                 </x-empty-state>
             </div>
         @else
-            <div class="flex justify-end">
-                <x-link-button variant="primary" href="{{ route('projects.create') }}"><x-icon name="plus" class="h-4 w-4" />New project</x-link-button>
-            </div>
-
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @foreach ($projects as $project)
                     @php
