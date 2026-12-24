@@ -81,7 +81,7 @@
 
         <button
             type="button"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
             @click="sidebarOpen = false"
             aria-label="Close navigation"
         >

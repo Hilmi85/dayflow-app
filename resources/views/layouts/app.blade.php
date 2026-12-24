@@ -49,7 +49,7 @@
             <header class="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-surface/85 px-4 py-2 backdrop-blur sm:px-6 lg:px-8">
                 <button
                     type="button"
-                    class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"
+                    class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"
                     @click="sidebarOpen = true"
                     aria-label="Open navigation"
                     aria-controls="sidebar"
@@ -63,7 +63,8 @@
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
                     <p class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-soft px-2.5 py-0.5 text-[10px] font-semibold text-accent-soft-ink sm:text-[11px]">
                         <x-icon name="calendar" class="h-3 w-3" />
-                        <time datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->format('l, j F Y') }}</time>
+                        <time class="sm:hidden" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->format('D, j M') }}</time>
+                        <time class="hidden sm:inline" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->format('l, j F Y') }}</time>
                     </p>
                     <p class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted sm:text-[11px]">
                         <x-icon name="clock" class="h-3 w-3" />
@@ -71,23 +72,22 @@
                             datetime="{{ $navbarNow->toIso8601String() }}"
                             aria-label="Current time in Jakarta"
                             x-data="{
-                                time: @js($navbarNow->format('H:i:s')),
+                                time: @js($navbarNow->format('H:i')),
                                 init() {
                                     this.updateTime();
-                                    setInterval(() => this.updateTime(), 1000);
+                                    setInterval(() => this.updateTime(), 30000);
                                 },
                                 updateTime() {
                                     this.time = new Date().toLocaleTimeString('en-GB', {
                                         timeZone: 'Asia/Jakarta',
                                         hour: '2-digit',
                                         minute: '2-digit',
-                                        second: '2-digit',
                                         hourCycle: 'h23',
                                     });
                                 },
                             }"
                             x-text="time + ' WIB'"
-                        >{{ $navbarNow->format('H:i:s') }} WIB</time>
+                        >{{ $navbarNow->format('H:i') }} WIB</time>
                     </p>
                 </div>
 
@@ -158,14 +158,42 @@
             </header>
 
             <!-- Page Content -->
-            <main id="main-content" class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main id="main-content" class="mx-auto w-full max-w-7xl px-4 pb-24 pt-5 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8 lg:py-8">
                 {{ $slot }}
             </main>
 
-            <footer class="mx-auto w-full max-w-7xl px-4 pb-6 text-center text-xs text-ink-muted sm:px-6 lg:px-8">
+            <footer class="mx-auto w-full max-w-7xl px-4 pb-24 text-center text-xs text-ink-muted sm:px-6 sm:pb-24 lg:px-8 lg:pb-6">
                 <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
             </footer>
         </div>
+
+        <!-- Primary mobile navigation -->
+        <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 px-1 pt-1.5 shadow-[0_-6px_20px_rgb(15_23_42_/_0.06)] backdrop-blur-lg lg:hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom))" aria-label="Primary mobile navigation">
+            <div class="mx-auto flex max-w-lg items-stretch justify-around gap-1">
+                @foreach ([
+                    ['label' => 'Home', 'route' => 'dashboard', 'icon' => 'layout-dashboard', 'active' => request()->routeIs('dashboard')],
+                    ['label' => 'Finance', 'route' => 'finance.transactions.index', 'icon' => 'wallet', 'active' => request()->routeIs('finance.*')],
+                    ['label' => 'Projects', 'route' => 'projects.index', 'icon' => 'folder-kanban', 'active' => request()->routeIs('projects.*')],
+                    ['label' => 'Notes', 'route' => 'knowledge.notes.index', 'icon' => 'book-open', 'active' => request()->routeIs('knowledge.*')],
+                    ['label' => 'Subs', 'route' => 'subscriptions.index', 'icon' => 'repeat', 'active' => request()->routeIs('subscriptions.*')],
+                ] as $item)
+                    @if (Route::has($item['route']))
+                        <a
+                            href="{{ route($item['route']) }}"
+                            @class([
+                                'flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[9px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-[10px]',
+                                'bg-accent-soft text-accent-soft-ink' => $item['active'],
+                                'text-ink-muted hover:bg-surface-muted hover:text-ink' => ! $item['active'],
+                            ])
+                            @if ($item['active']) aria-current="page" @endif
+                        >
+                            <x-icon :name="$item['icon']" class="h-[18px] w-[18px]" />
+                            <span class="truncate">{{ $item['label'] }}</span>
+                        </a>
+                    @endif
+                @endforeach
+            </div>
+        </nav>
 
         <x-flash />
     </body>
