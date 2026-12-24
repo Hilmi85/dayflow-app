@@ -6,13 +6,7 @@
 <x-app-layout>
     <x-slot name="title">Transactions · Finance · {{ config('app.name') }}</x-slot>
 
-    <x-page-header title="Transactions" description="Track income and expenses in IDR.">
-        <x-slot:actions>
-            <x-link-button class="hidden lg:inline-flex" variant="secondary" href="{{ route('finance.categories.index') }}" icon="tags">Categories</x-link-button>
-            <x-link-button class="hidden lg:inline-flex" variant="secondary" href="{{ route('finance.budgets.index') }}" icon="piggy-bank">Budgets</x-link-button>
-            <x-link-button class="hidden lg:inline-flex" variant="primary" href="{{ route('finance.transactions.create') }}"><x-icon name="plus" class="h-4 w-4" />Add transaction</x-link-button>
-        </x-slot:actions>
-    </x-page-header>
+    <x-page-header title="Transactions" description="Track income and expenses in IDR." />
 
     @php
         $advancedFilters = array_filter([
@@ -141,7 +135,7 @@
             </article>
         </section>
 
-        <section class="flex flex-wrap items-center gap-2 lg:hidden" aria-label="Transaction shortcuts">
+        <section class="flex flex-wrap items-center gap-2" aria-label="Transaction shortcuts">
             <x-link-button variant="secondary" href="{{ route('finance.categories.index') }}" icon="tags">Categories</x-link-button>
             <x-link-button variant="secondary" href="{{ route('finance.budgets.index') }}" icon="piggy-bank">Budgets</x-link-button>
             <x-link-button variant="primary" href="{{ route('finance.transactions.create') }}"><x-icon name="plus" class="h-4 w-4" />Add transaction</x-link-button>
