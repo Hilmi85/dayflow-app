@@ -618,8 +618,8 @@ Alpine.data('notificationCenter', (config = {}) => ({
 
 Alpine.data('pwaInstallPrompt', () => ({
     installPrompt: null,
-    installed: false,
     installing: false,
+    iosHelpOpen: false,
     isStandalone: false,
     showIOSHint: false,
 
@@ -635,7 +635,7 @@ Alpine.data('pwaInstallPrompt', () => ({
         };
         this.handleInstalled = () => {
             this.installPrompt = null;
-            this.installed = true;
+            this.iosHelpOpen = false;
         };
 
         window.addEventListener('beforeinstallprompt', this.handleInstallPrompt);
@@ -657,11 +657,7 @@ Alpine.data('pwaInstallPrompt', () => ({
 
         try {
             promptEvent.prompt();
-            const choice = await promptEvent.userChoice;
-
-            if (choice?.outcome === 'accepted') {
-                this.installed = true;
-            }
+            await promptEvent.userChoice;
         } catch {
             // The browser may dismiss or reject the install prompt.
         } finally {

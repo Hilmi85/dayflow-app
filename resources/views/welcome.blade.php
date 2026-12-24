@@ -28,20 +28,37 @@
                 </a>
 
                 <nav class="flex items-center gap-2" aria-label="{{ __('Account') }}">
-                    <button
-                        type="button"
-                        x-cloak
-                        x-show="installPrompt || showIOSHint"
-                        @click="installPrompt ? install() : $refs.installInstructions.scrollIntoView({ behavior: 'smooth', block: 'center' })"
-                        :disabled="installing"
-                        aria-label="{{ __('Install Dayflow app') }}"
-                        :title="@js(__('Install Dayflow app'))"
-                        class="inline-flex h-8 w-8 items-center justify-center gap-2 rounded-md border border-line bg-surface px-0 text-ink-muted shadow-sm transition hover:border-accent/40 hover:bg-accent-soft hover:text-accent-soft-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:px-3"
-                    >
-                        <x-icon name="download" class="h-4 w-4" />
-                        <span class="hidden text-xs font-semibold sm:inline">{{ __('Install') }}</span>
-                    </button>
                     <x-theme-toggle />
+                    <div
+                        class="relative"
+                        @click.outside="iosHelpOpen = false"
+                        @keydown.escape.window="iosHelpOpen = false"
+                    >
+                        <button
+                            type="button"
+                            x-cloak
+                            x-show="installPrompt || showIOSHint"
+                            @click="installPrompt ? install() : iosHelpOpen = !iosHelpOpen"
+                            :disabled="installing"
+                            aria-label="DOWNLOAD DAYFLOW"
+                            aria-controls="ios-install-help"
+                            :aria-expanded="(showIOSHint && iosHelpOpen).toString()"
+                            title="DOWNLOAD DAYFLOW"
+                            class="inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-[10px] font-bold tracking-wide text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:px-4 sm:text-xs"
+                        >
+                            <x-icon name="download" class="h-4 w-4" />
+                            DOWNLOAD DAYFLOW
+                        </button>
+                        <div
+                            id="ios-install-help"
+                            x-cloak
+                            x-show="showIOSHint && iosHelpOpen"
+                            role="status"
+                            class="absolute right-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-3 text-xs leading-relaxed text-ink-muted shadow-xl"
+                        >
+                            {{ __('On iPhone and iPad, open Safari, tap Share, then choose Add to Home Screen.') }}
+                        </div>
+                    </div>
                     @auth
                         <x-link-button variant="primary" href="{{ route('dashboard') }}" icon="layout-dashboard">{{ __('Open dashboard') }}</x-link-button>
                     @else
@@ -81,40 +98,6 @@
                         @endauth
                     </div>
                 </div>
-
-                <section
-                    x-ref="installInstructions"
-                    x-cloak
-                    x-show="installPrompt || showIOSHint || installed || isStandalone"
-                    class="relative mt-8 flex max-w-2xl flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface-muted/40 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
-                    aria-labelledby="install-dayflow-heading"
-                >
-                    <span class="absolute inset-y-0 start-0 w-1 bg-accent" aria-hidden="true"></span>
-
-                    <div class="flex min-w-0 items-start gap-3 ps-1">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-ink" aria-hidden="true">
-                            <x-icon name="download" class="h-5 w-5" x-show="!installed && !isStandalone" />
-                            <x-icon name="circle-check" class="h-5 w-5" x-show="installed || isStandalone" />
-                        </span>
-                        <div class="min-w-0">
-                            <h2 id="install-dayflow-heading" class="text-sm font-semibold text-ink" x-text="installed || isStandalone ? @js(__('Dayflow is installed on this device.')) : @js(__('Install Dayflow app'))"></h2>
-                            <p x-cloak x-show="installPrompt" class="mt-1 text-xs leading-relaxed text-ink-muted">{{ __('Tip: install Dayflow to your Home Screen for a full-screen, app-like experience and more reliable phone notifications.') }}</p>
-                            <p x-cloak x-show="showIOSHint" class="mt-1 text-xs leading-relaxed text-ink-muted">{{ __('On iPhone and iPad, open Safari, tap Share, then choose Add to Home Screen.') }}</p>
-                        </div>
-                    </div>
-
-                    <button
-                        type="button"
-                        x-cloak
-                        x-show="installPrompt"
-                        @click="install()"
-                        :disabled="installing"
-                        class="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-60 sm:w-auto"
-                    >
-                        <x-icon name="download" class="h-4 w-4" />
-                        {{ __('Install Dayflow app') }}
-                    </button>
-                </section>
 
                 <section aria-label="{{ __('Dayflow modules') }}" class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach ([
