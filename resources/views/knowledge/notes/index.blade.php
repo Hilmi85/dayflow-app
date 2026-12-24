@@ -5,8 +5,10 @@
 
     <x-page-header title="Notes" description="Capture ideas, references, and bookmarks.">
         <x-slot:actions>
-            <x-link-button variant="secondary" href="{{ route('knowledge.categories.index') }}" icon="tags">Categories &amp; tags</x-link-button>
-            <x-link-button variant="primary" href="{{ route('knowledge.notes.create') }}"><x-icon name="plus" class="h-4 w-4" />New note</x-link-button>
+            <div class="flex w-full flex-nowrap items-center justify-end gap-2 sm:w-auto">
+                <x-link-button variant="secondary" href="{{ route('knowledge.categories.index') }}" icon="tags">Categories &amp; tags</x-link-button>
+                <x-link-button variant="primary" href="{{ route('knowledge.notes.create') }}"><x-icon name="plus" class="h-4 w-4" />New note</x-link-button>
+            </div>
         </x-slot:actions>
     </x-page-header>
 
