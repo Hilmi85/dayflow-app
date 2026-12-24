@@ -141,42 +141,10 @@
             </article>
         </section>
 
-        <section class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:hidden" aria-label="Transaction shortcuts">
-            <a href="{{ route('finance.transactions.create') }}" class="group relative col-span-2 flex min-h-[68px] items-center justify-between overflow-hidden rounded-2xl bg-linear-to-r from-brand-700 to-brand-600 px-4 py-3 text-white shadow-md shadow-brand-900/10 transition hover:shadow-lg hover:shadow-brand-900/15 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
-                <span class="pointer-events-none absolute -right-4 -top-10 h-28 w-28 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></span>
-                <span class="relative flex min-w-0 items-center gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 shadow-inner">
-                        <x-icon name="plus" class="h-5 w-5" />
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-semibold tracking-wide">Add transaction</span>
-                        <span class="mt-0.5 block text-[11px] text-white/75">Record income or expense</span>
-                    </span>
-                </span>
-                <span class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 transition group-hover:translate-x-0.5" aria-hidden="true">
-                    <x-icon name="arrow-right" class="h-4 w-4" />
-                </span>
-            </a>
-
-            <a href="{{ route('finance.categories.index') }}" class="group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-surface p-3 shadow-sm transition hover:border-brand-200 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-200 bg-accent-soft text-accent-soft-ink transition group-hover:scale-105">
-                    <x-icon name="tags" class="h-4 w-4" />
-                </span>
-                <span class="min-w-0">
-                    <span class="block truncate text-xs font-semibold text-ink">Categories</span>
-                    <span class="mt-0.5 block truncate text-[10px] text-ink-muted">Manage labels</span>
-                </span>
-            </a>
-
-            <a href="{{ route('finance.budgets.index') }}" class="group flex min-h-[68px] min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-surface p-3 shadow-sm transition hover:border-emerald-200 hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-success-line bg-success-soft text-success-soft-ink transition group-hover:scale-105">
-                    <x-icon name="piggy-bank" class="h-4 w-4" />
-                </span>
-                <span class="min-w-0">
-                    <span class="block truncate text-xs font-semibold text-ink">Budgets</span>
-                    <span class="mt-0.5 block truncate text-[10px] text-ink-muted">Monthly limits</span>
-                </span>
-            </a>
+        <section class="flex flex-wrap items-center gap-2 lg:hidden" aria-label="Transaction shortcuts">
+            <x-link-button variant="secondary" href="{{ route('finance.categories.index') }}" icon="tags">Categories</x-link-button>
+            <x-link-button variant="secondary" href="{{ route('finance.budgets.index') }}" icon="piggy-bank">Budgets</x-link-button>
+            <x-link-button variant="primary" href="{{ route('finance.transactions.create') }}"><x-icon name="plus" class="h-4 w-4" />Add transaction</x-link-button>
         </section>
 
         <!-- Transactions list -->
