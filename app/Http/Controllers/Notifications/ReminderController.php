@@ -115,7 +115,7 @@ class ReminderController extends Controller
     {
         if (! $sender->isConfigured()) {
             return response()->json([
-                'message' => 'Web Push is not configured on the server yet. Add VAPID keys and try again.',
+                'message' => __('Web Push is not configured on the server yet. Add VAPID keys and try again.'),
             ], 422);
         }
 
@@ -124,13 +124,13 @@ class ReminderController extends Controller
 
         if ($subscriptions->isEmpty()) {
             return response()->json([
-                'message' => 'No devices have notifications enabled yet. Enable notifications on this device first.',
+                'message' => __('No devices have notifications enabled yet. Enable notifications on this device first.'),
             ], 422);
         }
 
         $payload = [
-            'title' => 'Dayflow test notification',
-            'body' => 'Reminders are working on this device. We will nudge you when tasks, renewals, deadlines, or budgets need attention.',
+            'title' => __('Dayflow test notification'),
+            'body' => __('Reminders are working on this device. We will nudge you when tasks, renewals, deadlines, or budgets need attention.'),
             'url' => route('dashboard'),
             'tag' => 'dayflow-test-'.now()->timestamp,
             'type' => 'test',
@@ -159,7 +159,7 @@ class ReminderController extends Controller
 
         if ($sent === 0) {
             return response()->json([
-                'message' => 'The test notification could not be delivered. Try re-enabling notifications on this device.',
+                'message' => __('The test notification could not be delivered. Try re-enabling notifications on this device.'),
                 'sent' => 0,
                 'failed' => $failed,
                 'expired' => $expired,
@@ -167,7 +167,7 @@ class ReminderController extends Controller
         }
 
         return response()->json([
-            'message' => 'Test notification sent to '.$sent.' '.($sent === 1 ? 'device' : 'devices').'.',
+            'message' => __('Test notification sent to :count device(s).', ['count' => $sent]),
             'sent' => $sent,
             'failed' => $failed,
             'expired' => $expired,

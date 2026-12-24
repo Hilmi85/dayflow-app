@@ -72,7 +72,7 @@ class TransactionController extends Controller
 
         $request->user()->transactions()->create($request->validated());
 
-        return redirect()->route('finance.transactions.index')->with('status', 'Transaction saved.');
+        return redirect()->route('finance.transactions.index')->with('status', __('Transaction saved.'));
     }
 
     public function edit(Request $request, Transaction $transaction): View
@@ -91,7 +91,7 @@ class TransactionController extends Controller
 
         $transaction->update($request->validated());
 
-        return redirect()->route('finance.transactions.index')->with('status', 'Transaction updated.');
+        return redirect()->route('finance.transactions.index')->with('status', __('Transaction updated.'));
     }
 
     public function destroy(Transaction $transaction): RedirectResponse
@@ -100,6 +100,6 @@ class TransactionController extends Controller
 
         $transaction->delete();
 
-        return redirect()->route('finance.transactions.index')->with('status', 'Transaction deleted.');
+        return redirect()->route('finance.transactions.index')->with('status', __('Transaction deleted.'));
     }
 }

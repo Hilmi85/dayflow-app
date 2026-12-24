@@ -2,10 +2,10 @@
     // Only routes that exist are listed so every visible link works.
     $navGroups = [
         [
-            'label' => 'Overview',
+            'label' => __('Overview'),
             'items' => [
                 [
-                    'label' => 'Dashboard',
+                    'label' => __('Dashboard'),
                     'route' => 'dashboard',
                     'active' => request()->routeIs('dashboard'),
                     'icon' => 'layout-dashboard',
@@ -13,28 +13,28 @@
             ],
         ],
         [
-            'label' => 'Workspace',
+            'label' => __('Workspace'),
             'items' => [
                 [
-                    'label' => 'Finance',
+                    'label' => __('Finance'),
                     'route' => 'finance.transactions.index',
                     'active' => request()->routeIs('finance.*'),
                     'icon' => 'wallet',
                 ],
                 [
-                    'label' => 'Projects',
+                    'label' => __('Projects'),
                     'route' => 'projects.index',
                     'active' => request()->routeIs('projects.*'),
                     'icon' => 'folder-kanban',
                 ],
                 [
-                    'label' => 'Knowledge',
+                    'label' => __('Knowledge'),
                     'route' => 'knowledge.notes.index',
                     'active' => request()->routeIs('knowledge.*'),
                     'icon' => 'book-open',
                 ],
                 [
-                    'label' => 'Subscriptions',
+                    'label' => __('Subscriptions'),
                     'route' => 'subscriptions.index',
                     'active' => request()->routeIs('subscriptions.*'),
                     'icon' => 'repeat',
@@ -42,16 +42,16 @@
             ],
         ],
         [
-            'label' => 'Account',
+            'label' => __('Account'),
             'items' => [
                 [
-                    'label' => 'Profile',
+                    'label' => __('Profile'),
                     'route' => 'profile.edit',
                     'active' => request()->routeIs('profile.*'),
                     'icon' => 'user-round',
                 ],
                 [
-                    'label' => 'Settings',
+                    'label' => __('Settings'),
                     'route' => 'settings.edit',
                     'active' => request()->routeIs('settings.*'),
                     'icon' => 'settings',
@@ -71,7 +71,7 @@
     id="sidebar"
     class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 ease-out lg:translate-x-0"
     :class="sidebarOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full lg:translate-x-0'"
-    aria-label="Main navigation"
+    aria-label="{{ __('Main navigation') }}"
 >
     <div class="flex h-16 items-center justify-between border-b border-line px-5">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
@@ -83,7 +83,7 @@
             type="button"
             class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 lg:hidden"
             @click="sidebarOpen = false"
-            aria-label="Close navigation"
+            aria-label="{{ __('Close navigation') }}"
         >
             <x-icon name="x" class="h-5 w-5" />
         </button>
@@ -129,7 +129,7 @@
     <div class="border-t border-line px-5 py-4">
         <p class="flex items-center gap-2 text-xs font-medium text-ink-muted">
             <x-icon name="check-check" class="h-4 w-4" />
-            Your Life, In Better Flow.
+            {{ __('Your Life, In Better Flow.') }}
         </p>
     </div>
 </aside>

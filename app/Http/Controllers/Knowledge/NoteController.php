@@ -85,7 +85,7 @@ class NoteController extends Controller
             return $note;
         });
 
-        return redirect()->route('knowledge.notes.show', $note)->with('status', 'Note created.');
+        return redirect()->route('knowledge.notes.show', $note)->with('status', __('Note created.'));
     }
 
     public function show(Note $note): View
@@ -132,7 +132,7 @@ class NoteController extends Controller
             }
         });
 
-        return redirect()->route('knowledge.notes.show', $note)->with('status', 'Note updated.');
+        return redirect()->route('knowledge.notes.show', $note)->with('status', __('Note updated.'));
     }
 
     public function destroy(Note $note): RedirectResponse
@@ -141,7 +141,7 @@ class NoteController extends Controller
 
         $note->delete();
 
-        return redirect()->route('knowledge.notes.index')->with('status', 'Note deleted.');
+        return redirect()->route('knowledge.notes.index')->with('status', __('Note deleted.'));
     }
 
     public function togglePin(Note $note): RedirectResponse
@@ -150,7 +150,7 @@ class NoteController extends Controller
 
         $note->update(['is_pinned' => ! $note->is_pinned]);
 
-        return back()->with('status', $note->is_pinned ? 'Note pinned.' : 'Note unpinned.');
+        return back()->with('status', __($note->is_pinned ? 'Note pinned.' : 'Note unpinned.'));
     }
 
     /**

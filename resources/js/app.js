@@ -412,7 +412,7 @@ Alpine.data('notificationCenter', (config = {}) => ({
     },
 
     get groups() {
-        const labels = {
+        const labels = config.groupLabels || {
             overdue: 'Overdue',
             today: 'Today',
             upcoming: 'Upcoming',
@@ -473,7 +473,7 @@ Alpine.data('notificationCenter', (config = {}) => ({
             this.alertDueReminders();
         } catch (error) {
             if (!silent || !this.fetched) {
-                this.error = error.message || 'Reminders could not be loaded.';
+                this.error = error.message || config.messages?.loadFailed || 'Reminders could not be loaded.';
             }
         } finally {
             this.fetching = false;
@@ -617,6 +617,7 @@ Alpine.data('notificationCenter', (config = {}) => ({
 }));
 
 Alpine.data('notificationSettings', (config = {}) => ({
+    messages: config.messages || {},
     pushConfigured: Boolean(config.pushConfigured),
     vapidPublicKey: config.vapidPublicKey || '',
     subscribeUrl: config.subscribeUrl || '',
@@ -662,7 +663,7 @@ Alpine.data('notificationSettings', (config = {}) => ({
             try {
                 await this.syncExistingSubscription();
             } catch (error) {
-                this.error = error?.message || 'Could not refresh this device subscription.';
+                this.error = error?.message || this.messages.refreshFailed || 'Could not refresh this device subscription.';
             }
         };
 
@@ -693,7 +694,7 @@ Alpine.data('notificationSettings', (config = {}) => ({
                 try {
                     await this.syncDevice(this.subscription);
                 } catch (error) {
-                    this.error = error?.message || 'Could not refresh this device subscription.';
+                    this.error = error?.message || this.messages.refreshFailed || 'Could not refresh this device subscription.';
                 }
             }
         } catch {
@@ -790,8 +791,8 @@ Alpine.data('notificationSettings', (config = {}) => ({
 
             if (permission !== 'granted') {
                 this.error = permission === 'denied'
-                    ? 'Notifications are blocked for Dayflow. Allow them in your browser or phone settings and try again.'
-                    : 'Notification permission was not granted.';
+                    ? this.messages.permissionDenied || 'Notifications are blocked for Dayflow. Allow them in your browser or phone settings and try again.'
+                    : this.messages.permissionNotGranted || 'Notification permission was not granted.';
 
                 return;
             }
@@ -810,9 +811,9 @@ Alpine.data('notificationSettings', (config = {}) => ({
             this.subscription = subscription;
             await this.syncDevice(subscription);
             this.subscribed = true;
-            this.message = 'Notifications are on for this device.';
+            this.message = this.messages.enabled || 'Notifications are on for this device.';
         } catch (error) {
-            this.error = error?.message || 'Could not enable notifications on this device. Please try again.';
+            this.error = error?.message || this.messages.enableFailed || 'Could not enable notifications on this device. Please try again.';
         } finally {
             this.busy = false;
         }
@@ -844,9 +845,9 @@ Alpine.data('notificationSettings', (config = {}) => ({
 
             this.subscription = null;
             this.subscribed = false;
-            this.message = 'Notifications are off for this device.';
+            this.message = this.messages.disabled || 'Notifications are off for this device.';
         } catch (error) {
-            this.error = error?.message || 'Could not turn off notifications on this device.';
+            this.error = error?.message || this.messages.disableFailed || 'Could not turn off notifications on this device.';
         } finally {
             this.busy = false;
         }
@@ -880,9 +881,9 @@ Alpine.data('notificationSettings', (config = {}) => ({
             }
 
             this.devices = this.devices.filter((candidate) => candidate.id !== device.id);
-            this.message = 'Device removed from reminders.';
+            this.message = this.messages.removed || 'Device removed from reminders.';
         } catch (error) {
-            this.error = error?.message || 'Could not remove this device.';
+            this.error = error?.message || this.messages.removeFailed || 'Could not remove this device.';
         } finally {
             this.busy = false;
         }
@@ -899,9 +900,9 @@ Alpine.data('notificationSettings', (config = {}) => ({
 
         try {
             const data = await requestJson(this.testUrl, { method: 'POST' });
-            this.message = data.message || 'Test notification sent.';
+            this.message = data.message || this.messages.testSent || 'Test notification sent.';
         } catch (error) {
-            this.error = error?.message || 'Could not send a test notification.';
+            this.error = error?.message || this.messages.testFailed || 'Could not send a test notification.';
         } finally {
             this.testing = false;
         }

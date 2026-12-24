@@ -11,10 +11,10 @@ enum BillingCycle: string
 
     public function label(): string
     {
-        return match ($this) {
+        return __(match ($this) {
             self::Monthly => 'Monthly',
             self::Yearly => 'Yearly',
-        };
+        });
     }
 
     /**

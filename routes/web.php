@@ -70,6 +70,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::patch('/settings/language', [SettingsController::class, 'updateLanguage'])->name('settings.language.update');
 });
 
 require __DIR__.'/auth.php';

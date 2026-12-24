@@ -30,9 +30,9 @@
                 </div>
 
                 <div class="max-w-md">
-                    <p class="text-sm font-medium uppercase tracking-[0.2em] text-brand-200">Your Life, In Better Flow.</p>
+                    <p class="text-sm font-medium uppercase tracking-[0.2em] text-brand-200">{{ __('Your Life, In Better Flow.') }}</p>
                     <h1 class="mt-4 text-4xl font-semibold leading-tight tracking-tight">
-                        One calm place for your day, money, notes, and plans.
+                        {{ __('One calm place for your day, money, notes, and plans.') }}
                     </h1>
                     <p class="mt-4 text-base leading-relaxed text-brand-100">
                         Track what matters, skip the noise, and keep everything in one clear view.
@@ -58,7 +58,7 @@
                         {{ $slot }}
                     </div>
 
-                    <p class="mt-6 text-center text-xs text-ink-muted">Your Life, In Better Flow.</p>
+                    <p class="mt-6 text-center text-xs text-ink-muted">{{ __('Your Life, In Better Flow.') }}</p>
                     <div class="mt-2 flex justify-center lg:hidden">
                         <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
                     </div>

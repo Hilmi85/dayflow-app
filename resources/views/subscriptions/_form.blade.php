@@ -12,13 +12,13 @@
     <div class="grid gap-5 sm:grid-cols-2">
         <div>
             <x-input-label for="name" value="Service name" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $subscription->name)" maxlength="120" placeholder="e.g. Music streaming" required />
+            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $subscription->name)" maxlength="120" placeholder="{{ __('e.g. Music streaming') }}" required />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <div>
             <x-input-label for="category" value="Category (optional)" />
-            <x-text-input id="category" name="category" type="text" class="mt-1 block w-full" :value="old('category', $subscription->category)" maxlength="80" placeholder="e.g. Entertainment" />
+            <x-text-input id="category" name="category" type="text" class="mt-1 block w-full" :value="old('category', $subscription->category)" maxlength="80" placeholder="{{ __('e.g. Entertainment') }}" />
             <x-input-error :messages="$errors->get('category')" class="mt-2" />
         </div>
 
@@ -49,12 +49,12 @@
         <input type="hidden" name="is_active" value="0">
         <label for="is_active" class="inline-flex items-center gap-2 text-sm text-ink-muted">
             <input id="is_active" type="checkbox" name="is_active" value="1" class="checkbox" @checked(old('is_active', $subscription->is_active ?? true))>
-            <span>Active subscription (included in monthly totals and reminders)</span>
+            <span>{{ __('Active subscription (included in monthly totals and reminders)') }}</span>
         </label>
     </div>
 
     <div class="flex items-center gap-3">
-        <x-primary-button :icon="$subscription->exists ? 'check' : 'plus'">{{ $subscription->exists ? 'Save changes' : 'Save subscription' }}</x-primary-button>
-        <x-link-button variant="ghost" href="{{ route('subscriptions.index') }}" icon="x">Cancel</x-link-button>
+        <x-primary-button :icon="$subscription->exists ? 'check' : 'plus'">{{ __($subscription->exists ? 'Save changes' : 'Save subscription') }}</x-primary-button>
+        <x-link-button variant="ghost" href="{{ route('subscriptions.index') }}" icon="x">{{ __('Cancel') }}</x-link-button>
     </div>
 </form>

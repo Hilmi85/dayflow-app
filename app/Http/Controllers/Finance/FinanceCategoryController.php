@@ -42,7 +42,7 @@ class FinanceCategoryController extends Controller
 
         $request->user()->financeCategories()->create($request->validated());
 
-        return redirect()->route('finance.categories.index')->with('status', 'Category created.');
+        return redirect()->route('finance.categories.index')->with('status', __('Category created.'));
     }
 
     public function edit(FinanceCategory $category): View
@@ -60,7 +60,7 @@ class FinanceCategoryController extends Controller
 
         $category->update($request->validated());
 
-        return redirect()->route('finance.categories.index')->with('status', 'Category updated.');
+        return redirect()->route('finance.categories.index')->with('status', __('Category updated.'));
     }
 
     public function destroy(FinanceCategory $category): RedirectResponse
@@ -70,6 +70,6 @@ class FinanceCategoryController extends Controller
         $category->delete();
 
         return redirect()->route('finance.categories.index')
-            ->with('status', 'Category deleted. Related transactions and budgets are now uncategorized.');
+            ->with('status', __('Category deleted. Related transactions and budgets are now uncategorized.'));
     }
 }

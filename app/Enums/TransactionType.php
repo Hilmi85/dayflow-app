@@ -9,9 +9,9 @@ enum TransactionType: string
 
     public function label(): string
     {
-        return match ($this) {
+        return __(match ($this) {
             self::Income => 'Income',
             self::Expense => 'Expense',
-        };
+        });
     }
 }

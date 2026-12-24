@@ -27,14 +27,14 @@
                     <span class="text-lg font-semibold tracking-tight">Dayflow</span>
                 </a>
 
-                <nav class="flex items-center gap-2" aria-label="Account">
+                <nav class="flex items-center gap-2" aria-label="{{ __('Account') }}">
                     <x-theme-toggle />
                     @auth
-                        <x-link-button variant="primary" href="{{ route('dashboard') }}" icon="layout-dashboard">Open dashboard</x-link-button>
+                        <x-link-button variant="primary" href="{{ route('dashboard') }}" icon="layout-dashboard">{{ __('Open dashboard') }}</x-link-button>
                     @else
-                        {{-- <x-link-button variant="ghost" href="{{ route('login') }}" icon="log-in">Log in</x-link-button>
+                        {{-- <x-link-button variant="ghost" href="{{ route('login') }}" icon="log-in">{{ __('Log in') }}</x-link-button>
                         @if (Route::has('register'))
-                            <x-link-button variant="primary" href="{{ route('register') }}" icon="arrow-right">Get started</x-link-button>
+                            <x-link-button variant="primary" href="{{ route('register') }}" icon="arrow-right">{{ __('Get started') }}</x-link-button>
                         @endif --}}
                     @endauth
                 </nav>
@@ -44,32 +44,32 @@
                 <div class="max-w-2xl">
                     <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
                         <x-icon name="check-check" class="h-4 w-4" />
-                        Your Life, In Better Flow.
+                        {{ __('Your Life, In Better Flow.') }}
                     </p>
                     <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-                        One calm place for your day, money, notes, and plans.
+                        {{ __('One calm place for your day, money, notes, and plans.') }}
                     </h1>
                     <p class="mt-5 text-lg leading-relaxed text-ink-muted">
-                        Dayflow brings your daily activity, finances, knowledge, projects, and subscriptions into one simple, elegant personal dashboard.
+                        {{ __('Dayflow brings your daily activity, finances, knowledge, projects, and subscriptions into one simple, elegant personal dashboard.') }}
                     </p>
 
                     <div class="mt-8 flex flex-wrap gap-3">
                         @auth
                             <x-link-button variant="primary" href="{{ route('dashboard') }}">
                                 <x-icon name="arrow-right" class="h-4 w-4" />
-                                Open dashboard
+                                {{ __('Open dashboard') }}
                             </x-link-button>
                         @else
                             <x-link-button variant="primary" href="{{ route('register') }}">
                                 <x-icon name="user-round" class="h-4 w-4" />
-                                Create your account
+                                {{ __('Create your account') }}
                             </x-link-button>
-                            <x-link-button variant="secondary" href="{{ route('login') }}" icon="log-in">Log in</x-link-button>
+                            <x-link-button variant="secondary" href="{{ route('login') }}" icon="log-in">{{ __('Log in') }}</x-link-button>
                         @endauth
                     </div>
                 </div>
 
-                <section aria-label="Dayflow modules" class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                <section aria-label="{{ __('Dayflow modules') }}" class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach ([
                         ['title' => 'Dashboard', 'icon' => 'layout-dashboard', 'copy' => 'A concise overview of today and what is coming next.'],
                         ['title' => 'Finance', 'icon' => 'wallet', 'copy' => 'Income, expenses, budgets, and clear IDR summaries.'],
@@ -81,8 +81,8 @@
                             <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-soft text-accent-soft-ink" aria-hidden="true">
                                 <x-icon :name="$module['icon']" class="h-[18px] w-[18px]" />
                             </span>
-                            <h2 class="mt-3 text-sm font-semibold text-ink">{{ $module['title'] }}</h2>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ $module['copy'] }}</p>
+                            <h2 class="mt-3 text-sm font-semibold text-ink">{{ __($module['title']) }}</h2>
+                            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{ __($module['copy']) }}</p>
                         </div>
                     @endforeach
                 </section>

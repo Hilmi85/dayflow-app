@@ -10,10 +10,10 @@ enum TaskStatus: string
 
     public function label(): string
     {
-        return match ($this) {
+        return __(match ($this) {
             self::Todo => 'To Do',
             self::InProgress => 'In Progress',
             self::Done => 'Done',
-        };
+        });
     }
 }

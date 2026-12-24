@@ -98,14 +98,14 @@ class ReminderService
 
             if ($due->lt($today)) {
                 $daysLate = intdiv($today->getTimestamp() - $due->getTimestamp(), 86400);
-                $when = $daysLate === 1 ? 'yesterday' : "{$daysLate} days ago";
+                $when = $daysLate === 1 ? __('yesterday') : __(':days days ago', ['days' => $daysLate]);
 
                 $reminders[] = new Reminder(
                     key: "task:{$task->id}:overdue",
                     type: 'task',
                     group: 'overdue',
                     title: $task->title,
-                    message: "Overdue · was due {$when}{$projectSuffix}",
+                    message: __('Overdue, was due :when', ['when' => $when]).$projectSuffix,
                     url: route('projects.show', $task->project_id),
                     icon: 'list-todo',
                     tone: 'danger',
@@ -118,7 +118,7 @@ class ReminderService
                     type: 'task',
                     group: 'today',
                     title: $task->title,
-                    message: "Task due today{$projectSuffix}",
+                    message: __('Task due today').$projectSuffix,
                     url: route('projects.show', $task->project_id),
                     icon: 'list-todo',
                     tone: 'warning',
@@ -131,7 +131,7 @@ class ReminderService
                     type: 'task',
                     group: 'upcoming',
                     title: $task->title,
-                    message: 'Task due '.$due->format('D, j M').$projectSuffix,
+                    message: __('Task due :date', ['date' => $due->locale(app()->getLocale())->translatedFormat('D, j M')]).$projectSuffix,
                     url: route('projects.show', $task->project_id),
                     icon: 'list-todo',
                     tone: 'accent',
@@ -162,7 +162,7 @@ class ReminderService
             /** @var Subscription $subscription */
             $due = $subscription->next_payment_on->copy()->timezone('Asia/Jakarta')->startOfDay();
             $price = Idr::format((string) $subscription->price);
-            $cycle = $subscription->billing_cycle === BillingCycle::Yearly ? 'per year' : 'per month';
+            $cycle = $subscription->billing_cycle === BillingCycle::Yearly ? __('per year') : __('per month');
             $url = route('subscriptions.index');
 
             if ($due->lt($today)) {
@@ -170,8 +170,8 @@ class ReminderService
                     key: "subscription:{$subscription->id}:overdue",
                     type: 'subscription',
                     group: 'overdue',
-                    title: "{$subscription->name} renewal date passed",
-                    message: 'Next payment was due '.$due->format('D, j M')." · {$price} {$cycle}",
+                    title: __(':name renewal date passed', ['name' => $subscription->name]),
+                    message: __('Next payment was due :date, :price :cycle', ['date' => $due->locale(app()->getLocale())->translatedFormat('D, j M'), 'price' => $price, 'cycle' => $cycle]),
                     url: $url,
                     icon: 'repeat',
                     tone: 'danger',
@@ -183,8 +183,8 @@ class ReminderService
                     key: "subscription:{$subscription->id}:today",
                     type: 'subscription',
                     group: 'today',
-                    title: "{$subscription->name} renews today",
-                    message: "Subscription payment · {$price} {$cycle}",
+                    title: __(':name renews today', ['name' => $subscription->name]),
+                    message: __('Subscription payment, :price :cycle', ['price' => $price, 'cycle' => $cycle]),
                     url: $url,
                     icon: 'repeat',
                     tone: 'warning',
@@ -196,8 +196,8 @@ class ReminderService
                     key: "subscription:{$subscription->id}:upcoming",
                     type: 'subscription',
                     group: 'upcoming',
-                    title: "{$subscription->name} renews soon",
-                    message: 'Renews '.$due->format('D, j M')." · {$price} {$cycle}",
+                    title: __(':name renews soon', ['name' => $subscription->name]),
+                    message: __('Renews :date, :price :cycle', ['date' => $due->locale(app()->getLocale())->translatedFormat('D, j M'), 'price' => $price, 'cycle' => $cycle]),
                     url: $url,
                     icon: 'repeat',
                     tone: 'accent',
@@ -238,8 +238,8 @@ class ReminderService
                     key: "project:{$project->id}:overdue",
                     type: 'project',
                     group: 'overdue',
-                    title: 'Project deadline passed',
-                    message: "\"{$project->title}\" was due {$due->format('D, j M')} · {$progress}% complete",
+                    title: __('Project deadline passed'),
+                    message: __(':name was due :date, :progress% complete', ['name' => $project->title, 'date' => $due->locale(app()->getLocale())->translatedFormat('D, j M'), 'progress' => $progress]),
                     url: $url,
                     icon: 'folder-kanban',
                     tone: 'danger',
@@ -251,8 +251,8 @@ class ReminderService
                     key: "project:{$project->id}:today",
                     type: 'project',
                     group: 'today',
-                    title: 'Project deadline is today',
-                    message: "\"{$project->title}\" · {$progress}% complete",
+                    title: __('Project deadline is today'),
+                    message: __(':name, :progress% complete', ['name' => $project->title, 'progress' => $progress]),
                     url: $url,
                     icon: 'folder-kanban',
                     tone: 'warning',
@@ -264,8 +264,8 @@ class ReminderService
                     key: "project:{$project->id}:upcoming",
                     type: 'project',
                     group: 'upcoming',
-                    title: 'Project deadline '.$due->format('D, j M'),
-                    message: "\"{$project->title}\" · {$progress}% complete",
+                    title: __('Project deadline :date', ['date' => $due->locale(app()->getLocale())->translatedFormat('D, j M')]),
+                    message: __(':name, :progress% complete', ['name' => $project->title, 'progress' => $progress]),
                     url: $url,
                     icon: 'folder-kanban',
                     tone: 'accent',
@@ -332,7 +332,7 @@ class ReminderService
             $percent = Decimal::percent($spentMinor, $limitMinor);
             $spent = Idr::format(Decimal::formatMinor($spentMinor));
             $limit = Idr::format((string) $budget->amount);
-            $name = $budget->category?->name ?? 'Overall';
+            $name = $budget->category?->name ?? __('Overall');
             $url = route('finance.budgets.index', ['period' => $monthKey]);
             $exceeded = $spentMinor >= $limitMinor;
 
@@ -340,8 +340,8 @@ class ReminderService
                 key: 'budget:'.$budget->id.':'.$monthKey.($exceeded ? ':exceeded' : ':warning'),
                 type: 'budget',
                 group: 'budget',
-                title: ($exceeded ? 'Budget exceeded: ' : 'Budget watch: ').$name,
-                message: 'Spent '.$spent.' of '.$limit." ({$percent}%) in ".$monthStart->format('F Y'),
+                title: __($exceeded ? 'Budget exceeded: :name' : 'Budget watch: :name', ['name' => $name]),
+                message: __('Spent :spent of :limit (:percent%) in :month', ['spent' => $spent, 'limit' => $limit, 'percent' => $percent, 'month' => $monthStart->locale(app()->getLocale())->translatedFormat('F Y')]),
                 url: $url,
                 icon: 'piggy-bank',
                 tone: $exceeded ? 'danger' : 'warning',

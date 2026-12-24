@@ -10,10 +10,10 @@ enum TaskPriority: string
 
     public function label(): string
     {
-        return match ($this) {
+        return __(match ($this) {
             self::Low => 'Low',
             self::Medium => 'Medium',
             self::High => 'High',
-        };
+        });
     }
 }

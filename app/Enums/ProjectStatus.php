@@ -11,11 +11,11 @@ enum ProjectStatus: string
 
     public function label(): string
     {
-        return match ($this) {
+        return __(match ($this) {
             self::Planned => 'Planned',
             self::Active => 'Active',
             self::Paused => 'Paused',
             self::Completed => 'Completed',
-        };
+        });
     }
 }

@@ -121,7 +121,7 @@
             <div class="flex items-center justify-between gap-3">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent-soft-ink">
                     <x-icon name="sparkles" class="h-3 w-3" />
-                    Quick tour
+                    {{ __('Quick tour') }}
                 </span>
                 <button
                     type="submit"
@@ -129,7 +129,7 @@
                     :disabled="submitting"
                     class="inline-flex min-h-7 items-center rounded-md px-1.5 text-[11px] font-semibold text-ink-muted transition hover:bg-surface-subtle hover:text-ink disabled:cursor-wait disabled:opacity-60"
                 >
-                    Skip
+                    {{ __('Skip') }}
                 </button>
             </div>
 
@@ -153,16 +153,16 @@
                             <x-icon :name="$step['icon']" class="h-4 w-4" />
                         </span>
                         <div class="min-w-0">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">{{ $step['kicker'] }}</p>
-                            <h2 id="onboarding-title-{{ $stepIndex }}" class="mt-0.5 text-sm font-semibold tracking-tight text-ink">{{ $step['title'] }}</h2>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">{{ __($step['kicker']) }}</p>
+                            <h2 id="onboarding-title-{{ $stepIndex }}" class="mt-0.5 text-sm font-semibold tracking-tight text-ink">{{ __($step['title']) }}</h2>
                         </div>
                     </div>
-                    <p id="onboarding-description-{{ $stepIndex }}" class="mt-2.5 text-xs leading-relaxed text-ink-muted">{{ $step['body'] }}</p>
+                    <p id="onboarding-description-{{ $stepIndex }}" class="mt-2.5 text-xs leading-relaxed text-ink-muted">{{ __($step['body']) }}</p>
                 </div>
             @endforeach
 
             <div class="mt-4 flex items-center justify-between gap-2 border-t border-line-subtle pt-3">
-                <span class="text-[11px] font-medium text-ink-muted" x-text="steps.length ? `${index + 1} of ${steps.length}` : ''"></span>
+                <span class="text-[11px] font-medium text-ink-muted" x-text="steps.length ? `${index + 1} @js(__('of')) ${steps.length}` : ''"></span>
 
                 <div class="flex items-center gap-1.5">
                     <button
@@ -172,7 +172,7 @@
                         x-on:click="previous()"
                         class="inline-flex min-h-8 items-center justify-center rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink transition hover:border-line-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
-                        Back
+                        {{ __('Back') }}
                     </button>
 
                     <button
@@ -181,7 +181,7 @@
                         x-on:click="next()"
                         class="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
-                        Next
+                        {{ __('Next') }}
                         <x-icon name="arrow-right" class="h-3.5 w-3.5" />
                     </button>
 
@@ -193,7 +193,7 @@
                         :disabled="submitting"
                         class="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-70"
                     >
-                        <span x-text="submitting ? 'Opening...' : 'Start exploring'"></span>
+                        <span x-text="submitting ? @js(__('Opening...')) : @js(__('Start exploring'))"></span>
                         <x-icon name="check" class="h-3.5 w-3.5" />
                     </button>
                 </div>

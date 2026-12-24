@@ -28,7 +28,7 @@ class NoteCategoryController extends Controller
 
         $request->user()->noteCategories()->create($request->validated());
 
-        return redirect()->route('knowledge.categories.index')->with('status', 'Category created.');
+        return redirect()->route('knowledge.categories.index')->with('status', __('Category created.'));
     }
 
     public function update(UpdateNoteCategoryRequest $request, NoteCategory $category): RedirectResponse
@@ -37,7 +37,7 @@ class NoteCategoryController extends Controller
 
         $category->update($request->validated());
 
-        return redirect()->route('knowledge.categories.index')->with('status', 'Category updated.');
+        return redirect()->route('knowledge.categories.index')->with('status', __('Category updated.'));
     }
 
     public function destroy(NoteCategory $category): RedirectResponse
@@ -47,6 +47,6 @@ class NoteCategoryController extends Controller
         $category->delete();
 
         return redirect()->route('knowledge.categories.index')
-            ->with('status', 'Category deleted. Its notes are now uncategorized.');
+            ->with('status', __('Category deleted. Its notes are now uncategorized.'));
     }
 }

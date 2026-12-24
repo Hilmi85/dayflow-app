@@ -77,7 +77,7 @@ class SubscriptionController extends Controller
 
         $request->user()->subscriptions()->create($validated);
 
-        return redirect()->route('subscriptions.index')->with('status', 'Subscription saved.');
+        return redirect()->route('subscriptions.index')->with('status', __('Subscription saved.'));
     }
 
     public function edit(Subscription $subscription): View
@@ -96,7 +96,7 @@ class SubscriptionController extends Controller
 
         $subscription->update($request->validated());
 
-        return redirect()->route('subscriptions.index')->with('status', 'Subscription updated.');
+        return redirect()->route('subscriptions.index')->with('status', __('Subscription updated.'));
     }
 
     public function destroy(Subscription $subscription): RedirectResponse
@@ -105,6 +105,6 @@ class SubscriptionController extends Controller
 
         $subscription->delete();
 
-        return redirect()->route('subscriptions.index')->with('status', 'Subscription deleted.');
+        return redirect()->route('subscriptions.index')->with('status', __('Subscription deleted.'));
     }
 }

@@ -8,7 +8,7 @@
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
         @include('layouts.pwa-head')
 
-        <title>{{ $title ?? config('app.name', 'Dayflow') }}</title>
+            <title>{{ $title ?? config('app.name', 'Dayflow') }}</title>
 
         @include('layouts.theme-init')
 
@@ -51,7 +51,7 @@
                     type="button"
                     class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"
                     @click="sidebarOpen = true"
-                    aria-label="Open navigation"
+            aria-label="{{ __('Open navigation') }}"
                     aria-controls="sidebar"
                     aria-expanded="false"
                     x-bind:aria-expanded="sidebarOpen.toString()"
@@ -63,14 +63,14 @@
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
                     <p class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-soft px-2.5 py-0.5 text-[10px] font-semibold text-accent-soft-ink sm:text-[11px]">
                         <x-icon name="calendar" class="h-3 w-3" />
-                        <time class="sm:hidden" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->format('D, j M') }}</time>
-                        <time class="hidden sm:inline" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->format('l, j F Y') }}</time>
+                        <time class="sm:hidden" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->locale(app()->getLocale())->translatedFormat('D, j M') }}</time>
+                        <time class="hidden sm:inline" datetime="{{ $navbarNow->toDateString() }}">{{ $navbarNow->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</time>
                     </p>
                     <p class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface-muted px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted sm:text-[11px]">
                         <x-icon name="clock" class="h-3 w-3" />
                         <time
                             datetime="{{ $navbarNow->toIso8601String() }}"
-                            aria-label="Current time in Jakarta"
+                            aria-label="{{ __('Current time in Jakarta') }}"
                             x-data="{
                                 time: @js($navbarNow->format('H:i')),
                                 init() {
@@ -102,7 +102,7 @@
                         <button
                             type="button"
                             class="flex items-center gap-2.5 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                            aria-label="Account menu"
+                            aria-label="{{ __('Account menu') }}"
                             aria-haspopup="menu"
                             :aria-expanded="open"
                         >
@@ -134,12 +134,12 @@
                             x-data="themeToggle"
                             @click="toggle()"
                             class="flex min-h-10 w-full items-center gap-2.5 px-4 py-2 text-start text-sm leading-5 text-ink transition hover:bg-surface-muted focus:bg-surface-muted focus:outline-none sm:hidden"
-                            aria-label="Toggle color theme"
-                            :title="dark ? 'Switch to light mode' : 'Switch to dark mode'"
+                            aria-label="{{ __('Toggle color theme') }}"
+                            :title="dark ? @js(__('Switch to light mode')) : @js(__('Switch to dark mode'))"
                         >
                             <x-icon name="sun" class="h-4 w-4 dark:hidden" />
                             <x-icon name="moon" class="hidden h-4 w-4 dark:block" />
-                            <span x-text="dark ? 'Switch to light mode' : 'Switch to dark mode'">Switch theme</span>
+                            <span x-text="dark ? @js(__('Switch to light mode')) : @js(__('Switch to dark mode'))">{{ __('Switch theme') }}</span>
                         </button>
 
                         <!-- Authentication -->
@@ -168,14 +168,14 @@
         </div>
 
         <!-- Primary mobile navigation -->
-        <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 px-1 pt-1.5 shadow-[0_-6px_20px_rgb(15_23_42_/_0.06)] backdrop-blur-lg lg:hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom))" aria-label="Primary mobile navigation">
+        <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 px-1 pt-1.5 shadow-[0_-6px_20px_rgb(15_23_42_/_0.06)] backdrop-blur-lg lg:hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom))" aria-label="{{ __('Primary mobile navigation') }}">
             <div class="mx-auto flex max-w-lg items-stretch justify-around gap-1">
                 @foreach ([
-                    ['label' => 'Home', 'route' => 'dashboard', 'icon' => 'layout-dashboard', 'active' => request()->routeIs('dashboard')],
-                    ['label' => 'Finance', 'route' => 'finance.transactions.index', 'icon' => 'wallet', 'active' => request()->routeIs('finance.*')],
-                    ['label' => 'Projects', 'route' => 'projects.index', 'icon' => 'folder-kanban', 'active' => request()->routeIs('projects.*')],
-                    ['label' => 'Notes', 'route' => 'knowledge.notes.index', 'icon' => 'book-open', 'active' => request()->routeIs('knowledge.*')],
-                    ['label' => 'Subs', 'route' => 'subscriptions.index', 'icon' => 'repeat', 'active' => request()->routeIs('subscriptions.*')],
+                    ['label' => __('Home'), 'route' => 'dashboard', 'icon' => 'layout-dashboard', 'active' => request()->routeIs('dashboard')],
+                    ['label' => __('Finance'), 'route' => 'finance.transactions.index', 'icon' => 'wallet', 'active' => request()->routeIs('finance.*')],
+                    ['label' => __('Projects'), 'route' => 'projects.index', 'icon' => 'folder-kanban', 'active' => request()->routeIs('projects.*')],
+                    ['label' => __('Notes'), 'route' => 'knowledge.notes.index', 'icon' => 'book-open', 'active' => request()->routeIs('knowledge.*')],
+                    ['label' => __('Subscriptions short'), 'route' => 'subscriptions.index', 'icon' => 'repeat', 'active' => request()->routeIs('subscriptions.*')],
                 ] as $item)
                     @if (Route::has($item['route']))
                         <a

@@ -18,14 +18,14 @@
     <div>
         <x-input-label for="type" value="Type" />
         <x-select-input id="type" name="type" class="mt-1 block w-full" required>
-            <option value="expense" @selected(old('type', $category->type?->value ?? 'expense') === 'expense')>Expense</option>
-            <option value="income" @selected(old('type', $category->type?->value ?? 'expense') === 'income')>Income</option>
+            <option value="expense" @selected(old('type', $category->type?->value ?? 'expense') === 'expense')>{{ __('Expense') }}</option>
+            <option value="income" @selected(old('type', $category->type?->value ?? 'expense') === 'income')>{{ __('Income') }}</option>
         </x-select-input>
         <x-input-error :messages="$errors->get('type')" class="mt-2" />
     </div>
 
     <div class="flex items-center gap-3">
-        <x-primary-button :icon="$category->exists ? 'check' : 'plus'">{{ $category->exists ? 'Save changes' : 'Add category' }}</x-primary-button>
-        <x-link-button variant="ghost" href="{{ route('finance.categories.index') }}" icon="x">Cancel</x-link-button>
+        <x-primary-button :icon="$category->exists ? 'check' : 'plus'">{{ __($category->exists ? 'Save changes' : 'Add category') }}</x-primary-button>
+        <x-link-button variant="ghost" href="{{ route('finance.categories.index') }}" icon="x">{{ __('Cancel') }}</x-link-button>
     </div>
 </form>

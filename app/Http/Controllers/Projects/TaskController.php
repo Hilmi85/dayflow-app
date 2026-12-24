@@ -28,7 +28,7 @@ class TaskController extends Controller
             'due_on' => $validated['due_on'] ?? null,
         ]);
 
-        return redirect()->route('projects.show', $project)->with('status', 'Task added.');
+        return redirect()->route('projects.show', $project)->with('status', __('Task added.'));
     }
 
     public function update(UpdateTaskRequest $request, Task $task): RedirectResponse
@@ -37,7 +37,7 @@ class TaskController extends Controller
 
         $task->update($request->validated());
 
-        return redirect()->route('projects.show', $task->project_id)->with('status', 'Task updated.');
+        return redirect()->route('projects.show', $task->project_id)->with('status', __('Task updated.'));
     }
 
     public function destroy(Task $task): RedirectResponse
@@ -47,6 +47,6 @@ class TaskController extends Controller
         $projectId = $task->project_id;
         $task->delete();
 
-        return redirect()->route('projects.show', $projectId)->with('status', 'Task deleted.');
+        return redirect()->route('projects.show', $projectId)->with('status', __('Task deleted.'));
     }
 }

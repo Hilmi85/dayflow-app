@@ -16,7 +16,7 @@
             type="button"
             @click="show = false"
             class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-            aria-label="Dismiss message"
+            aria-label="{{ __('Dismiss message') }}"
         >
             <x-icon name="x" class="h-4 w-4" />
         </button>

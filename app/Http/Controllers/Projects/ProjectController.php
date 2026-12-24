@@ -64,7 +64,7 @@ class ProjectController extends Controller
 
         $project = $request->user()->projects()->create($request->validated());
 
-        return redirect()->route('projects.show', $project)->with('status', 'Project created.');
+        return redirect()->route('projects.show', $project)->with('status', __('Project created.'));
     }
 
     public function show(Project $project): View
@@ -109,7 +109,7 @@ class ProjectController extends Controller
 
         $project->update($request->validated());
 
-        return redirect()->route('projects.show', $project)->with('status', 'Project updated.');
+        return redirect()->route('projects.show', $project)->with('status', __('Project updated.'));
     }
 
     public function destroy(Project $project): RedirectResponse
@@ -118,6 +118,6 @@ class ProjectController extends Controller
 
         $project->delete();
 
-        return redirect()->route('projects.index')->with('status', 'Project and its tasks deleted.');
+        return redirect()->route('projects.index')->with('status', __('Project and its tasks deleted.'));
     }
 }

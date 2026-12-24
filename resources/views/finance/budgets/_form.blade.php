@@ -12,12 +12,12 @@
     <div>
         <x-input-label for="finance_category_id" value="Category" />
         <x-select-input id="finance_category_id" name="finance_category_id" class="mt-1 block w-full">
-            <option value="">All categories (overall budget)</option>
+            <option value="">{{ __('All categories (overall budget)') }}</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}" @selected((string) old('finance_category_id', $budget->finance_category_id) === (string) $category->id)>{{ $category->name }}</option>
             @endforeach
         </x-select-input>
-        <p class="mt-1 text-xs text-ink-muted">Budgets use expense categories. An overall budget compares against all expenses in the month.</p>
+        <p class="mt-1 text-xs text-ink-muted">{{ __('Budgets use expense categories. An overall budget compares against all expenses in the month.') }}</p>
         <x-input-error :messages="$errors->get('finance_category_id')" class="mt-2" />
     </div>
 
@@ -34,7 +34,7 @@
     </div>
 
     <div class="flex items-center gap-3">
-        <x-primary-button :icon="$budget->exists ? 'check' : 'plus'">{{ $budget->exists ? 'Save changes' : 'Save budget' }}</x-primary-button>
-        <x-link-button variant="ghost" href="{{ route('finance.budgets.index') }}" icon="x">Cancel</x-link-button>
+        <x-primary-button :icon="$budget->exists ? 'check' : 'plus'">{{ __($budget->exists ? 'Save changes' : 'Save budget') }}</x-primary-button>
+        <x-link-button variant="ghost" href="{{ route('finance.budgets.index') }}" icon="x">{{ __('Cancel') }}</x-link-button>
     </div>
 </form>

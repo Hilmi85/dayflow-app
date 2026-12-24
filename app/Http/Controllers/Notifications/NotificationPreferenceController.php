@@ -26,6 +26,6 @@ class NotificationPreferenceController extends Controller
         return redirect()
             ->route('settings.edit')
             ->withFragment('notifications')
-            ->with('status', 'Notification preferences saved.');
+            ->with('status', __('Notification preferences saved.'));
     }
 }

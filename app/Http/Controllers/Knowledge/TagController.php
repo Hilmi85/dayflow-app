@@ -15,6 +15,6 @@ class TagController extends Controller
         $tag->notes()->detach();
         $tag->delete();
 
-        return back()->with('status', 'Tag deleted.');
+        return back()->with('status', __('Tag deleted.'));
     }
 }

@@ -4,9 +4,9 @@
     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-surface-subtle text-ink-muted">
         <x-icon :name="$icon" class="h-5 w-5" />
     </span>
-    <p class="mt-3 text-sm font-medium text-ink">{{ $title }}</p>
+    <p class="mt-3 text-sm font-medium text-ink">{{ __($title) }}</p>
     @if ($description)
-        <p class="mt-1 max-w-sm text-sm text-ink-muted">{{ $description }}</p>
+        <p class="mt-1 max-w-sm text-sm text-ink-muted">{{ __($description) }}</p>
     @endif
     @if (isset($action))
         <div class="mt-4">

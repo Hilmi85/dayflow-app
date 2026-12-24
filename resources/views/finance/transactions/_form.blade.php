@@ -13,8 +13,8 @@
         <div>
             <x-input-label for="type" value="Type" />
             <x-select-input id="type" name="type" class="mt-1 block w-full" required>
-                <option value="expense" @selected(old('type', $transaction->type?->value ?? 'expense') === 'expense')>Expense</option>
-                <option value="income" @selected(old('type', $transaction->type?->value ?? 'expense') === 'income')>Income</option>
+                <option value="expense" @selected(old('type', $transaction->type?->value ?? 'expense') === 'expense')>{{ __('Expense') }}</option>
+                <option value="income" @selected(old('type', $transaction->type?->value ?? 'expense') === 'income')>{{ __('Income') }}</option>
             </x-select-input>
             <x-input-error :messages="$errors->get('type')" class="mt-2" />
         </div>
@@ -34,26 +34,26 @@
         <div>
             <x-input-label for="finance_category_id" value="Category" />
             <x-select-input id="finance_category_id" name="finance_category_id" class="mt-1 block w-full">
-                <option value="">Uncategorized</option>
+                <option value="">{{ __('Uncategorized') }}</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}" @selected((string) old('finance_category_id', $transaction->finance_category_id) === (string) $category->id)>
                         {{ $category->name }} ({{ $category->type->label() }})
                     </option>
                 @endforeach
             </x-select-input>
-            <p class="mt-1 text-xs text-ink-muted">The category type must match the transaction type.</p>
+            <p class="mt-1 text-xs text-ink-muted">{{ __('The category type must match the transaction type.') }}</p>
             <x-input-error :messages="$errors->get('finance_category_id')" class="mt-2" />
         </div>
     </div>
 
     <div>
         <x-input-label for="description" value="Description (optional)" />
-        <x-textarea-input id="description" name="description" rows="3" class="mt-1 block w-full" placeholder="What was this for?">{{ old('description', $transaction->description) }}</x-textarea-input>
+        <x-textarea-input id="description" name="description" rows="3" class="mt-1 block w-full" placeholder="{{ __('What was this for?') }}">{{ old('description', $transaction->description) }}</x-textarea-input>
         <x-input-error :messages="$errors->get('description')" class="mt-2" />
     </div>
 
     <div class="flex items-center gap-3">
-        <x-primary-button :icon="$transaction->exists ? 'check' : 'plus'">{{ $transaction->exists ? 'Save changes' : 'Add transaction' }}</x-primary-button>
-        <x-link-button variant="ghost" href="{{ route('finance.transactions.index') }}" icon="x">Cancel</x-link-button>
+        <x-primary-button :icon="$transaction->exists ? 'check' : 'plus'">{{ __($transaction->exists ? 'Save changes' : 'Add transaction') }}</x-primary-button>
+        <x-link-button variant="ghost" href="{{ route('finance.transactions.index') }}" icon="x">{{ __('Cancel') }}</x-link-button>
     </div>
 </form>

@@ -5,7 +5,7 @@
         <div>
             <a href="{{ route('knowledge.notes.index') }}" class="inline-flex min-h-7 items-center gap-1 rounded-md bg-accent-soft px-2 py-0 text-xs font-semibold text-accent-soft-ink transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
                 <x-icon name="arrow-left" class="h-3.5 w-3.5" />
-                All notes
+                {{ __('All notes') }}
             </a>
         </div>
 
@@ -15,7 +15,7 @@
                 @if ($note->is_pinned)
                     <x-status-badge color="amber">
                         <x-icon name="pin" class="h-3.5 w-3.5" />
-                        Pinned
+                        {{ __('Pinned') }}
                     </x-status-badge>
                 @endif
             </div>
@@ -41,27 +41,27 @@
                 </p>
             @endif
 
-            <div class="mt-5 whitespace-pre-line text-sm leading-relaxed text-ink">{{ $note->body ?: 'No content yet.' }}</div>
+            <div class="mt-5 whitespace-pre-line text-sm leading-relaxed text-ink">{{ $note->body ?: __('No content yet.') }}</div>
 
             <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
                 <x-icon name="clock" class="h-3.5 w-3.5" />
-                Created {{ $note->created_at->format('j M Y, H:i') }} &middot; Updated {{ $note->updated_at->format('j M Y, H:i') }}
+                {{ __('Created :date. Updated :updated', ['date' => $note->created_at->locale(app()->getLocale())->translatedFormat('j M Y, H:i'), 'updated' => $note->updated_at->locale(app()->getLocale())->translatedFormat('j M Y, H:i')]) }}
             </p>
 
             <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line-subtle pt-4">
                 <x-link-button variant="primary" href="{{ route('knowledge.notes.edit', $note) }}">
                     <x-icon name="pencil" class="h-4 w-4" />
-                    Edit
+                    {{ __('Edit') }}
                 </x-link-button>
                 <form method="POST" action="{{ route('knowledge.notes.pin', $note) }}" x-data="submitForm()" x-on:submit="submit($event)">
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="inline-flex min-h-8 items-center justify-center gap-1 rounded-md border border-line bg-surface-muted px-2 py-0 text-sm font-semibold text-ink shadow-sm transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60" x-bind:disabled="submitting">
                         <x-icon :name="$note->is_pinned ? 'pin-off' : 'pin'" class="h-3.5 w-3.5" />
-                        {{ $note->is_pinned ? 'Unpin' : 'Pin' }}
+                        {{ __($note->is_pinned ? 'Unpin' : 'Pin') }}
                     </button>
                 </form>
-                <form method="POST" action="{{ route('knowledge.notes.destroy', $note) }}" class="ms-auto" x-data="submitForm('Delete this note?')" x-on:submit="submit($event)">
+                <form method="POST" action="{{ route('knowledge.notes.destroy', $note) }}" class="ms-auto" x-data="submitForm(@js(__('Delete this note?')))" x-on:submit="submit($event)">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="inline-flex min-h-8 items-center gap-1 rounded-md border border-danger-line bg-danger-soft px-2 py-0 text-sm font-semibold text-danger-soft-ink transition hover:bg-danger-line disabled:opacity-60" x-bind:disabled="submitting">

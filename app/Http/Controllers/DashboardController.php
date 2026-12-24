@@ -41,11 +41,11 @@ class DashboardController extends Controller
             : $now->year;
         $financeMonthStart = Carbon::createFromDate($financeYear, $financeMonth, 1, 'Asia/Jakarta')->startOfMonth();
         $financeMonthEnd = $financeMonthStart->copy()->endOfMonth();
-        $financeMonthLabel = $financeMonthStart->format('F Y');
+        $financeMonthLabel = $financeMonthStart->locale(app()->getLocale())->translatedFormat('F Y');
         $financeMonths = [];
 
         for ($month = 1; $month <= 12; $month++) {
-            $financeMonths[$month] = Carbon::createFromDate(2000, $month, 1, 'Asia/Jakarta')->format('F');
+            $financeMonths[$month] = Carbon::createFromDate(2000, $month, 1, 'Asia/Jakarta')->locale(app()->getLocale())->translatedFormat('F');
         }
 
         $taskSummary = $user->tasks()
@@ -155,7 +155,7 @@ class DashboardController extends Controller
         for ($i = 5; $i >= 0; $i--) {
             $month = $financeMonthStart->copy()->subMonths($i);
             $cashflowBuckets[$month->format('Y-m')] = [
-                'label' => $month->format('M Y'),
+                'label' => $month->locale(app()->getLocale())->translatedFormat('M Y'),
                 'income' => 0,
                 'expense' => 0,
             ];

@@ -40,7 +40,7 @@
     </div>
 
     <div class="flex items-center gap-3">
-        <x-primary-button :icon="$project->exists ? 'check' : 'plus'">{{ $project->exists ? 'Save changes' : 'Create project' }}</x-primary-button>
-        <x-link-button variant="ghost" href="{{ $project->exists ? route('projects.show', $project) : route('projects.index') }}" icon="x">Cancel</x-link-button>
+        <x-primary-button :icon="$project->exists ? 'check' : 'plus'">{{ __($project->exists ? 'Save changes' : 'Create project') }}</x-primary-button>
+        <x-link-button variant="ghost" href="{{ $project->exists ? route('projects.show', $project) : route('projects.index') }}" icon="x">{{ __('Cancel') }}</x-link-button>
     </div>
 </form>

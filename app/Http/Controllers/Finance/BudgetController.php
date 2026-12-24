@@ -79,7 +79,7 @@ class BudgetController extends Controller
         $budget = $request->user()->budgets()->create($request->validated());
 
         return redirect()->route('finance.budgets.index', ['period' => $budget->period_start->format('Y-m')])
-            ->with('status', 'Budget saved.');
+            ->with('status', __('Budget saved.'));
     }
 
     public function edit(Request $request, Budget $budget): View
@@ -99,7 +99,7 @@ class BudgetController extends Controller
         $budget->update($request->validated());
 
         return redirect()->route('finance.budgets.index', ['period' => $budget->period_start->format('Y-m')])
-            ->with('status', 'Budget updated.');
+            ->with('status', __('Budget updated.'));
     }
 
     public function destroy(Budget $budget): RedirectResponse
@@ -109,7 +109,7 @@ class BudgetController extends Controller
         $period = $budget->period_start->format('Y-m');
         $budget->delete();
 
-        return redirect()->route('finance.budgets.index', ['period' => $period])->with('status', 'Budget deleted.');
+        return redirect()->route('finance.budgets.index', ['period' => $period])->with('status', __('Budget deleted.'));
     }
 
     /**

@@ -6,6 +6,8 @@
         'readAllUrl' => route('notifications.reminders.read-all'),
         'dismissUrl' => route('notifications.reminders.dismiss'),
         'settingsUrl' => route('settings.edit').'#notifications',
+        'messages' => ['loadFailed' => __('Reminders could not be loaded.')],
+        'groupLabels' => ['overdue' => __('Overdue'), 'today' => __('Today'), 'upcoming' => __('Upcoming'), 'budget' => __('Budget watch')],
     ];
 @endphp
 
@@ -21,7 +23,7 @@
         @click="toggle()"
         :aria-expanded="open.toString()"
         aria-controls="notification-panel"
-        aria-label="Notifications and reminders"
+        aria-label="{{ __('Notifications and reminders') }}"
         class="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
         <x-icon name="bell" class="h-4 w-4" />
@@ -47,20 +49,20 @@
         x-transition:leave-end="opacity-0 translate-y-1 scale-[0.98]"
         tabindex="-1"
         role="dialog"
-        aria-label="Reminders"
+        aria-label="{{ __('Reminders') }}"
         class="fixed left-4 right-4 top-[4.5rem] z-50 overflow-hidden rounded-xl border border-line bg-surface shadow-xl focus:outline-none sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[min(22rem,calc(100vw-2rem))]"
     >
-        <p class="sr-only" role="status" x-text="loading ? 'Loading reminders' : (unreadCount > 0 ? unreadCount + ' unread reminders' : 'No unread reminders')"></p>
+        <p class="sr-only" role="status" x-text="loading ? @js(__('Loading reminders')) : (unreadCount > 0 ? unreadCount + ' ' + @js(__('unread reminders')) : @js(__('No unread reminders')))"></p>
 
         <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
             <div class="flex min-w-0 items-center gap-2">
                 <x-icon name="bell" class="h-4 w-4 text-accent" />
-                <p class="text-sm font-semibold text-ink">Reminders</p>
+                <p class="text-sm font-semibold text-ink">{{ __('Reminders') }}</p>
                 <span
                     x-cloak
                     x-show="unreadCount > 0"
                     class="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent-soft-ink"
-                    x-text="unreadCount + ' new'"
+                    x-text="unreadCount + ' ' + @js(__('new'))"
                 ></span>
             </div>
             <button
@@ -70,7 +72,7 @@
                 class="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-semibold text-accent transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-default disabled:opacity-40"
             >
                 <x-icon name="check-check" class="h-3.5 w-3.5" />
-                Mark all read
+                {{ __('Mark all read') }}
             </button>
         </div>
 
@@ -105,7 +107,7 @@
                     class="mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
                     <x-icon name="refresh-cw" class="h-3.5 w-3.5" />
-                    Try again
+                    {{ __('Try again') }}
                 </button>
             </div>
 
@@ -114,8 +116,8 @@
                 <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-success-soft text-success-soft-ink">
                     <x-icon name="circle-check" class="h-5 w-5" />
                 </span>
-                <p class="mt-3 text-sm font-semibold text-ink">You're all caught up</p>
-                <p class="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-ink-muted">New reminders for tasks, renewals, project deadlines, and budgets will appear here.</p>
+                <p class="mt-3 text-sm font-semibold text-ink">{{ __('You\'re all caught up') }}</p>
+                <p class="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-ink-muted">{{ __('New reminders for tasks, renewals, project deadlines, and budgets will appear here.') }}</p>
             </div>
 
             <!-- Grouped reminders -->
@@ -154,20 +156,20 @@
                                                 @click="markRead(reminder)"
                                                 :disabled="actionKey !== null"
                                                 class="inline-flex min-h-7 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-accent transition hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
-                                                :aria-label="'Mark as read: ' + reminder.title"
+                                                :aria-label="@js(__('Mark as read:')) + ' ' + reminder.title"
                                             >
                                                 <x-icon name="check" class="h-3 w-3" />
-                                                Mark read
+                                                {{ __('Mark read') }}
                                             </button>
                                             <button
                                                 type="button"
                                                 @click="dismiss(reminder)"
                                                 :disabled="actionKey !== null"
                                                 class="inline-flex min-h-7 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-ink-muted transition hover:bg-surface-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-50"
-                                                :aria-label="'Dismiss reminder: ' + reminder.title"
+                                                :aria-label="@js(__('Dismiss reminder:')) + ' ' + reminder.title"
                                             >
                                                 <x-icon name="x" class="h-3 w-3" />
-                                                Dismiss
+                                                {{ __('Dismiss') }}
                                             </button>
                                         </div>
                                     </div>
@@ -180,7 +182,7 @@
 
             <div x-show="loading && reminders.length > 0" class="flex items-center justify-center gap-2 border-t border-line-subtle px-4 py-2 text-[11px] text-ink-muted">
                 <x-icon name="loader-circle" class="h-3.5 w-3.5 animate-spin" />
-                Refreshing…
+                {{ __('Refreshing...') }}
             </div>
         </div>
 
@@ -191,7 +193,7 @@
             >
                 <span class="inline-flex items-center gap-1.5">
                     <x-icon name="smartphone" class="h-3.5 w-3.5" />
-                    Notification settings
+                    {{ __('Notification settings') }}
                 </span>
                 <x-icon name="arrow-right" class="h-3.5 w-3.5" />
             </a>
