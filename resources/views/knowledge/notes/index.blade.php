@@ -213,7 +213,7 @@
                                         <a href="{{ route('knowledge.notes.show', $note) }}" class="rounded-sm transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">{{ $note->title }}</a>
                                     </h2>
                                     @if ($note->is_pinned)
-                                        <x-status-badge color="amber"><x-icon name="pin" class="h-3.5 w-3.5" />Pinned</x-status-badge>
+                                        <x-status-badge color="amber" size="compact"><x-icon name="pin" class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />Pinned</x-status-badge>
                                     @endif
                                 </div>
 
@@ -223,10 +223,10 @@
 
                                 <div class="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                                     @if ($note->category)
-                                        <x-status-badge color="brand"><x-icon name="folder" class="h-3.5 w-3.5" />{{ $note->category->name }}</x-status-badge>
+                                        <x-status-badge color="brand" size="compact"><x-icon name="folder" class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" /><span class="truncate">{{ $note->category->name }}</span></x-status-badge>
                                     @endif
                                     @foreach ($note->tags as $tag)
-                                        <x-status-badge>#{{ $tag->name }}</x-status-badge>
+                                        <x-status-badge size="compact"><span class="truncate">#{{ $tag->name }}</span></x-status-badge>
                                     @endforeach
                                 </div>
 
