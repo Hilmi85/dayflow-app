@@ -616,6 +616,61 @@ Alpine.data('notificationCenter', (config = {}) => ({
     },
 }));
 
+Alpine.data('pwaInstallPrompt', () => ({
+    installPrompt: null,
+    installed: false,
+    installing: false,
+    isStandalone: false,
+    showIOSHint: false,
+
+    init() {
+        this.isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent)
+            || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+        this.showIOSHint = isIOS && !this.isStandalone;
+
+        this.handleInstallPrompt = (event) => {
+            event.preventDefault();
+            this.installPrompt = event;
+        };
+        this.handleInstalled = () => {
+            this.installPrompt = null;
+            this.installed = true;
+        };
+
+        window.addEventListener('beforeinstallprompt', this.handleInstallPrompt);
+        window.addEventListener('appinstalled', this.handleInstalled);
+    },
+
+    destroy() {
+        window.removeEventListener('beforeinstallprompt', this.handleInstallPrompt);
+        window.removeEventListener('appinstalled', this.handleInstalled);
+    },
+
+    async install() {
+        if (!this.installPrompt || this.installing) {
+            return;
+        }
+
+        this.installing = true;
+        const promptEvent = Alpine.raw(this.installPrompt);
+
+        try {
+            promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+
+            if (choice?.outcome === 'accepted') {
+                this.installed = true;
+            }
+        } catch {
+            // The browser may dismiss or reject the install prompt.
+        } finally {
+            this.installPrompt = null;
+            this.installing = false;
+        }
+    },
+}));
+
 Alpine.data('notificationSettings', (config = {}) => ({
     messages: config.messages || {},
     pushConfigured: Boolean(config.pushConfigured),
@@ -631,8 +686,6 @@ Alpine.data('notificationSettings', (config = {}) => ({
     testing: false,
     message: '',
     error: '',
-    installPrompt: null,
-    installed: false,
     isStandalone: false,
     showIOSHint: false,
     registration: null,
@@ -645,14 +698,6 @@ Alpine.data('notificationSettings', (config = {}) => ({
             || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
         this.showIOSHint = isIOS && !this.isStandalone;
 
-        this.handleInstallPrompt = (event) => {
-            event.preventDefault();
-            this.installPrompt = event;
-        };
-        this.handleInstalled = () => {
-            this.installPrompt = null;
-            this.installed = true;
-        };
         this.handleWorkerMessage = async (event) => {
             if (event.data?.type !== 'dayflow:push-subscription-changed') {
                 return;
@@ -667,8 +712,6 @@ Alpine.data('notificationSettings', (config = {}) => ({
             }
         };
 
-        window.addEventListener('beforeinstallprompt', this.handleInstallPrompt);
-        window.addEventListener('appinstalled', this.handleInstalled);
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.addEventListener('message', this.handleWorkerMessage);
         }
@@ -703,8 +746,6 @@ Alpine.data('notificationSettings', (config = {}) => ({
     },
 
     destroy() {
-        window.removeEventListener('beforeinstallprompt', this.handleInstallPrompt);
-        window.removeEventListener('appinstalled', this.handleInstalled);
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.removeEventListener('message', this.handleWorkerMessage);
         }
@@ -906,23 +947,6 @@ Alpine.data('notificationSettings', (config = {}) => ({
         } finally {
             this.testing = false;
         }
-    },
-
-    async install() {
-        if (!this.installPrompt) {
-            return;
-        }
-
-        const promptEvent = Alpine.raw(this.installPrompt);
-        promptEvent.prompt();
-
-        try {
-            await promptEvent.userChoice;
-        } catch {
-            // The prompt may already have been dismissed.
-        }
-
-        this.installPrompt = null;
     },
 
     formatDate(value) {

@@ -124,23 +124,6 @@
                 <p x-cloak x-show="permission === 'denied' && !error" class="text-xs leading-relaxed text-ink-muted">{{ __('Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.') }}</p>
             </div>
 
-            <div class="mt-4 border-t border-line-subtle pt-3">
-                <button
-                    type="button"
-                    x-cloak
-                    x-show="installPrompt"
-                    @click="install()"
-                    class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                >
-                    <x-icon name="download" class="h-3.5 w-3.5" />
-                    {{ __('Install Dayflow app') }}
-                </button>
-                <p x-cloak x-show="installed || isStandalone" class="flex items-center gap-1.5 text-xs font-medium text-success">
-                    <x-icon name="circle-check" class="h-3.5 w-3.5" />
-                    {{ __('Dayflow is installed on this device.') }}
-                </p>
-                <p class="text-[11px] leading-relaxed text-ink-muted">{{ __('Tip: install Dayflow to your Home Screen for a full-screen, app-like experience and more reliable phone notifications.') }}</p>
-            </div>
         </div>
 
         <div class="rounded-xl border border-line-subtle bg-surface-muted/40 p-4">
