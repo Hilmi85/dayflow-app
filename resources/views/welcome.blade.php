@@ -20,7 +20,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-canvas font-sans text-ink antialiased">
-        <div class="flex min-h-screen flex-col">
+        <div class="flex min-h-screen flex-col" x-data="pwaInstallPrompt()">
             <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
                 <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
                     <x-application-logo class="h-9 w-9 text-accent" />
@@ -28,6 +28,19 @@
                 </a>
 
                 <nav class="flex items-center gap-2" aria-label="{{ __('Account') }}">
+                    <button
+                        type="button"
+                        x-cloak
+                        x-show="installPrompt || showIOSHint"
+                        @click="installPrompt ? install() : $refs.installInstructions.scrollIntoView({ behavior: 'smooth', block: 'center' })"
+                        :disabled="installing"
+                        aria-label="{{ __('Install Dayflow app') }}"
+                        :title="@js(__('Install Dayflow app'))"
+                        class="inline-flex h-8 w-8 items-center justify-center gap-2 rounded-md border border-line bg-surface px-0 text-ink-muted shadow-sm transition hover:border-accent/40 hover:bg-accent-soft hover:text-accent-soft-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:px-3"
+                    >
+                        <x-icon name="download" class="h-4 w-4" />
+                        <span class="hidden text-xs font-semibold sm:inline">{{ __('Install') }}</span>
+                    </button>
                     <x-theme-toggle />
                     @auth
                         <x-link-button variant="primary" href="{{ route('dashboard') }}" icon="layout-dashboard">{{ __('Open dashboard') }}</x-link-button>
@@ -70,24 +83,23 @@
                 </div>
 
                 <section
+                    x-ref="installInstructions"
                     x-cloak
-                    x-data="pwaInstallPrompt()"
                     x-show="installPrompt || showIOSHint || installed || isStandalone"
-                    class="mt-8 flex max-w-2xl flex-col gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
+                    class="relative mt-8 flex max-w-2xl flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface-muted/40 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
                     aria-labelledby="install-dayflow-heading"
                 >
-                    <div class="flex min-w-0 items-start gap-3">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-ink" aria-hidden="true">
-                            <x-icon name="download" class="h-5 w-5" />
+                    <span class="absolute inset-y-0 start-0 w-1 bg-accent" aria-hidden="true"></span>
+
+                    <div class="flex min-w-0 items-start gap-3 ps-1">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-ink" aria-hidden="true">
+                            <x-icon name="download" class="h-5 w-5" x-show="!installed && !isStandalone" />
+                            <x-icon name="circle-check" class="h-5 w-5" x-show="installed || isStandalone" />
                         </span>
                         <div class="min-w-0">
                             <h2 id="install-dayflow-heading" class="text-sm font-semibold text-ink" x-text="installed || isStandalone ? @js(__('Dayflow is installed on this device.')) : @js(__('Install Dayflow app'))"></h2>
                             <p x-cloak x-show="installPrompt" class="mt-1 text-xs leading-relaxed text-ink-muted">{{ __('Tip: install Dayflow to your Home Screen for a full-screen, app-like experience and more reliable phone notifications.') }}</p>
                             <p x-cloak x-show="showIOSHint" class="mt-1 text-xs leading-relaxed text-ink-muted">{{ __('On iPhone and iPad, open Safari, tap Share, then choose Add to Home Screen.') }}</p>
-                            <p x-cloak x-show="installed || isStandalone" class="mt-1 flex items-center gap-1.5 text-xs font-medium text-success">
-                                <x-icon name="circle-check" class="h-3.5 w-3.5" />
-                                {{ __('Dayflow is installed on this device.') }}
-                            </p>
                         </div>
                     </div>
 
@@ -97,7 +109,7 @@
                         x-show="installPrompt"
                         @click="install()"
                         :disabled="installing"
-                        class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-60"
+                        class="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-60 sm:w-auto"
                     >
                         <x-icon name="download" class="h-4 w-4" />
                         {{ __('Install Dayflow app') }}
