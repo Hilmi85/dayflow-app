@@ -31,7 +31,7 @@
     <div class="mt-6 space-y-4 lg:space-y-6">
         <!-- Summary -->
         <section class="grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="Subscription summary">
-            <article class="relative col-span-1 flex h-full min-h-[148px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-3.5 text-white shadow-md shadow-brand-900/10 sm:min-h-[176px] sm:p-5" aria-label="Monthly equivalent">
+            <article class="relative col-span-1 flex h-full min-h-[128px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-3 text-white shadow-md shadow-brand-900/10 sm:min-h-[152px] sm:p-4" aria-label="Monthly equivalent">
                 <div class="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 sm:h-10 sm:w-10">
@@ -46,7 +46,7 @@
                 <p class="relative mt-2 text-[9px] text-white/75 sm:text-xs">Yearly plans divided by 12</p>
             </article>
 
-            <article class="relative col-span-1 flex h-full min-h-[148px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-3.5 shadow-sm sm:min-h-[176px] sm:p-5" aria-label="Active subscriptions">
+            <article class="relative col-span-1 flex h-full min-h-[128px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-3 shadow-sm sm:min-h-[152px] sm:p-4" aria-label="Active subscriptions">
                 <div class="pointer-events-none absolute -right-5 -top-6 h-20 w-20 rounded-full bg-success/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-success-line bg-surface text-success shadow-sm sm:h-10 sm:w-10">
