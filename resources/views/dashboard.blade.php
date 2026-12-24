@@ -174,8 +174,8 @@
             </div>
         </section>
 
-        <!-- Today, upcoming tasks, and calendar -->
-        <section class="mobile-deferred-section grid gap-4 lg:grid-cols-3" aria-label="{{ __('Tasks and calendar') }}">
+        <!-- Dashboard cards ordered for mobile and aligned into three desktop columns -->
+        <section class="mobile-deferred-section grid gap-4 lg:grid-cols-3" aria-label="{{ __('Dashboard') }}">
             <article class="card flex min-w-0 flex-col p-4 sm:p-5">
                 <div class="flex items-center justify-between gap-3">
                     <div>
@@ -306,11 +306,48 @@
                     <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-warning-soft-ink" aria-hidden="true"></span>{{ __('Payment due') }}</span>
                 </div>
             </article>
-        </section>
 
-        <!-- Project progress and upcoming subscriptions -->
-        <section class="mobile-deferred-section grid gap-4 lg:grid-cols-2" aria-label="{{ __('Projects and subscriptions') }}">
-            <article class="card min-w-0 p-4 sm:p-5">
+            <article class="card order-4 min-w-0 p-4 sm:p-5 lg:order-6">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="flex items-center gap-2 text-sm font-semibold text-ink">
+                            <x-icon name="notebook-pen" class="h-4 w-4 text-accent" />
+                            {{ __('Recent notes') }}
+                        </h2>
+                        <p class="mt-0.5 text-xs text-ink-muted">{{ __('Pick up where you left off') }}</p>
+                    </div>
+                    <a href="{{ route('knowledge.notes.index') }}" class="rounded-md px-2 py-1 text-xs font-semibold text-ink-muted transition hover:bg-surface-subtle hover:text-ink">{{ __('All notes') }}</a>
+                </div>
+
+                @if ($recentNotes->isEmpty())
+                    <div class="mt-4 rounded-xl border border-dashed border-line-strong bg-surface-muted/50 p-4">
+                        <p class="text-sm font-semibold text-ink">{{ __('No notes yet') }}</p>
+                        <p class="mt-1 text-xs text-ink-muted">{{ __('Save an idea or a useful detail for later.') }}</p>
+                        <x-link-button class="mt-3" variant="secondary" :href="route('knowledge.notes.create')" icon="notebook-pen">{{ __('Create a note') }}</x-link-button>
+                    </div>
+                @else
+                    <ul class="mt-3 divide-y divide-line-subtle">
+                        @foreach ($recentNotes as $note)
+                            <li class="py-3 first:pt-1 last:pb-0">
+                                <a href="{{ route('knowledge.notes.show', $note) }}" class="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <p class="flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold text-ink group-hover:text-accent">
+                                            @if ($note->is_pinned)
+                                                <x-icon name="pin" class="h-3.5 w-3.5 text-accent" />
+                                            @endif
+                                            <span class="truncate">{{ $note->title }}</span>
+                                        </p>
+                                        <x-icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+                                    </div>
+                                    <p class="mt-1 text-xs text-ink-muted">{{ __('Updated') }} {{ $note->updated_at->locale(app()->getLocale())->diffForHumans() }}</p>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </article>
+
+            <article class="card order-5 min-w-0 p-4 sm:p-5 lg:order-4">
                 <div class="flex items-center justify-between gap-3">
                     <div>
                         <h2 class="flex items-center gap-2 text-sm font-semibold text-ink">
@@ -356,7 +393,7 @@
                 @endif
             </article>
 
-            <article class="card min-w-0 p-4 sm:p-5">
+            <article class="card order-6 min-w-0 p-4 sm:p-5 lg:order-5">
                 <div class="flex items-center justify-between gap-3">
                     <div>
                         <h2 class="flex items-center gap-2 text-sm font-semibold text-ink">
@@ -400,9 +437,9 @@
             </article>
         </section>
 
-        <!-- Finance and recent notes -->
-        <section class="mobile-deferred-section grid gap-4 xl:grid-cols-12" aria-label="{{ __('Finance and recent notes') }}">
-            <article class="card min-w-0 p-4 sm:p-5 xl:col-span-8" aria-labelledby="cashflow-heading">
+        <!-- Finance summary -->
+        <section class="mobile-deferred-section" aria-label="{{ __('Finance summary') }}">
+            <article class="card min-w-0 p-4 sm:p-5" aria-labelledby="cashflow-heading">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                         <h2 id="cashflow-heading" class="flex items-center gap-2 text-sm font-semibold text-ink">
@@ -480,45 +517,6 @@
                 </details>
             </article>
 
-            <article class="card min-w-0 p-4 sm:p-5 xl:col-span-4">
-                <div class="flex items-center justify-between gap-3">
-                    <div>
-                        <h2 class="flex items-center gap-2 text-sm font-semibold text-ink">
-                            <x-icon name="notebook-pen" class="h-4 w-4 text-accent" />
-                            {{ __('Recent notes') }}
-                        </h2>
-                        <p class="mt-0.5 text-xs text-ink-muted">{{ __('Pick up where you left off') }}</p>
-                    </div>
-                    <a href="{{ route('knowledge.notes.index') }}" class="rounded-md px-2 py-1 text-xs font-semibold text-ink-muted transition hover:bg-surface-subtle hover:text-ink">{{ __('All notes') }}</a>
-                </div>
-
-                @if ($recentNotes->isEmpty())
-                    <div class="mt-4 rounded-xl border border-dashed border-line-strong bg-surface-muted/50 p-4">
-                        <p class="text-sm font-semibold text-ink">{{ __('No notes yet') }}</p>
-                        <p class="mt-1 text-xs text-ink-muted">{{ __('Save an idea or a useful detail for later.') }}</p>
-                        <x-link-button class="mt-3" variant="secondary" :href="route('knowledge.notes.create')" icon="notebook-pen">{{ __('Create a note') }}</x-link-button>
-                    </div>
-                @else
-                    <ul class="mt-3 divide-y divide-line-subtle">
-                        @foreach ($recentNotes as $note)
-                            <li class="py-3 first:pt-1 last:pb-0">
-                                <a href="{{ route('knowledge.notes.show', $note) }}" class="group block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <p class="flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold text-ink group-hover:text-accent">
-                                            @if ($note->is_pinned)
-                                                <x-icon name="pin" class="h-3.5 w-3.5 text-accent" />
-                                            @endif
-                                            <span class="truncate">{{ $note->title }}</span>
-                                        </p>
-                                        <x-icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0 text-ink-muted" />
-                                    </div>
-                                    <p class="mt-1 text-xs text-ink-muted">{{ __('Updated') }} {{ $note->updated_at->locale(app()->getLocale())->diffForHumans() }}</p>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-            </article>
         </section>
     </div>
 
