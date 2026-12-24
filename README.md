@@ -13,6 +13,12 @@ Dayflow membantu Anda mengatur bagian penting dari kehidupan sehari-hari dalam s
 - **Mencatat langganan** beserta biaya dan tanggal pembayaran berikutnya.
 - **Menerima pengingat di ponsel** untuk tugas, perpanjangan langganan, tenggat proyek, dan anggaran yang perlu perhatian, lewat lonceng notifikasi di aplikasi maupun notifikasi push saat aplikasi ditutup.
 
+## Bantuan kata sandi
+
+- User ID admin diatur lewat environment variable `DAYFLOW_PASSWORD_RESET_ADMIN_IDS` (pisahkan dengan koma jika lebih dari satu); jangan menjadikan akses admin bergantung pada nilai yang dikirim dari browser.
+- Admin dapat membuka **Settings → Password assistance**, memasukkan email akun yang meminta bantuan, lalu membuat password sementara acak yang hanya ditampilkan satu kali.
+- User harus masuk dengan password sementara dan menggantinya sebelum bisa melanjutkan menggunakan aplikasi. Bagikan password sementara lewat kanal pribadi.
+
 Dayflow dibuat untuk penggunaan pribadi dengan tampilan yang sederhana dan nyaman di berbagai ukuran layar. Aplikasi juga bisa dipasang ke layar utama ponsel sebagai PWA. Nilai uang ditampilkan dalam rupiah dan waktu mengikuti zona Asia/Jakarta.
 
 ## Pengingat & notifikasi ponsel
@@ -23,7 +29,7 @@ Dayflow dibuat untuk penggunaan pribadi dengan tampilan yang sederhana dan nyama
 - Pengiriman push memakai Web Push (VAPID) dengan paket `minishlink/web-push`. Kunci dibuat dengan `php artisan webpush:keys` lalu disimpan sebagai `WEBPUSH_VAPID_PUBLIC_KEY`, `WEBPUSH_VAPID_PRIVATE_KEY`, dan `WEBPUSH_VAPID_SUBJECT` di `.env` (jangan di-commit).
 - Secara lokal, `composer run dev` menjalankan scheduler yang memicu `php artisan reminders:dispatch` setiap 15 menit. Perintah manual: `php artisan reminders:dispatch --dry-run` atau `--user=ID`.
 - Push di ponsel membutuhkan HTTPS (kecuali `localhost`). Untuk menguji dari ponsel di jaringan lokal, gunakan tunnel HTTPS atau URL production.
-- **Production sudah aktif** di <https://dayflow-app-alpha.vercel.app>: ketiga migration sudah dijalankan, environment variable `WEBPUSH_VAPID_*`, `REMINDER_UPCOMING_DAYS`, dan `CRON_SECRET` sudah diset di Vercel, serta `vercel.json` menjadwalkan Vercel Schedule `dispatch-reminders` setiap 15 menit ke `POST /cron/reminders` (dilindungi header `Authorization: Bearer <CRON_SECRET>`).
+- **Production sudah aktif** di <https://dayflow-app-alpha.vercel.app>: migration production sudah dijalankan, environment variable `WEBPUSH_VAPID_*`, `REMINDER_UPCOMING_DAYS`, `CRON_SECRET`, dan `DAYFLOW_PASSWORD_RESET_ADMIN_IDS` sudah diset di Vercel, serta `vercel.json` menjadwalkan Vercel Schedule `dispatch-reminders` setiap 15 menit ke `POST /cron/reminders` (dilindungi header `Authorization: Bearer <CRON_SECRET>`).
 
 ## Deploy production
 

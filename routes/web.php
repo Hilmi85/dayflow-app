@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\UserPasswordResetController;
+use App\Http\Controllers\Auth\TemporaryPasswordChangeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Finance\BudgetController;
 use App\Http\Controllers\Finance\FinanceCategoryController;
@@ -17,6 +19,7 @@ use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\TaskController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\Subscriptions\SubscriptionController;
+use App\Http\Middleware\RequirePasswordChange;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,7 +29,25 @@ Route::get('/', function () {
 // Called by Vercel Schedules with "Authorization: Bearer <CRON_SECRET>"; CSRF is excluded in bootstrap/app.php.
 Route::post('cron/reminders', DispatchRemindersController::class)->name('cron.reminders');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware('auth')->group(function () {
+    Route::get('/password/temporary', [TemporaryPasswordChangeController::class, 'edit'])
+        ->name('password.temporary.edit');
+    Route::put('/password/temporary', [TemporaryPasswordChangeController::class, 'update'])
+        ->middleware('throttle:6,1')
+        ->name('password.temporary.update');
+});
+
+Route::middleware(['auth', RequirePasswordChange::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('can:manage-user-password-resets')->group(function () {
+        Route::get('/password-resets', [UserPasswordResetController::class, 'create'])
+            ->name('password-resets.create');
+        Route::post('/password-resets', [UserPasswordResetController::class, 'store'])
+            ->middleware('throttle:6,1')
+            ->name('password-resets.store');
+    });
+});
+
+Route::middleware(['auth', 'verified', RequirePasswordChange::class])->group(function () {
     Route::post('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
@@ -65,7 +86,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('push/subscriptions/{pushSubscription}', [PushSubscriptionController::class, 'destroy'])->name('push.subscriptions.destroy');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', RequirePasswordChange::class])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

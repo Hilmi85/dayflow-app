@@ -35,6 +35,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'onboarding_completed_at' => 'datetime',
+            'must_change_password' => 'boolean',
             'notification_preferences' => 'array',
             'password' => 'hashed',
         ];

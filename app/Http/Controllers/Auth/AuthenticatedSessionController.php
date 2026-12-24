@@ -28,6 +28,14 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()->must_change_password) {
+            return redirect()->route('password.temporary.edit');
+        }
+
+        if ($request->user()->email_verified_at === null && $request->user()->can('manage-user-password-resets')) {
+            return redirect()->route('admin.password-resets.create');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

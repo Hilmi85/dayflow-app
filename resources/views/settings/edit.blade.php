@@ -37,6 +37,18 @@
                 </div>
             </div>
 
+            @can('manage-user-password-resets')
+                <section class="card p-5 sm:p-6" aria-labelledby="password-assistance-title">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="max-w-xl">
+                            <h2 id="password-assistance-title" class="text-base font-semibold text-ink">{{ __('Password assistance') }}</h2>
+                            <p class="mt-1 text-sm text-ink-muted">{{ __('Create a one-time temporary password for a user who cannot access their account.') }}</p>
+                        </div>
+                        <x-link-button variant="secondary" :href="route('admin.password-resets.create')" icon="lock">{{ __('Manage password requests') }}</x-link-button>
+                    </div>
+                </section>
+            @endcan
+
             @include('profile.partials.notification-settings')
 
             <div class="card border-danger-line p-5 sm:p-6">
