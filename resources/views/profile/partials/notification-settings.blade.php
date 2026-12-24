@@ -1,5 +1,6 @@
 @php
     $pushConfigured = filled(config('reminders.webpush.public_key')) && filled(config('reminders.webpush.private_key'));
+    $canSendTestNotification = auth()->user()->can('manage-user-password-resets');
 
     $reminderOptions = [
         ['key' => 'tasks', 'label' => __('Task due dates'), 'help' => __('Overdue tasks and tasks coming due.'), 'icon' => 'list-todo'],
@@ -13,7 +14,6 @@
         'vapidPublicKey' => (string) config('reminders.webpush.public_key'),
         'subscribeUrl' => route('push.subscriptions.store'),
         'subscriptionsUrl' => url('/push/subscriptions'),
-        'testUrl' => route('notifications.test'),
         'devices' => $pushSubscriptions->map(fn ($subscription) => $subscription->toDeviceArray())->values()->all(),
         'messages' => [
             'permissionDenied' => __('Notifications are blocked for Dayflow. Allow them in your browser or phone settings and try again.'),
@@ -24,11 +24,15 @@
             'disableFailed' => __('Could not turn off notifications on this device.'),
             'removed' => __('Device removed from reminders.'),
             'removeFailed' => __('Could not remove this device.'),
-            'testSent' => __('Test notification sent.'),
-            'testFailed' => __('Could not send a test notification.'),
             'refreshFailed' => __('Could not refresh this device subscription.'),
         ],
     ];
+
+    if ($canSendTestNotification) {
+        $notificationSettingsConfig['testUrl'] = route('notifications.test');
+        $notificationSettingsConfig['messages']['testSent'] = __('Test notification sent.');
+        $notificationSettingsConfig['messages']['testFailed'] = __('Could not send a test notification.');
+    }
 
     $upcomingDays = (int) config('reminders.upcoming_days', 3);
 @endphp
@@ -95,15 +99,17 @@
                     <x-icon name="bell" class="h-4 w-4" />
                     <span x-text="busy ? @js(__('Working...')) : @js(__('Turn off on this device'))"></span>
                 </button>
-                <button
-                    type="button"
-                    @click="sendTest()"
-                    :disabled="testing || devices.length === 0"
-                    class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-default disabled:opacity-50"
-                >
-                    <x-icon name="send" class="h-3.5 w-3.5" />
-                    <span x-text="testing ? @js(__('Sending...')) : @js(__('Send test'))"></span>
-                </button>
+                @can('manage-user-password-resets')
+                    <button
+                        type="button"
+                        @click="sendTest()"
+                        :disabled="testing || devices.length === 0"
+                        class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-default disabled:opacity-50"
+                    >
+                        <x-icon name="send" class="h-3.5 w-3.5" />
+                        <span x-text="testing ? @js(__('Sending...')) : @js(__('Send test'))"></span>
+                    </button>
+                @endcan
             </div>
 
             <div class="mt-3 space-y-1" aria-live="polite">

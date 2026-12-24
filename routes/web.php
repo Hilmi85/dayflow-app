@@ -80,7 +80,9 @@ Route::middleware(['auth', 'verified', RequirePasswordChange::class])->group(fun
     Route::post('notifications/reminders/read', [ReminderController::class, 'markRead'])->name('notifications.reminders.read');
     Route::post('notifications/reminders/read-all', [ReminderController::class, 'markAllRead'])->name('notifications.reminders.read-all');
     Route::post('notifications/reminders/dismiss', [ReminderController::class, 'dismiss'])->name('notifications.reminders.dismiss');
-    Route::post('notifications/test', [ReminderController::class, 'test'])->name('notifications.test');
+    Route::post('notifications/test', [ReminderController::class, 'test'])
+        ->middleware('can:manage-user-password-resets')
+        ->name('notifications.test');
     Route::patch('notifications/preferences', [NotificationPreferenceController::class, 'update'])->name('notifications.preferences.update');
     Route::post('push/subscriptions', [PushSubscriptionController::class, 'store'])->name('push.subscriptions.store');
     Route::delete('push/subscriptions/{pushSubscription}', [PushSubscriptionController::class, 'destroy'])->name('push.subscriptions.destroy');
