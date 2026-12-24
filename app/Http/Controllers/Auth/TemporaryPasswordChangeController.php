@@ -8,11 +8,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class TemporaryPasswordChangeController extends Controller
 {
-    public function edit(Request $request): View|RedirectResponse
+    public function edit(Request $request): Response
     {
         if (! $request->user()->must_change_password) {
             return redirect()->route('dashboard');

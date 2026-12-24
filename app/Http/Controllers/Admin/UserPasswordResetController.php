@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class UserPasswordResetController extends Controller
 {
-    public function create(Request $request): View|RedirectResponse
+    public function create(Request $request): Response
     {
         if ($request->user()->must_change_password) {
             return redirect()->route('password.temporary.edit');
