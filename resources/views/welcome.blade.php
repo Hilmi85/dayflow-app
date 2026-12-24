@@ -44,7 +44,7 @@
                             aria-controls="ios-install-help"
                             :aria-expanded="(showIOSHint && iosHelpOpen).toString()"
                             title="DOWNLOAD DAYFLOW"
-                            class="inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3 py-2 text-[10px] font-bold tracking-wide text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:px-4 sm:text-xs"
+                            class="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-2.5 text-[9px] font-bold tracking-wide text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:px-3 sm:text-[10px]"
                         >
                             <x-icon name="download" class="h-4 w-4" />
                             DOWNLOAD DAYFLOW
