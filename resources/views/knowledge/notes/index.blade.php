@@ -205,11 +205,11 @@
                 </div>
             @else
                 <div class="p-3 sm:p-4">
-                    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-3">
                         @foreach ($notes as $note)
-                            <article class="card card-hover flex flex-col p-5">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h2 class="text-base font-semibold leading-snug text-ink">
+                            <article class="card card-hover flex min-w-0 flex-col p-3 sm:p-5">
+                                <div class="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between">
+                                    <h2 class="line-clamp-2 text-sm font-semibold leading-snug text-ink sm:text-base">
                                         <a href="{{ route('knowledge.notes.show', $note) }}" class="rounded-sm transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">{{ $note->title }}</a>
                                     </h2>
                                     @if ($note->is_pinned)
@@ -218,10 +218,10 @@
                                 </div>
 
                                 @if ($note->body)
-                                    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">{{ Str::limit($note->body, 180) }}</p>
+                                    <p class="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-muted sm:text-sm">{{ Str::limit($note->body, 180) }}</p>
                                 @endif
 
-                                <div class="mt-4 flex flex-wrap items-center gap-2">
+                                <div class="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-4 sm:gap-2">
                                     @if ($note->category)
                                         <x-status-badge color="brand"><x-icon name="folder" class="h-3.5 w-3.5" />{{ $note->category->name }}</x-status-badge>
                                     @endif
@@ -230,9 +230,9 @@
                                     @endforeach
                                 </div>
 
-                                <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-                                    <span class="text-xs text-ink-muted">Updated {{ $note->updated_at->diffForHumans() }}</span>
-                                    <div class="flex items-center gap-2">
+                                <div class="mt-auto flex flex-col items-start gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
+                                    <span class="text-[10px] text-ink-muted sm:text-xs">Updated {{ $note->updated_at->diffForHumans() }}</span>
+                                    <div class="flex items-center gap-1.5 sm:gap-2">
                                         <a href="{{ route('knowledge.notes.edit', $note) }}" class="inline-flex min-h-7 items-center gap-1 rounded-md border border-line-subtle bg-accent-soft px-1.5 py-0 text-xs font-semibold text-accent-soft-ink transition hover:opacity-80"><x-icon name="pencil" class="h-3.5 w-3.5" />Edit</a>
                                         <form method="POST" action="{{ route('knowledge.notes.pin', $note) }}" x-data="submitForm()" x-on:submit="submit($event)">
                                             @csrf

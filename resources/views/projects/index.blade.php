@@ -145,7 +145,7 @@
                 </div>
             @else
                 <div class="p-3 sm:p-4">
-                    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-3">
                         @foreach ($projects as $project)
                             @php
                                 $progress = $project->progressPercent();
@@ -156,33 +156,33 @@
                                     default => 'slate',
                                 };
                             @endphp
-                            <article class="card card-hover flex flex-col p-5">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h2 class="text-base font-semibold leading-snug text-ink">
+                            <article class="card card-hover flex min-w-0 flex-col p-3 sm:p-5">
+                                <div class="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-start sm:justify-between">
+                                    <h2 class="line-clamp-2 text-sm font-semibold leading-snug text-ink sm:text-base">
                                         <a href="{{ route('projects.show', $project) }}" class="rounded-sm transition hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">{{ $project->title }}</a>
                                     </h2>
                                     <x-status-badge :color="$badgeColor">{{ $project->status->label() }}</x-status-badge>
                                 </div>
                                 @if ($project->description)
-                                    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">{{ Str::limit($project->description, 160) }}</p>
+                                    <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-muted sm:text-sm">{{ Str::limit($project->description, 160) }}</p>
                                 @endif
-                                <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                                <dl class="mt-3 grid grid-cols-2 gap-2 text-[10px] sm:mt-4 sm:gap-3 sm:text-sm">
                                     <div>
-                                        <dt class="text-xs text-ink-muted">Deadline</dt>
-                                        <dd class="mt-0.5 font-medium text-ink">{{ $project->deadline?->format('j M Y') ?? 'None' }}</dd>
+                                        <dt class="text-[9px] text-ink-muted sm:text-xs">Deadline</dt>
+                                        <dd class="mt-0.5 font-medium leading-tight text-ink sm:text-sm">{{ $project->deadline?->format('j M Y') ?? 'None' }}</dd>
                                     </div>
                                     <div>
-                                        <dt class="text-xs text-ink-muted">Tasks</dt>
-                                        <dd class="mt-0.5 font-medium text-ink">{{ $project->done_tasks_count }}/{{ $project->tasks_count }} done</dd>
+                                        <dt class="text-[9px] text-ink-muted sm:text-xs">Tasks</dt>
+                                        <dd class="mt-0.5 font-medium leading-tight text-ink sm:text-sm">{{ $project->done_tasks_count }}/{{ $project->tasks_count }} done</dd>
                                     </div>
                                 </dl>
-                                <div class="mt-4">
-                                    <div class="h-2 w-full overflow-hidden rounded-full bg-surface-subtle" role="progressbar" aria-valuenow="{{ $progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress">
-                                        <div class="h-2 rounded-full bg-accent" style="width: {{ $progress }}%"></div>
+                                <div class="mt-3 sm:mt-4">
+                                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle sm:h-2" role="progressbar" aria-valuenow="{{ $progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress">
+                                        <div class="h-1.5 rounded-full bg-accent sm:h-2" style="width: {{ $progress }}%"></div>
                                     </div>
-                                    <p class="mt-1 text-xs text-ink-muted">{{ $progress }}% complete</p>
+                                    <p class="mt-1 text-[10px] text-ink-muted sm:text-xs">{{ $progress }}% complete</p>
                                 </div>
-                                <div class="mt-auto flex items-center justify-end gap-2 pt-4">
+                                <div class="mt-auto flex items-center justify-end gap-2 pt-3 sm:pt-4">
                                     <a href="{{ route('projects.edit', $project) }}" class="inline-flex min-h-7 items-center gap-1 rounded-md border border-line-subtle bg-accent-soft px-1.5 py-0 text-xs font-semibold text-accent-soft-ink transition hover:opacity-80"><x-icon name="pencil" class="h-3.5 w-3.5" />Edit</a>
                                 </div>
                             </article>
