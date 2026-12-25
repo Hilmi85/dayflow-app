@@ -40,17 +40,26 @@
                             <span class="rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-medium text-ink-muted">{{ $financeMonthLabel }}</span>
                         </div>
                         <div class="mt-2 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">
-                            <div class="min-w-0 rounded-lg border border-line-subtle bg-surface-muted/40 px-2.5 py-2 sm:px-3">
-                                <p class="text-[11px] font-medium text-ink-muted">{{ __('Balance') }}</p>
-                                <p class="whitespace-nowrap text-[11px] font-semibold tracking-tight sm:text-sm {{ $balanceThisMonth < 0 ? 'text-danger' : 'text-ink' }}">{{ Idr::format($balanceThisMonth) }}</p>
+                            <div class="finance-stat-card finance-stat-card--balance min-w-0 rounded-lg px-2.5 py-2 sm:px-3">
+                                <span class="finance-stat-icon" aria-hidden="true">
+                                    <x-icon name="wallet" class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                                </span>
+                                <p class="relative truncate pe-5 text-[11px] font-medium text-ink-muted sm:pe-6">{{ __('Balance') }}</p>
+                                <p class="relative whitespace-nowrap text-[11px] font-bold tracking-tight sm:text-sm {{ $balanceThisMonth < 0 ? 'text-danger-soft-ink' : 'text-accent-soft-ink' }}">{{ Idr::format($balanceThisMonth) }}</p>
                             </div>
-                            <div class="min-w-0 rounded-lg border border-line-subtle bg-surface-muted/40 px-2.5 py-2 sm:px-3">
-                                <p class="text-[11px] font-medium text-ink-muted">{{ __('Income') }}</p>
-                                <p class="whitespace-nowrap text-[11px] font-semibold tracking-tight text-success sm:text-sm">{{ Idr::format($incomeThisMonth) }}</p>
+                            <div class="finance-stat-card finance-stat-card--income min-w-0 rounded-lg px-2.5 py-2 sm:px-3">
+                                <span class="finance-stat-icon" aria-hidden="true">
+                                    <x-icon name="arrow-up-right" class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                                </span>
+                                <p class="relative truncate pe-5 text-[11px] font-medium text-ink-muted sm:pe-6">{{ __('Income') }}</p>
+                                <p class="relative whitespace-nowrap text-[11px] font-bold tracking-tight text-success-soft-ink sm:text-sm">{{ Idr::format($incomeThisMonth) }}</p>
                             </div>
-                            <div class="min-w-0 rounded-lg border border-line-subtle bg-surface-muted/40 px-2.5 py-2 sm:px-3">
-                                <p class="text-[11px] font-medium text-ink-muted">{{ __('Expense') }}</p>
-                                <p class="whitespace-nowrap text-[11px] font-semibold tracking-tight text-danger sm:text-sm">{{ Idr::format($expenseThisMonth) }}</p>
+                            <div class="finance-stat-card finance-stat-card--expense min-w-0 rounded-lg px-2.5 py-2 sm:px-3">
+                                <span class="finance-stat-icon" aria-hidden="true">
+                                    <x-icon name="arrow-down-left" class="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                                </span>
+                                <p class="relative truncate pe-5 text-[11px] font-medium text-ink-muted sm:pe-6">{{ __('Expense') }}</p>
+                                <p class="relative whitespace-nowrap text-[11px] font-bold tracking-tight text-danger-soft-ink sm:text-sm">{{ Idr::format($expenseThisMonth) }}</p>
                             </div>
                         </div>
                     </div>
