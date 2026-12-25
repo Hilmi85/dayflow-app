@@ -76,7 +76,7 @@
                     <span>{{ $progressPercent }}%</span>
                 </div>
                 <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-surface-subtle" role="progressbar" aria-valuenow="{{ $progressPercent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ __('Project progress') }}">
-                    <div class="h-2 rounded-full bg-accent" style="width: {{ $progressPercent }}%"></div>
+                    <div class="df-progress-fill h-2 rounded-full bg-accent" style="width: {{ $progressPercent }}%"></div>
                 </div>
             </div>
         </section>

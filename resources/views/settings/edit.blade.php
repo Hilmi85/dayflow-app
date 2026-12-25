@@ -5,10 +5,7 @@
     </x-slot>
 
     <div class="space-y-6">
-        <div>
-            <h2 class="text-2xl font-semibold tracking-tight text-ink">{{ __('Settings') }}</h2>
-            <p class="mt-1 text-sm text-ink-muted">{{ __('Manage your password, reminder notifications, and account.') }}</p>
-        </div>
+        <x-page-header title="Settings" description="Manage your password, reminder notifications, and account." />
 
         @if ($user->must_change_password)
             <div role="status" class="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-accent-soft-ink">

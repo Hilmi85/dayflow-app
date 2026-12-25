@@ -208,7 +208,7 @@ class TransactionTest extends TestCase
             ->assertSee('aria-label="Net total"', false)
             ->assertSee('aria-label="Income total"', false)
             ->assertSee('aria-label="Expense total"', false)
-            ->assertSee('class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4"', false)
+            ->assertSee('class="df-stagger grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4"', false)
             ->assertSee('Net cash flow')
             ->assertSee('Surplus')
             ->assertSee('aria-label="Transaction filters"', false)

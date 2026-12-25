@@ -1,5 +1,8 @@
 import Alpine from 'alpinejs';
 
+// Ensure CSS :active tap feedback responds reliably on iOS Safari.
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 const THEME_KEY = 'dayflow-theme';
 const THEMES = ['light', 'dark', 'system'];
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -1024,7 +1027,9 @@ const createFinanceChart = (Chart, canvas) => {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 200 },
+            animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? false
+                : { duration: 420, easing: 'easeOutQuart' },
             interaction: { mode: 'index', intersect: false },
             plugins: {
                 legend: {
@@ -1123,8 +1128,80 @@ window.addEventListener('dayflow:theme-changed', () => {
     chartRegistry.forEach(({ chart, applyColors }) => applyColors(chart));
 });
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCharts);
-} else {
-    initCharts();
-}
+const initRevealAnimations = () => {
+    const selector = '.app-main .card, .app-main [data-reveal]';
+    const elements = Array.from(document.querySelectorAll(selector)).filter((element) => {
+        if (element.closest('.df-stagger, .df-rise, [data-no-reveal]')) {
+            return false;
+        }
+
+        if (element.parentElement?.closest('.card, [data-reveal]')) {
+            return false;
+        }
+
+        return element.getClientRects().length > 0;
+    });
+
+    if (elements.length === 0) {
+        return;
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+        elements.forEach((element) => element.classList.add('df-reveal', 'is-revealed'));
+
+        return;
+    }
+
+    const initialOrder = new Map(
+        elements
+            .filter((element) => {
+                const rect = element.getBoundingClientRect();
+
+                return rect.top < window.innerHeight && rect.bottom > 0;
+            })
+            .map((element, index) => [element, index]),
+    );
+
+    elements.forEach((element) => element.classList.add('df-reveal'));
+    document.documentElement.classList.add('df-reveal-ready');
+
+    const observer = new IntersectionObserver((entries) => {
+        const entering = entries.filter((entry) => entry.isIntersecting);
+
+        entering.forEach((entry, index) => {
+            const delay = initialOrder.has(entry.target)
+                ? initialOrder.get(entry.target) * 60
+                : Math.min(index, 5) * 60;
+
+            entry.target.style.setProperty('--df-reveal-delay', `${delay}ms`);
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+    elements.forEach((element) => observer.observe(element));
+
+    reduceMotion.addEventListener?.('change', (event) => {
+        if (! event.matches) {
+            return;
+        }
+
+        observer.disconnect();
+        elements.forEach((element) => element.classList.add('is-revealed'));
+    });
+};
+
+const runWhenReady = (callback) => {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', callback, { once: true });
+
+        return;
+    }
+
+    callback();
+};
+
+runWhenReady(initCharts);
+runWhenReady(initRevealAnimations);

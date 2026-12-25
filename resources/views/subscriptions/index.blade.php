@@ -30,7 +30,7 @@
 
     <div class="mt-6 space-y-4 lg:space-y-6">
         <!-- Summary -->
-        <section class="grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="{{ __('Subscription summary') }}">
+        <section class="df-stagger grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="{{ __('Subscription summary') }}">
             <article class="relative col-span-1 flex h-full min-h-[112px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-2.5 text-white shadow-md shadow-brand-900/10 sm:min-h-[132px] sm:p-3" aria-label="{{ __('Monthly equivalent') }}">
                 <div class="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">

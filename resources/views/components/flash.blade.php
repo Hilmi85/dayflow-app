@@ -5,7 +5,12 @@
         x-data="{ show: true }"
         x-show="show"
         x-init="setTimeout(() => show = false, 6000)"
-        x-transition.opacity.duration.200ms
+        x-transition:enter="transition ease-out duration-220"
+        x-transition:enter-start="opacity-0 translate-y-3 scale-[0.98]"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-2 scale-[0.98]"
         class="fixed inset-x-4 bottom-4 z-[60] flex items-start justify-between gap-3 rounded-xl border border-success-line bg-surface px-4 py-3 text-sm text-ink shadow-lg sm:inset-x-auto sm:end-6 sm:w-96"
     >
         <span class="flex items-start gap-2.5">

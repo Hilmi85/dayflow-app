@@ -27,7 +27,7 @@
 
     <div class="space-y-6">
         <!-- Greeting, finance summary, and grouped quick actions -->
-        <section class="card dashboard-hero p-4 sm:p-5" aria-label="{{ __('Finance summary and quick actions') }}">
+        <section class="card dashboard-hero df-rise p-4 sm:p-5" aria-label="{{ __('Finance summary and quick actions') }}">
             <div class="grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-center">
                 <div class="min-w-0">
                     <h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">{{ __($greeting) }}, {{ auth()->user()->name }}</h2>
@@ -175,7 +175,7 @@
         </section>
 
         <!-- Dashboard cards ordered for mobile and aligned into three desktop columns -->
-        <section class="mobile-deferred-section df-stagger grid gap-4 lg:grid-cols-3" aria-label="{{ __('Dashboard') }}">
+        <section class="mobile-deferred-section grid gap-4 lg:grid-cols-3" aria-label="{{ __('Dashboard') }}">
             <article class="card flex min-w-0 flex-col p-4 sm:p-5">
                 <div class="flex items-center justify-between gap-3">
                     <div>

@@ -93,7 +93,7 @@
         </form>
 
         <!-- Totals for the current filter -->
-        <section class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4" aria-label="{{ __('Transaction totals') }}">
+        <section class="df-stagger grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4" aria-label="{{ __('Transaction totals') }}">
             <article class="relative col-span-2 min-w-0 overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-3.5 text-white shadow-md shadow-brand-900/10 sm:col-span-1 sm:p-4" aria-label="Net total">
                 <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between gap-3">

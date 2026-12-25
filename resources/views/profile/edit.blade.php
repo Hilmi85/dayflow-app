@@ -5,10 +5,7 @@
     </x-slot>
 
     <div class="space-y-6">
-        <div>
-            <h2 class="text-2xl font-semibold tracking-tight text-ink">{{ __('Profile') }}</h2>
-            <p class="mt-1 text-sm text-ink-muted">{{ __('Manage your account\'s profile information and email address.') }}</p>
-        </div>
+        <x-page-header title="Profile" description="Manage your account's profile information and email address." />
 
         <div class="card p-5 sm:p-6">
             <div class="max-w-xl">

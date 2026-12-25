@@ -67,7 +67,8 @@ class FrontendLayoutTest extends TestCase
             ->assertSee('df-rise', false)
             ->assertSee('df-stagger', false)
             ->assertSee('bg-info-soft', false)
-            ->assertSee('bg-violet-soft', false);
+            ->assertSee('bg-violet-soft', false)
+            ->assertSee('tap-link', false);
     }
 
     public function test_ui_shell_keeps_theme_toggle_hooks_and_adds_theme_aware_motion_classes(): void
@@ -90,7 +91,27 @@ class FrontendLayoutTest extends TestCase
             ->assertSee('app-main', false)
             ->assertSee('nav-item-active', false)
             ->assertSee('dashboard-hero', false)
-            ->assertSee('df-stagger', false);
+            ->assertSee('df-stagger', false)
+            ->assertSee('mobile-nav-item', false);
+    }
+
+    public function test_authenticated_pages_share_consistent_headers_and_mobile_motion_hooks(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (['/projects', '/finance/transactions', '/settings', '/profile'] as $url) {
+            $this->actingAs($user)
+                ->get($url)
+                ->assertOk()
+                ->assertSee('page-header df-rise', false)
+                ->assertSee('page-header-accent', false)
+                ->assertSee('mobile-nav-item', false);
+        }
+
+        $this->actingAs($user)
+            ->get('/projects')
+            ->assertOk()
+            ->assertSee('tap-link', false);
     }
 
     public function test_authenticated_pages_show_the_same_jakarta_date_and_clock_in_the_navbar(): void

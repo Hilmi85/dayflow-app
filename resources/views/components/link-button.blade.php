@@ -17,7 +17,7 @@
 <a
     href="{{ $href }}"
     {{ $attributes->merge([
-        'class' => 'inline-flex items-center justify-center rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface '.($sizes[$size] ?? $sizes['default']).' '.($variants[$variant] ?? $variants['primary']),
+        'class' => 'tap-link inline-flex items-center justify-center rounded-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface '.($sizes[$size] ?? $sizes['default']).' '.($variants[$variant] ?? $variants['primary']),
     ]) }}
 >
     @if ($icon)
