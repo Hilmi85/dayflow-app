@@ -31,22 +31,22 @@
     <div class="mt-6 space-y-4 lg:space-y-6">
         <!-- Summary -->
         <section class="df-stagger grid grid-cols-2 gap-2.5 sm:gap-4" aria-label="{{ __('Subscription summary') }}">
-            <article class="relative col-span-1 flex h-full min-h-[112px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-2.5 text-white shadow-md shadow-brand-900/10 sm:min-h-[132px] sm:p-3" aria-label="{{ __('Monthly equivalent') }}">
-                <div class="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
-                <div class="relative flex items-center gap-2">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/15 sm:h-8 sm:w-8">
-                        <x-icon name="wallet" class="h-3.5 w-3.5" />
+            <article class="relative col-span-2 flex h-full min-h-[152px] min-w-0 flex-col overflow-hidden rounded-2xl bg-linear-to-br from-brand-800 to-brand-600 p-4 text-white shadow-md shadow-brand-900/10 sm:col-span-1 sm:min-h-[184px] sm:p-5" aria-label="{{ __('Monthly equivalent') }}">
+                <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+                <div class="relative flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/15 sm:h-11 sm:w-11">
+                        <x-icon name="wallet" class="h-4 w-4 sm:h-5 sm:w-5" />
                     </span>
                     <div class="min-w-0">
-                        <p class="truncate text-[10px] font-semibold text-white sm:text-xs">{{ __('Monthly') }}</p>
-                        <p class="text-[8px] text-white/70 sm:text-[10px]">{{ __('Equivalent cost') }}</p>
+                        <p class="truncate text-xs font-semibold text-white sm:text-sm">{{ __('Monthly') }}</p>
+                        <p class="text-[10px] text-white/70 sm:text-xs">{{ __('Equivalent cost') }}</p>
                     </div>
                 </div>
-                <p class="relative mt-auto whitespace-nowrap pt-2 text-[clamp(0.75rem,3.8vw,1.2rem)] font-bold leading-none tracking-tight tabular-nums sm:pt-3">{{ Idr::format($monthlyTotal) }}</p>
-                <p class="relative mt-1 text-[8px] text-white/75 sm:text-[10px]">{{ __('Yearly plans divided by 12') }}</p>
+                <p class="relative mt-auto whitespace-nowrap pt-3 text-[clamp(1.875rem,7vw,2.5rem)] font-bold leading-none tracking-tight tabular-nums sm:pt-4">{{ Idr::format($monthlyTotal) }}</p>
+                <p class="relative mt-1.5 text-[10px] text-white/75 sm:text-xs">{{ __('Yearly plans divided by 12') }}</p>
             </article>
 
-            <article class="relative col-span-1 flex h-full min-h-[112px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-2.5 shadow-sm sm:min-h-[132px] sm:p-3" aria-label="{{ __('Active subscriptions') }}">
+            <article class="relative col-span-2 flex h-full min-h-[112px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-2.5 shadow-sm sm:col-span-1 sm:min-h-[132px] sm:p-3" aria-label="{{ __('Active subscriptions') }}">
                 <div class="pointer-events-none absolute -right-5 -top-6 h-20 w-20 rounded-full bg-success/10 blur-2xl" aria-hidden="true"></div>
                 <div class="relative flex items-center gap-2">
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-success-line bg-surface text-success shadow-sm sm:h-8 sm:w-8">
