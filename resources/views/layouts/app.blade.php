@@ -36,7 +36,7 @@
             x-cloak
             x-show="sidebarOpen"
             x-transition.opacity
-            class="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-sm lg:hidden"
+            class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm lg:hidden"
             @click="sidebarOpen = false"
             aria-hidden="true"
         ></div>
@@ -46,7 +46,7 @@
 
         <div class="lg:pl-64">
             <!-- Topbar -->
-            <header class="app-topbar sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-surface/80 px-4 py-2 backdrop-blur-xl sm:px-6 lg:px-8">
+            <header class="app-topbar sticky top-0 z-40 flex min-h-16 items-center gap-3 border-b border-line bg-surface/80 px-4 py-2 backdrop-blur-xl sm:px-6 lg:px-8">
                 <button
                     type="button"
                     class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"

@@ -69,7 +69,7 @@
 
 <aside
     id="sidebar"
-    class="app-sidebar fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line transition-transform duration-200 ease-out lg:translate-x-0"
+    class="app-sidebar fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line transition-transform duration-200 ease-out lg:translate-x-0"
     :class="sidebarOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full lg:translate-x-0'"
     aria-label="{{ __('Main navigation') }}"
 >
