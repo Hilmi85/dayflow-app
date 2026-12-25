@@ -402,6 +402,32 @@
     }
 }
 
+@keyframes df-status-orb {
+    0%,
+    100% {
+        opacity: 0.75;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate3d(-6px, -4px, 0) scale(1.1);
+    }
+}
+
+@keyframes df-status-ping {
+    0% {
+        opacity: 0.38;
+        transform: scale(0.9);
+    }
+
+    65%,
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
 @layer components {
     .df-reveal-ready .df-reveal {
         opacity: 0;
@@ -639,6 +665,135 @@
         transform: scale(0.985);
         border-color: color-mix(in srgb, var(--stat-tone) 42%, transparent);
         box-shadow: inset 0 1px 0 color-mix(in srgb, var(--stat-tone) 36%, transparent), 0 6px 14px -12px var(--stat-tone);
+    }
+
+    .status-card {
+        --status-tone: var(--df-accent);
+        --status-soft: var(--df-accent-soft);
+        --status-delay: 0ms;
+        position: relative;
+        overflow: hidden;
+        border-color: color-mix(in srgb, var(--status-tone) 22%, var(--color-line));
+        background-color: var(--color-surface);
+        background-image:
+            radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--status-tone) 17%, transparent), transparent 58%),
+            linear-gradient(145deg, var(--status-soft), color-mix(in srgb, var(--color-surface) 92%, var(--status-tone)) 78%);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--status-tone) 24%, transparent), 0 10px 24px -22px var(--status-tone);
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .status-card:nth-child(1) {
+        --status-delay: 0ms;
+    }
+
+    .status-card:nth-child(2) {
+        --status-delay: 320ms;
+    }
+
+    .status-card:nth-child(3) {
+        --status-delay: 640ms;
+    }
+
+    .status-card:nth-child(4) {
+        --status-delay: 960ms;
+    }
+
+    .status-card:nth-child(5) {
+        --status-delay: 1280ms;
+    }
+
+    .status-card--accent {
+        --status-tone: var(--df-accent);
+        --status-soft: var(--df-accent-soft);
+    }
+
+    .status-card--neutral {
+        --status-tone: var(--df-info);
+        --status-soft: var(--df-info-soft);
+    }
+
+    .status-card--warning {
+        --status-tone: var(--df-warning);
+        --status-soft: var(--df-warning-soft);
+    }
+
+    .status-card--danger {
+        --status-tone: var(--df-danger);
+        --status-soft: var(--df-danger-soft);
+    }
+
+    .status-card--success {
+        --status-tone: var(--df-success);
+        --status-soft: var(--df-success-soft);
+    }
+
+    .status-card::before {
+        content: '';
+        position: absolute;
+        right: -1.5rem;
+        bottom: -2rem;
+        height: 5rem;
+        width: 5rem;
+        border-radius: 999px;
+        background-color: color-mix(in srgb, var(--status-tone) 20%, transparent);
+        filter: blur(18px);
+        pointer-events: none;
+        animation: df-status-orb 7s ease-in-out var(--status-delay) infinite;
+    }
+
+    .status-card::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background-image: linear-gradient(90deg, var(--status-tone), transparent 85%);
+        opacity: 0.78;
+        pointer-events: none;
+    }
+
+    .status-card-icon {
+        position: relative;
+        border: 1px solid color-mix(in srgb, var(--status-tone) 24%, transparent);
+        box-shadow: 0 6px 14px -8px var(--status-tone);
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    }
+
+    .status-card-icon::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        border: 1px solid var(--status-tone);
+        opacity: 0;
+        pointer-events: none;
+        animation: df-status-ping 4.6s ease-out calc(var(--status-delay) + 1200ms) infinite;
+    }
+
+    .status-card-value {
+        color: color-mix(in srgb, var(--status-tone) 68%, var(--df-ink));
+    }
+
+    .status-card:active {
+        transform: scale(0.985);
+        border-color: color-mix(in srgb, var(--status-tone) 40%, transparent);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--status-tone) 32%, transparent), 0 6px 16px -12px var(--status-tone);
+    }
+
+    .status-card:active .status-card-icon {
+        transform: rotate(-6deg) scale(1.08);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .status-card:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--status-tone) 40%, transparent);
+            box-shadow: inset 0 1px 0 color-mix(in srgb, var(--status-tone) 32%, transparent), 0 16px 28px -18px var(--status-tone);
+        }
+
+        .status-card:hover .status-card-icon {
+            transform: rotate(-6deg) scale(1.08);
+            box-shadow: 0 10px 20px -8px var(--status-tone);
+        }
     }
 
     .btn-primary {

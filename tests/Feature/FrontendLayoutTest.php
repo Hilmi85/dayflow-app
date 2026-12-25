@@ -97,6 +97,13 @@ class FrontendLayoutTest extends TestCase
             ->assertSee('finance-stat-card--balance', false)
             ->assertSee('finance-stat-card--income', false)
             ->assertSee('finance-stat-card--expense', false)
+            ->assertSee('status-card', false)
+            ->assertSee('status-card--accent', false)
+            ->assertSee('status-card--neutral', false)
+            ->assertSee('status-card--warning', false)
+            ->assertSee('status-card--danger', false)
+            ->assertSee('status-card--success', false)
+            ->assertSee('status-card-icon', false)
             ->assertSee('df-stagger', false)
             ->assertSee('mobile-nav-item', false);
     }

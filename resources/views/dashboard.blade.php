@@ -15,7 +15,7 @@
 
     $statusTones = [
         'accent' => 'bg-accent-soft text-accent-soft-ink',
-        'neutral' => 'bg-surface-subtle text-ink-muted',
+        'neutral' => 'bg-info-soft text-info-soft-ink',
         'warning' => 'bg-warning-soft text-warning-soft-ink',
         'danger' => 'bg-danger-soft text-danger-soft-ink',
         'success' => 'bg-success-soft text-success-soft-ink',
@@ -169,14 +169,14 @@
 
             <div class="df-stagger grid grid-cols-6 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-5">
                 @foreach ($statusCards as $card)
-                    <article class="card {{ $loop->index < 2 ? 'col-span-3 aspect-[2/1] min-h-20 p-2' : 'col-span-2 aspect-square p-2.5' }} flex min-w-0 flex-col justify-between sm:col-span-1 sm:aspect-auto sm:min-h-0 sm:justify-start sm:p-5">
+                    <article class="card status-card status-card--{{ $card['tone'] }} {{ $loop->index < 2 ? 'col-span-3 aspect-[2/1] min-h-20 p-2' : 'col-span-2 aspect-square p-2.5' }} flex min-w-0 flex-col justify-between sm:col-span-1 sm:aspect-auto sm:min-h-0 sm:justify-start sm:p-5">
                         <div class="flex min-w-0 items-center justify-between gap-1 sm:gap-3">
                             <p class="min-w-0 text-[10px] font-semibold leading-tight text-ink-muted sm:text-xs">{{ __($card['label']) }}</p>
-                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg {{ $statusTones[$card['tone']] }} sm:h-8 sm:w-8" aria-hidden="true">
+                            <span class="status-card-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-lg {{ $statusTones[$card['tone']] }} sm:h-8 sm:w-8" aria-hidden="true">
                                 <x-icon :name="$card['icon']" class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                             </span>
                         </div>
-                        <p class="{{ $loop->index < 2 ? 'mt-0 leading-none' : 'mt-1' }} text-xl font-semibold tracking-tight text-ink sm:mt-2 sm:leading-normal sm:text-2xl">{{ number_format($card['value']) }}</p>
+                        <p class="status-card-value {{ $loop->index < 2 ? 'mt-0 leading-none' : 'mt-1' }} text-xl font-semibold tracking-tight sm:mt-2 sm:leading-normal sm:text-2xl">{{ number_format($card['value']) }}</p>
                         <p class="mt-0.5 line-clamp-2 text-[10px] leading-tight text-ink-muted sm:mt-1 sm:line-clamp-none sm:text-xs">{{ __($card['detail']) }}</p>
                     </article>
                 @endforeach
