@@ -135,10 +135,12 @@
             </article>
         </section>
 
-        <section class="flex flex-wrap items-center gap-2" aria-label="{{ __('Transaction shortcuts') }}">
-            <x-link-button variant="secondary" href="{{ route('finance.categories.index') }}" icon="tags">{{ __('Categories') }}</x-link-button>
-            <x-link-button variant="secondary" href="{{ route('finance.budgets.index') }}" icon="piggy-bank">{{ __('Budgets') }}</x-link-button>
-            <x-link-button variant="primary" href="{{ route('finance.transactions.create') }}"><x-icon name="plus" class="h-4 w-4" />{{ __('Add transaction') }}</x-link-button>
+        <section class="flex items-center overflow-x-auto" aria-label="{{ __('Transaction shortcuts') }}">
+            <div class="ms-auto flex shrink-0 items-center gap-2">
+                <x-link-button variant="secondary" href="{{ route('finance.categories.index') }}" icon="tags" class="whitespace-nowrap">{{ __('Categories') }}</x-link-button>
+                <x-link-button variant="secondary" href="{{ route('finance.budgets.index') }}" icon="piggy-bank" class="whitespace-nowrap">{{ __('Budgets') }}</x-link-button>
+                <x-link-button variant="primary" href="{{ route('finance.transactions.create') }}" class="whitespace-nowrap"><x-icon name="plus" class="h-4 w-4" />{{ __('Add transaction') }}</x-link-button>
+            </div>
         </section>
 
         <!-- Transactions list -->
