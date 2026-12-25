@@ -15,6 +15,33 @@
                 'completed' => 'green',
                 default => 'slate',
             };
+
+            $taskStatusTones = [
+                'todo' => [
+                    'badge' => 'slate',
+                    'icon' => 'circle',
+                    'dot' => 'bg-ink-muted',
+                    'column' => 'border-t-line-strong',
+                    'count' => 'bg-surface text-ink-muted ring-line',
+                    'action' => 'border-line bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink',
+                ],
+                'in_progress' => [
+                    'badge' => 'brand',
+                    'icon' => 'clock',
+                    'dot' => 'bg-accent',
+                    'column' => 'border-t-accent',
+                    'count' => 'bg-accent-soft text-accent-soft-ink ring-accent/20',
+                    'action' => 'border-accent/30 bg-accent-soft text-accent-soft-ink hover:bg-accent/15',
+                ],
+                'done' => [
+                    'badge' => 'green',
+                    'icon' => 'check',
+                    'dot' => 'bg-success',
+                    'column' => 'border-t-success',
+                    'count' => 'bg-success-soft text-success-soft-ink ring-success-line',
+                    'action' => 'border-success-line bg-success-soft text-success-soft-ink hover:bg-success-line',
+                ],
+            ];
         @endphp
 
         <!-- Project header -->
@@ -85,18 +112,27 @@
         <!-- Task board -->
         <section aria-label="{{ __('Task board') }}" class="grid gap-4 md:grid-cols-3">
             @foreach ($columns as $column)
-                <div class="flex flex-col rounded-xl border border-line bg-surface-muted/60 p-3">
-                    <div class="flex items-center justify-between px-1 pb-2">
-                        <h2 class="text-sm font-semibold text-ink">{{ $column['status']->label() }}</h2>
-                        <span class="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink-muted ring-1 ring-line">{{ $column['tasks']->count() }}</span>
+                @php($columnTone = $taskStatusTones[$column['status']->value])
+                <div @class([
+                    'flex flex-col rounded-xl border-x border-b border-line border-t-4 bg-surface-muted/60 p-3',
+                    $columnTone['column'],
+                ])>
+                    <div class="flex items-center justify-between gap-2 border-b border-line-subtle px-1 pb-2">
+                        <h2 class="flex items-center gap-2 text-sm font-semibold text-ink">
+                            <span class="h-2 w-2 shrink-0 rounded-full {{ $columnTone['dot'] }}" aria-hidden="true"></span>
+                            {{ $column['status']->label() }}
+                        </h2>
+                        <span class="rounded-full px-2 py-0.5 text-xs font-semibold ring-1 {{ $columnTone['count'] }}">{{ $column['tasks']->count() }}</span>
                     </div>
 
                     <div class="space-y-3">
                         @forelse ($column['tasks'] as $task)
-                            <article class="card p-4">
+                            @php($taskTone = $taskStatusTones[$task->status->value])
+                            <article class="card p-4" data-task-status="{{ $task->status->value }}">
                                 <p class="text-sm font-medium leading-snug text-ink">{{ $task->title }}</p>
 
                                 <div class="mt-2 flex flex-wrap items-center gap-2">
+                                    <x-status-badge :color="$taskTone['badge']" data-status-badge="{{ $task->status->value }}">{{ $task->status->label() }}</x-status-badge>
                                     <x-status-badge :color="match ($task->priority->value) { 'high' => 'red', 'medium' => 'amber', default => 'slate' }">{{ $task->priority->label() }}</x-status-badge>
                                     @if ($task->due_on)
                                         <span class="text-xs text-ink-muted">{{ __('Due :date', ['date' => $task->due_on->locale(app()->getLocale())->translatedFormat('j M Y')]) }}</span>
@@ -107,12 +143,16 @@
                                 <div class="mt-3 flex flex-wrap items-center gap-1.5">
                                     @foreach (\App\Enums\TaskStatus::cases() as $target)
                                         @if ($target->value !== $task->status->value)
+                                            @php($targetTone = $taskStatusTones[$target->value])
                                             <form method="POST" action="{{ route('projects.tasks.update', $task) }}" x-data="submitForm()" x-on:submit="submit($event)">
                                                 @csrf
                                                 @method('PATCH')
                                                 <input type="hidden" name="status" value="{{ $target->value }}">
-                                                <button type="submit" class="inline-flex min-h-7 items-center gap-1 rounded-md border border-line bg-surface-muted px-1.5 py-0 text-xs font-medium text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60" x-bind:disabled="submitting">
-                                                    <x-icon :name="$target === \App\Enums\TaskStatus::Done ? 'check' : 'arrow-right'" class="h-3.5 w-3.5" />
+                                                <button type="submit" @class([
+                                                    'inline-flex min-h-7 items-center gap-1 rounded-md border px-2 py-0 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60',
+                                                    $targetTone['action'],
+                                                ]) data-target-status="{{ $target->value }}" x-bind:disabled="submitting">
+                                                    <x-icon :name="$targetTone['icon']" class="h-3.5 w-3.5" />
                                                     {{ $target === \App\Enums\TaskStatus::Done ? __('Mark done') : __('Move to :status', ['status' => $target->label()]) }}
                                                 </button>
                                             </form>

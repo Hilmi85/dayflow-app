@@ -11,7 +11,7 @@ class RequirePasswordChange
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()?->must_change_password) {
-            return redirect()->route('password.temporary.edit');
+            return redirect()->route('settings.edit')->withFragment('update-password');
         }
 
         return $next($request);

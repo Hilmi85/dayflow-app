@@ -154,6 +154,52 @@ class ProjectTest extends TestCase
         $this->assertCount(1, $columns['done']['tasks']);
     }
 
+    public function test_task_board_uses_distinct_colors_for_each_status_and_action(): void
+    {
+        $user = User::factory()->create();
+        $project = Project::create(['user_id' => $user->id, 'title' => 'Launch', 'status' => ProjectStatus::Active]);
+
+        Task::create(['user_id' => $user->id, 'project_id' => $project->id, 'title' => 'Plan launch', 'status' => TaskStatus::Todo, 'priority' => TaskPriority::High]);
+        Task::create(['user_id' => $user->id, 'project_id' => $project->id, 'title' => 'Build launch', 'status' => TaskStatus::InProgress, 'priority' => TaskPriority::Medium]);
+        Task::create(['user_id' => $user->id, 'project_id' => $project->id, 'title' => 'Ship launch', 'status' => TaskStatus::Done, 'priority' => TaskPriority::Low]);
+
+        $response = $this->actingAs($user)->get(route('projects.show', $project));
+        $response->assertOk();
+
+        $dom = new \DOMDocument;
+        libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8" ?>'.$response->getContent());
+        libxml_clear_errors();
+        libxml_use_internal_errors(false);
+        $xpath = new \DOMXPath($dom);
+
+        $badgeClasses = [];
+
+        foreach (['todo', 'in_progress', 'done'] as $status) {
+            $badge = $xpath->query("//article[@data-task-status='{$status}']//span[@data-status-badge='{$status}']")->item(0);
+            $this->assertNotNull($badge, "Missing status badge for {$status}.");
+            $badgeClasses[$status] = $badge->getAttribute('class');
+        }
+
+        $this->assertStringContainsString('bg-surface-subtle text-ink-muted', $badgeClasses['todo']);
+        $this->assertStringContainsString('bg-accent-soft text-accent-soft-ink', $badgeClasses['in_progress']);
+        $this->assertStringContainsString('bg-success-soft text-success-soft-ink', $badgeClasses['done']);
+        $this->assertCount(3, array_unique($badgeClasses));
+
+        $actionClasses = [];
+
+        foreach (['todo', 'in_progress', 'done'] as $status) {
+            $action = $xpath->query("//button[@data-target-status='{$status}']")->item(0);
+            $this->assertNotNull($action, "Missing action button for {$status}.");
+            $actionClasses[$status] = $action->getAttribute('class');
+        }
+
+        $this->assertStringContainsString('border-line bg-surface', $actionClasses['todo']);
+        $this->assertStringContainsString('border-accent/30 bg-accent-soft', $actionClasses['in_progress']);
+        $this->assertStringContainsString('border-success-line bg-success-soft', $actionClasses['done']);
+        $this->assertCount(3, array_unique($actionClasses));
+    }
+
     public function test_projects_are_paginated(): void
     {
         $user = User::factory()->create();

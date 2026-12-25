@@ -1,4 +1,6 @@
 <section>
+    @php($mustChangePassword = auth()->user()->must_change_password)
+
     <header>
         <h2 class="text-lg font-medium text-ink">
             {{ __('Update Password') }}
@@ -14,8 +16,8 @@
         @method('put')
 
         <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
+            <x-input-label for="update_password_current_password" :value="$mustChangePassword ? __('Current temporary password') : __('Current Password')" />
+            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" :autofocus="$mustChangePassword" />
             <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
         </div>
 
@@ -32,7 +34,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button icon="check">{{ __('Save') }}</x-primary-button>
+            <x-primary-button icon="check">{{ $mustChangePassword ? __('Save new password') : __('Save') }}</x-primary-button>
 
             @if (session('status') === 'password-updated')
                 <p

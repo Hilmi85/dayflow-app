@@ -10,7 +10,26 @@
             <p class="mt-1 text-sm text-ink-muted">{{ __('Manage your password, reminder notifications, and account.') }}</p>
         </div>
 
+        @if ($user->must_change_password)
+            <div role="status" class="flex items-start gap-3 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-accent-soft-ink">
+                <x-icon name="lock" class="mt-0.5 h-[18px] w-[18px] shrink-0" />
+                <div>
+                    <p class="font-semibold">{{ __('Change your temporary password') }}</p>
+                    <p class="mt-1">{{ __('Enter the temporary password from your administrator as the current password, then choose and confirm a new password to continue.') }}</p>
+                </div>
+            </div>
+        @endif
+
         <div class="space-y-6">
+            <section id="update-password" @class([
+                'card scroll-mt-24 p-5 sm:p-6',
+                'border-accent/40 ring-1 ring-accent/20' => $user->must_change_password,
+            ])>
+                <div class="max-w-xl">
+                    @include('profile.partials.update-password-form')
+                </div>
+            </section>
+
             <section class="card p-5 sm:p-6" aria-labelledby="language-settings-title">
                 <div class="max-w-xl">
                     <h2 id="language-settings-title" class="text-base font-semibold text-ink">{{ __('Language') }}</h2>
@@ -31,22 +50,18 @@
                 </div>
             </section>
 
-            <div class="card p-5 sm:p-6">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
             @can('manage-user-password-resets')
-                <section class="card p-5 sm:p-6" aria-labelledby="password-assistance-title">
-                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div class="max-w-xl">
-                            <h2 id="password-assistance-title" class="text-base font-semibold text-ink">{{ __('Password assistance') }}</h2>
-                            <p class="mt-1 text-sm text-ink-muted">{{ __('Create a one-time temporary password for a user who cannot access their account.') }}</p>
+                @if (! $user->must_change_password)
+                    <section class="card p-5 sm:p-6" aria-labelledby="password-assistance-title">
+                        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div class="max-w-xl">
+                                <h2 id="password-assistance-title" class="text-base font-semibold text-ink">{{ __('Password assistance') }}</h2>
+                                <p class="mt-1 text-sm text-ink-muted">{{ __('Create a one-time temporary password for a user who cannot access their account.') }}</p>
+                            </div>
+                            <x-link-button variant="secondary" :href="route('admin.password-resets.create')" icon="lock">{{ __('Manage password requests') }}</x-link-button>
                         </div>
-                        <x-link-button variant="secondary" :href="route('admin.password-resets.create')" icon="lock">{{ __('Manage password requests') }}</x-link-button>
-                    </div>
-                </section>
+                    </section>
+                @endif
             @endcan
 
             @include('profile.partials.notification-settings')

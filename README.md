@@ -17,7 +17,7 @@ Dayflow membantu Anda mengatur bagian penting dari kehidupan sehari-hari dalam s
 
 - User ID admin diatur lewat environment variable `DAYFLOW_PASSWORD_RESET_ADMIN_IDS` (pisahkan dengan koma jika lebih dari satu); jangan menjadikan akses admin bergantung pada nilai yang dikirim dari browser.
 - Admin dapat membuka **Settings → Password assistance**, memasukkan email akun yang meminta bantuan, lalu membuat password sementara acak yang hanya ditampilkan satu kali.
-- User harus masuk dengan password sementara dan menggantinya sebelum bisa melanjutkan menggunakan aplikasi. Bagikan password sementara lewat kanal pribadi.
+- User masuk dengan password sementara dan langsung diarahkan ke **Settings → kartu Ubah kata sandi**. Password sementara diisi sebagai kata sandi saat ini, lalu user membuat dan mengonfirmasi kata sandi baru. Setelah disimpan, user dapat login memakai kata sandi barunya. Bagikan password sementara lewat kanal pribadi.
 
 Dayflow dibuat untuk penggunaan pribadi dengan tampilan yang sederhana dan nyaman di berbagai ukuran layar. Aplikasi juga bisa dipasang ke layar utama ponsel sebagai PWA. Nilai uang ditampilkan dalam rupiah dan waktu mengikuti zona Asia/Jakarta.
 

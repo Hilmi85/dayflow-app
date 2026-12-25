@@ -16,10 +16,6 @@ class UserPasswordResetController extends Controller
 {
     public function create(Request $request): Response
     {
-        if ($request->user()->must_change_password) {
-            return redirect()->route('password.temporary.edit');
-        }
-
         $temporaryPassword = $request->session()->pull('admin_temporary_password_once');
 
         return response()->view('admin.password-resets.create', [

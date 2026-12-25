@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\UserPasswordResetController;
-use App\Http\Controllers\Auth\TemporaryPasswordChangeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Finance\BudgetController;
 use App\Http\Controllers\Finance\FinanceCategoryController;
@@ -28,14 +27,6 @@ Route::get('/', function () {
 
 // Called by Vercel Schedules with "Authorization: Bearer <CRON_SECRET>"; CSRF is excluded in bootstrap/app.php.
 Route::post('cron/reminders', DispatchRemindersController::class)->name('cron.reminders');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/password/temporary', [TemporaryPasswordChangeController::class, 'edit'])
-        ->name('password.temporary.edit');
-    Route::put('/password/temporary', [TemporaryPasswordChangeController::class, 'update'])
-        ->middleware('throttle:6,1')
-        ->name('password.temporary.update');
-});
 
 Route::middleware(['auth', RequirePasswordChange::class])->prefix('admin')->name('admin.')->group(function () {
     Route::middleware('can:manage-user-password-resets')->group(function () {
@@ -92,6 +83,10 @@ Route::middleware(['auth', RequirePasswordChange::class])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// Settings stays reachable while a temporary password must be changed so the user can update it there.
+Route::middleware('auth')->group(function () {
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::patch('/settings/language', [SettingsController::class, 'updateLanguage'])->name('settings.language.update');
 });
