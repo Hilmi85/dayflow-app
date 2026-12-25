@@ -12,6 +12,8 @@ Dayflow membantu Anda mengatur bagian penting dari kehidupan sehari-hari dalam s
 - **Mengatur proyek dan tugas** serta melihat perkembangannya dari belum dikerjakan sampai selesai.
 - **Mencatat langganan** beserta biaya dan tanggal pembayaran berikutnya.
 - **Menerima pengingat di ponsel** untuk tugas, perpanjangan langganan, tenggat proyek, dan anggaran yang perlu perhatian, lewat lonceng notifikasi di aplikasi maupun notifikasi push saat aplikasi ditutup.
+- **Mengikuti tur singkat** saat pertama kali memakai akun baru: panduan bertahap menyorot menu utama dan tombol Create di dashboard.
+- **Menyesuaikan tampilan** dengan mode terang/gelap, pilihan bahasa English/Bahasa Indonesia, serta animasi yang nyaman di desktop maupun ponsel.
 
 ## Bantuan kata sandi
 
