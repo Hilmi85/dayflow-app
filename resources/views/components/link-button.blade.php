@@ -2,8 +2,8 @@
 
 @php
     $variants = [
-        'primary' => 'bg-primary text-white shadow-sm hover:bg-primary-hover active:bg-primary-active',
-        'secondary' => 'border border-line bg-surface-muted text-ink shadow-sm hover:bg-surface-subtle',
+        'primary' => 'btn-primary bg-primary text-white shadow-sm hover:bg-primary-hover active:bg-primary-active',
+        'secondary' => 'border border-line bg-surface-muted text-ink shadow-sm hover:border-line-strong hover:bg-surface-subtle',
         'ghost' => 'bg-surface-muted text-ink-muted hover:bg-surface-subtle hover:text-ink',
         'danger' => 'border border-danger-line bg-danger-soft text-danger-soft-ink hover:bg-danger-line',
     ];

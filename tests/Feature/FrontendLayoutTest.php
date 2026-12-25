@@ -58,6 +58,41 @@ class FrontendLayoutTest extends TestCase
             ->assertSee('aria-label="Account menu"', false);
     }
 
+    public function test_welcome_page_renders_colorful_theme_aware_module_cards(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('dayflow-theme', false)
+            ->assertSee('theme-switch', false)
+            ->assertSee('df-rise', false)
+            ->assertSee('df-stagger', false)
+            ->assertSee('bg-info-soft', false)
+            ->assertSee('bg-violet-soft', false);
+    }
+
+    public function test_ui_shell_keeps_theme_toggle_hooks_and_adds_theme_aware_motion_classes(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('auth-brand-panel', false)
+            ->assertSee('df-rise', false)
+            ->assertSee('theme-switch', false)
+            ->assertSee('dark:-rotate-90', false)
+            ->assertSee('btn-primary', false);
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('app-sidebar', false)
+            ->assertSee('app-topbar', false)
+            ->assertSee('app-main', false)
+            ->assertSee('nav-item-active', false)
+            ->assertSee('dashboard-hero', false)
+            ->assertSee('df-stagger', false);
+    }
+
     public function test_authenticated_pages_show_the_same_jakarta_date_and_clock_in_the_navbar(): void
     {
         Carbon::setTestNow(Carbon::parse('2026-12-22 19:20:57', 'Asia/Jakarta'));

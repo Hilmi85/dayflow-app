@@ -23,15 +23,15 @@
     <body class="min-h-screen bg-canvas font-sans text-ink antialiased">
         <div class="min-h-screen lg:grid lg:grid-cols-2">
             <!-- Brand panel -->
-            <aside class="relative hidden overflow-hidden border-r border-line bg-brand-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-                <div class="flex items-center gap-3">
-                    <x-application-logo class="h-10 w-10 text-white/20" />
+            <aside class="auth-brand-panel relative hidden overflow-hidden border-r border-white/10 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+                <div class="df-rise flex items-center gap-3">
+                    <x-application-logo class="h-10 w-10 text-white/25" />
                     <span class="text-lg font-semibold tracking-tight">Dayflow</span>
                 </div>
 
-                <div class="max-w-md">
+                <div class="df-rise max-w-md" style="animation-delay: 80ms">
                     <p class="text-sm font-medium uppercase tracking-[0.2em] text-brand-200">{{ __('Your Life, In Better Flow.') }}</p>
-                    <h1 class="mt-4 text-4xl font-semibold leading-tight tracking-tight">
+                    <h1 class="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight">
                         {{ __('One calm place for your day, money, notes, and plans.') }}
                     </h1>
                     <p class="mt-4 text-base leading-relaxed text-brand-100">
@@ -39,7 +39,7 @@
                     </p>
                 </div>
 
-                <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
+                <p class="df-rise text-sm text-brand-200" style="animation-delay: 140ms">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
             </aside>
 
             <!-- Form panel -->
@@ -54,13 +54,13 @@
                         <span class="text-lg font-semibold tracking-tight">Dayflow</span>
                     </div>
 
-                    <div class="card p-6 sm:p-8">
+                    <div class="card df-rise p-6 sm:p-8">
                         {{ $slot }}
                     </div>
 
                     <p class="mt-6 text-center text-xs text-ink-muted">{{ __('Your Life, In Better Flow.') }}</p>
                     <div class="mt-2 flex justify-center lg:hidden">
-                        <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
+                        <p class="text-sm text-ink-muted">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
                     </div>
                 </div>
             </main>

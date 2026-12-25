@@ -44,7 +44,7 @@
                             aria-controls="ios-install-help"
                             :aria-expanded="(showIOSHint && iosHelpOpen).toString()"
                             title="DOWNLOAD DAYFLOW"
-                            class="inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-2.5 text-[9px] font-bold tracking-wide text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:px-3 sm:text-[10px]"
+                            class="btn-primary inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-2.5 text-[9px] font-bold tracking-wide text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-wait disabled:opacity-60 sm:px-3 sm:text-[10px]"
                         >
                             <x-icon name="download" class="h-4 w-4" />
                             DOWNLOAD DAYFLOW
@@ -71,12 +71,12 @@
             </header>
 
             <main class="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pt-16">
-                <div class="max-w-2xl">
-                    <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+                <div class="df-rise max-w-2xl">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent-soft-ink shadow-sm">
                         <x-icon name="check-check" class="h-4 w-4" />
                         {{ __('Your Life, In Better Flow.') }}
                     </p>
-                    <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+                    <h1 class="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
                         {{ __('One calm place for your day, money, notes, and plans.') }}
                     </h1>
                     <p class="mt-5 text-lg leading-relaxed text-ink-muted">
@@ -99,16 +99,16 @@
                     </div>
                 </div>
 
-                <section aria-label="{{ __('Dayflow modules') }}" class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                <section aria-label="{{ __('Dayflow modules') }}" class="df-stagger mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach ([
-                        ['title' => 'Dashboard', 'icon' => 'layout-dashboard', 'copy' => 'A concise overview of today and what is coming next.'],
-                        ['title' => 'Finance', 'icon' => 'wallet', 'copy' => 'Income, expenses, budgets, and clear IDR summaries.'],
-                        ['title' => 'Notes', 'icon' => 'book-open', 'copy' => 'Notes with categories, tags, search, and pinned ideas.'],
-                        ['title' => 'Projects', 'icon' => 'folder-kanban', 'copy' => 'Projects and a simple To Do, In Progress, and Done board.'],
-                        ['title' => 'Subscriptions', 'icon' => 'repeat', 'copy' => 'Recurring services, monthly cost, and due-soon reminders.'],
+                        ['title' => 'Dashboard', 'icon' => 'layout-dashboard', 'copy' => 'A concise overview of today and what is coming next.', 'tone' => 'bg-accent-soft text-accent-soft-ink'],
+                        ['title' => 'Finance', 'icon' => 'wallet', 'copy' => 'Income, expenses, budgets, and clear IDR summaries.', 'tone' => 'bg-success-soft text-success-soft-ink'],
+                        ['title' => 'Notes', 'icon' => 'book-open', 'copy' => 'Notes with categories, tags, search, and pinned ideas.', 'tone' => 'bg-warning-soft text-warning-soft-ink'],
+                        ['title' => 'Projects', 'icon' => 'folder-kanban', 'copy' => 'Projects and a simple To Do, In Progress, and Done board.', 'tone' => 'bg-info-soft text-info-soft-ink'],
+                        ['title' => 'Subscriptions', 'icon' => 'repeat', 'copy' => 'Recurring services, monthly cost, and due-soon reminders.', 'tone' => 'bg-violet-soft text-violet-soft-ink'],
                     ] as $module)
-                        <div class="card p-5">
-                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-soft text-accent-soft-ink" aria-hidden="true">
+                        <div class="card group p-5">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl {{ $module['tone'] }} transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:scale-105" aria-hidden="true">
                                 <x-icon :name="$module['icon']" class="h-[18px] w-[18px]" />
                             </span>
                             <h2 class="mt-3 text-sm font-semibold text-ink">{{ __($module['title']) }}</h2>
@@ -119,7 +119,7 @@
             </main>
 
             <footer class="mx-auto w-full max-w-6xl px-4 py-5 text-center text-xs text-ink-muted sm:px-6 lg:px-8">
-                <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
+                <p class="text-sm text-ink-muted">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
             </footer>
         </div>
     </body>

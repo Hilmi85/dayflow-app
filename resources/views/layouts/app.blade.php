@@ -46,7 +46,7 @@
 
         <div class="lg:pl-64">
             <!-- Topbar -->
-            <header class="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-surface/85 px-4 py-2 backdrop-blur sm:px-6 lg:px-8">
+            <header class="app-topbar sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-surface/80 px-4 py-2 backdrop-blur-xl sm:px-6 lg:px-8">
                 <button
                     type="button"
                     class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-ink-muted transition hover:bg-surface-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface lg:hidden"
@@ -101,12 +101,12 @@
                     <x-slot name="trigger">
                         <button
                             type="button"
-                            class="flex items-center gap-2.5 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                            class="group flex items-center gap-2.5 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                             aria-label="{{ __('Account menu') }}"
                             aria-haspopup="menu"
                             :aria-expanded="open"
                         >
-                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-soft-ink">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-soft-ink ring-1 ring-accent/25 transition-transform duration-200 group-hover:scale-105">
                                 {{ Auth::user()->initials() }}
                             </span>
                             <span class="hidden min-w-0 flex-col sm:flex">
@@ -137,8 +137,10 @@
                             aria-label="{{ __('Toggle color theme') }}"
                             :title="dark ? @js(__('Switch to light mode')) : @js(__('Switch to dark mode'))"
                         >
-                            <x-icon name="sun" class="h-4 w-4 dark:hidden" />
-                            <x-icon name="moon" class="hidden h-4 w-4 dark:block" />
+                            <span class="relative flex h-4 w-4 items-center justify-center" aria-hidden="true">
+                                <x-icon name="sun" class="absolute h-4 w-4 rotate-0 scale-100 opacity-100 transition-all duration-300 ease-out dark:-rotate-90 dark:scale-0 dark:opacity-0" />
+                                <x-icon name="moon" class="absolute h-4 w-4 rotate-90 scale-0 opacity-0 transition-all duration-300 ease-out dark:rotate-0 dark:scale-100 dark:opacity-100" />
+                            </span>
                             <span x-text="dark ? @js(__('Switch to light mode')) : @js(__('Switch to dark mode'))">{{ __('Switch theme') }}</span>
                         </button>
 
@@ -158,12 +160,12 @@
             </header>
 
             <!-- Page Content -->
-            <main id="main-content" class="mx-auto w-full max-w-7xl px-4 pb-24 pt-5 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8 lg:py-8">
+            <main id="main-content" class="app-main mx-auto w-full max-w-7xl px-4 pb-24 pt-5 sm:px-6 sm:pb-24 sm:pt-6 lg:px-8 lg:py-8">
                 {{ $slot }}
             </main>
 
             <footer class="mx-auto w-full max-w-7xl px-4 pb-24 text-center text-xs text-ink-muted sm:px-6 sm:pb-24 lg:px-8 lg:pb-6">
-                <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
+                <p class="text-sm text-ink-muted">&copy; {{ date('Y') }} Dayflow | Ilham Hilmi Hilmawan</p>
             </footer>
         </div>
 
@@ -181,13 +183,13 @@
                         <a
                             href="{{ route($item['route']) }}"
                             @class([
-                                'flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[9px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-[10px]',
-                                'bg-accent-soft text-accent-soft-ink' => $item['active'],
+                                'mobile-nav-item group flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 text-[9px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-[10px]',
+                                'mobile-nav-active' => $item['active'],
                                 'text-ink-muted hover:bg-surface-muted hover:text-ink' => ! $item['active'],
                             ])
                             @if ($item['active']) aria-current="page" @endif
                         >
-                            <x-icon :name="$item['icon']" class="h-[18px] w-[18px]" />
+                            <x-icon :name="$item['icon']" class="h-[18px] w-[18px] transition-transform duration-200 group-hover:-translate-y-0.5" />
                             <span class="truncate">{{ $item['label'] }}</span>
                         </a>
                     @endif

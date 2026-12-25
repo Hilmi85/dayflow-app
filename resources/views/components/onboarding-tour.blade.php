@@ -179,7 +179,7 @@
                         type="button"
                         x-show="index < steps.length - 1"
                         x-on:click="next()"
-                        class="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        class="btn-primary inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
                         {{ __('Next') }}
                         <x-icon name="arrow-right" class="h-3.5 w-3.5" />
@@ -191,7 +191,7 @@
                         x-show="index === steps.length - 1"
                         x-cloak
                         :disabled="submitting"
-                        class="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-70"
+                        class="btn-primary inline-flex min-h-8 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-wait disabled:opacity-70"
                     >
                         <span x-text="submitting ? @js(__('Opening...')) : @js(__('Start exploring'))"></span>
                         <x-icon name="check" class="h-3.5 w-3.5" />

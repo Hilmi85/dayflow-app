@@ -69,7 +69,7 @@
 
 <aside
     id="sidebar"
-    class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 ease-out lg:translate-x-0"
+    class="app-sidebar fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line transition-transform duration-200 ease-out lg:translate-x-0"
     :class="sidebarOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full lg:translate-x-0'"
     aria-label="{{ __('Main navigation') }}"
 >
@@ -111,8 +111,8 @@
                             @click="sidebarOpen = false"
                             @if ($tourTarget) data-tour="{{ $tourTarget }}" @endif
                             @class([
-                                'flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition',
-                                'bg-accent-soft text-accent-soft-ink' => $item['active'],
+                                'nav-item flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium',
+                                'nav-item-active' => $item['active'],
                                 'text-ink-muted hover:bg-surface-muted hover:text-ink' => ! $item['active'],
                             ])
                             @if ($item['active']) aria-current="page" @endif
@@ -128,7 +128,7 @@
 
     <div class="border-t border-line px-5 py-4">
         <p class="flex items-center gap-2 text-xs font-medium text-ink-muted">
-            <x-icon name="check-check" class="h-4 w-4" />
+            <x-icon name="check-check" class="h-4 w-4 text-accent" />
             {{ __('Your Life, In Better Flow.') }}
         </p>
     </div>
