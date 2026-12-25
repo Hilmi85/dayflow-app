@@ -38,12 +38,12 @@
                         <x-icon name="wallet" class="h-3.5 w-3.5" />
                     </span>
                     <div class="min-w-0">
-                        <p class="truncate text-[10px] font-semibold text-white sm:text-xs">{{ __('Monthly') }}</p>
-                        <p class="text-[8px] text-white/70 sm:text-[10px]">{{ __('Equivalent cost') }}</p>
+                        <p class="truncate text-[11px] font-semibold text-white sm:text-sm">{{ __('Monthly') }}</p>
+                        <p class="text-[9px] text-white/70 sm:text-[11px]">{{ __('Equivalent cost') }}</p>
                     </div>
                 </div>
-                <p class="relative mt-auto whitespace-nowrap pt-2 text-[clamp(0.9rem,4.5vw,1.5rem)] font-bold leading-none tracking-tight tabular-nums sm:pt-3">{{ Idr::format($monthlyTotal) }}</p>
-                <p class="relative mt-1 text-[8px] text-white/75 sm:text-[10px]">{{ __('Yearly plans divided by 12') }}</p>
+                <p class="relative mt-auto whitespace-nowrap pt-2 text-[clamp(1rem,5vw,1.75rem)] font-bold leading-none tracking-tight tabular-nums sm:pt-3">{{ Idr::format($monthlyTotal) }}</p>
+                <p class="relative mt-1 text-[9px] text-white/75 sm:text-[11px]">{{ __('Yearly plans divided by 12') }}</p>
             </article>
 
             <article class="relative col-span-1 flex h-full min-h-[112px] min-w-0 flex-col overflow-hidden rounded-2xl border border-success-line bg-success-soft/70 p-2.5 shadow-sm sm:min-h-[132px] sm:p-3" aria-label="{{ __('Active subscriptions') }}">
@@ -53,12 +53,12 @@
                         <x-icon name="repeat" class="h-3.5 w-3.5" />
                     </span>
                     <div class="min-w-0">
-                        <p class="truncate text-[10px] font-semibold text-success-soft-ink sm:text-xs">{{ __('Active') }}</p>
-                        <p class="text-[8px] text-success-soft-ink/70 sm:text-[10px]">{{ __('Subscriptions') }}</p>
+                        <p class="truncate text-[11px] font-semibold text-success-soft-ink sm:text-sm">{{ __('Active') }}</p>
+                        <p class="text-[9px] text-success-soft-ink/70 sm:text-[11px]">{{ __('Subscriptions') }}</p>
                     </div>
                 </div>
-                <p class="relative mt-auto pt-2 text-2xl font-bold leading-none tracking-tight text-success-soft-ink tabular-nums sm:pt-3 sm:text-3xl">{{ $activeCount }}</p>
-                <p class="relative mt-1 text-[8px] text-success-soft-ink/75 sm:text-[10px]">{{ __('Services currently billed') }}</p>
+                <p class="relative mt-auto pt-2 text-3xl font-bold leading-none tracking-tight text-success-soft-ink tabular-nums sm:pt-3 sm:text-4xl">{{ $activeCount }}</p>
+                <p class="relative mt-1 text-[9px] text-success-soft-ink/75 sm:text-[11px]">{{ __('Services currently billed') }}</p>
             </article>
 
             <article class="col-span-2 overflow-hidden rounded-2xl border border-line bg-surface p-3 shadow-sm sm:p-4" aria-label="{{ __('Due in the next 7 days') }}">
